@@ -401,1123 +401,657 @@
 \setul{0.14em}{0.07em}
 \calibri
 
-\hTwo\dispDate{10/17/2026}
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\blect{Math 231A Lecture Notes:}\\
-
-I have a few more notes about harmonic functions to take and then I will move on to talking about the heat equation. To start off, the following is useful for bounding harmonic functions. (Also once again I'll just be assuming $n \geq 2$ always.)\retTwo
-
-\exTwo\ul{Harnack's Inequality:} Suppose $U \subseteq \mathbb{R}^n$ is an open set and $K$ is a connected compact set contained in $U$. Then there exists a constant $C > 0$ such that:
-
-{\centering$\max_{x \in K}(u) \leq C \min_{x \in K}(u)$\\[4pt]\par}
-
-for all harmonic functions $u: U \to \mathbb{R}^n$ with $u \geq 0$ on $U$.
-\begin{myIndent}\exThreeP
-	\begin{myIndent}\myComment
-		Note that $C$ does not depend on the function $u$ at all.\retTwo
-	\end{myIndent}
-
-	Proof:\\
-	Set $r = \frac{1}{4}d(K, \partial U) \coloneqq \frac{1}{4}\inf\{|x - y| : x \in K, y \in \partial U\}$. Since $K$ and $\partial U$ are disjoint closed sets with $K$ compact, we know $r > 0$.\retTwo
-
-	Now for any $x \in K$ and $y \in \overline{B_r(x)}$ we know by the mean value theorem plus the fact that $u$ is nonnegative that:
-	
-	{\centering$u(x) = \frac{1}{(2r)^n \alpha(n)}\int_{B_{2r}(x)}u \geq \frac{1}{(2r)^n\alpha(n)}\int_{B_{r}(y)}u = \frac{r^n \alpha(n)}{(2r)^n \alpha(n)}u(y) = \frac{1}{2^n}u(y)$\retTwo\par}
-
-	But now observe that because $K$ is compact, we can cover cover $K$ with a finite number $N$ of balls: $B^{(1)}, \ldots, B^{(N)}$, each with radius $r/2$ and centered at a point in $K$. Next, I claim that because $K$ is connected, we can for any $x, y \in K$ always find $z_1, z_2, \ldots, z_\ell \in K$ (where $\ell \leq 2N - 2$) such that $|x - z_1| \leq r$, $|z_i - z_{i+1}| \leq r$ for all $i$, and $|z_\ell - y| \leq r$. In fact, I'll even prove a slightly more general lemma.\retTwo
-
-	\ul{Lemma:} Suppose $(X, d)$ is any metric space, $A \subseteq X$ is a connected set, and there exists finitely many sets $E_1, \ldots, E_N$ of diameter at most $r$ covering $A$. Given any $x, y \in A$ we can always find points $z_1, \ldots, z_\ell \in A$ (where $\ell \leq 2N - 2)$ such that $d(x, z_1) \leq r$, $d(z_i, z_{i+1}) \leq r$ for each $i$, and $d(z_\ell, y) \leq r$.
-	\begin{myIndent}\exPPP
-		Proof:\\
-		It suffices to fix $x \in A$. Now to start off, I shall disregard getting an upper bound for $\ell$ and just show that for any $y \in A$ there even exists points $z_1, \ldots, z_\ell \in A$ such that $d(x, z_1) \leq r$, $d(z_i, z_{i+1}) \leq r$ for each $i$, and $d(z_\ell, y) < r$. To do this, I shall let $C \subseteq A$ be the set of all $y \in A$ such that this is possible. Note that $C$ is nonempty because trivially $x \in C$. Also, we can easily verify both $C$ and $A - C$ are open subsets of $A$. Since $A$ is connected, this thus proves that $C = A$.\retTwo
-
-		Now fixing $y \in A$, we've shown that there are $z_1, \ldots, z_{\ell} \in A$ with $d(x, z_1) \leq r$, $d(z_i, z_{i+1}) \leq r$ for each $i$, and $d(z_\ell, y)\leq r$. For ease of notation, I'll let $z_0 \coloneqq x$ and $z_{\ell + 1} \coloneqq y$.\newpage
-
-		If $\ell > 2N - 2$ then we know by the pigeonhole principle that there are integers $0 \leq i_1 < i_2 < i_3 \leq \ell + 1$ with $z_{i_1}, z_{i_2}, z_{i_3}$ all in the same set $E_j$. Then as $E_j$ has diameter at most $r$, we know $d(z_{i_1}, z_{i_3}) \leq r$. So, we can disregard each of the $z_j$ with $i_1 < j < i_3$ to get another collection of points satisfying our lemma. In particular, this collection has at least one less element because we disregarded $z_{i_2}$.\retTwo
-
-		By repeating the prior reasoning finitely many times, we will eventually get that\\ $\ell \leq 2N - 2$.\retTwo
-	\end{myIndent}
-
-	Based on the prior lemma, we can now see for any nonnegative harmonic function\\ $u: U \to \mathbb{R}$ and any $x, y \in K$ that:
-
-	{\centering $ u(x) \geq \left(\frac{1}{2^n}\right)^{2N - 1}u(y)$. $\blacksquare$\retTwo\par}
-\end{myIndent}
-
-\hTwo I also want to motivate why we'd care about {\color{OliveGreen}Green's functions}.\retTwo
-
-\pracOne\mySepTwo
-Firstly, I want to briefly go over how the textbook (see \inLinkRap{Citation 16}{citation 16}) that my 231 class is\\ loosely based on defines what it means for an open set to have a $C^r$ boundary (where $r \geq 1$).\retTwo
-
-Let $U \subseteq \mathbb{R}^n$ be an open set and let $k \geq 1$. Evans (the author of that textbook) says that\\ $U$ has a \udefine{$C^k$ boundary} if for each $x^{(0)} \in \partial U$ there exists $r > 0$ and a $C^k$ function\\ $\gamma: \mathbb{R}^{n-1} \to \mathbb{R}$ such that upon relabeling and reorienting the coordinate axes if necessary, we have that:
-
-{\centering $U \cap B(x^{(0)}, r) = \{x \in B(x^{(0)}, r) : x_n < \gamma(x_1, \ldots, x_{n-1})\}$ \retTwo\par}
-
-\textit{I} claim that this happens if and only if $U$ is the interior of a regular domain $D$ without\\ corners and whose boundary is $\partial U$.
-\begin{myIndent}\pracTwo
-	$(\Longleftarrow)$\\
-	Hopefully it is obvious how this direction is an easy result of the theorem on\\ \inLinkRap{Theorem page 1170}{pages 1170-1171}.\retTwo
-
-	$(\Longrightarrow)$\\
-	We know $D = U \cup \partial U$ is a closed subset of $\mathbb{R}^n$. So if it were a submanifold it would be properly embedded. Also it's clear that $U$ is a $C^r$ submanifold of codimension $0$. At the same time, if $p \in \partial U$ and we let $\gamma$ and $B(x^{(0)}, r)$ be as described in the above definition, then we can apply a change of coordinates:
-
-	{\centering $(x_1, \ldots, x_n) \mapsto (x_1, \ldots, x_{n-1}, \gamma(x_1, \ldots, x_{n-1}) - x_n)$ \retTwo\par}
-
-	in order to get an $n$-dimensional half slice chart for $D$ centered at $p$.\retTwo
-\end{myIndent}
-\mySepTwo
-
-\hTwo Now suppose $U \subseteq \mathbb{R}^n$ is a bounded open set with a $C^1$ boundary. At any point $p \in \partial U$ we let $v(p)$ denote the outward pointing unit normal vector. Also let $\Phi: \mathbb{R}^n - \{0\} \to \mathbb{R}$ be the fundamental solution of $-\triangle$. (See \inLinkRap{Fundamental Solution of $-\triangle$}{page 1181}). And let $\tau_x f(y) \coloneqq f(y - x)$.\newpage
-
-\exTwo\ul{Observation:} Let $u \in C^2(\overline{U})$ be an arbitrary function. Then for any $x \in U$:
-$$u(x) = \int_{\partial U} \Phi(y - x)\frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y) - \int_U \Phi(y - x)\triangle u(y)\df y$$
-\begin{myIndent}\pracTwo
-	Proof:\\
-	Fix any $x \in U$ and let $\varepsilon > 0$ be small enough so that $\overline{B_\varepsilon(x)} \subseteq U$. Then let $V_\varepsilon = U - B_\varepsilon$.\retTwo
-
-	We have by {\color{OliveGreen}Green's $2$nd identity} that:
-
-	{\centering\begin{tabular}{l}
-		$\int_{V_\varepsilon} \Phi(y - x)\triangle u(y) \df y = \int_{\partial V_\varepsilon} \Phi(y - x) \frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y)$\\ [8pt]
-		$\phantom{\int_U \Phi(y - x)\triangle u(y) \df y} = \int_{\partial U} \Phi(y - x) \frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y)$\\ [2pt]
-		$\phantom{aaaaaaaaaaaaaaaaaaaaaaaaaaaa} - \int_{\partial B_\varepsilon(x)} \Phi(y-x) \frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y)$
-	\end{tabular}\retTwo\par}
-
-	But now $\left|\int_{\partial B_\varepsilon(x)} \Phi(y - x) \frac{\partial u}{\partial v}(y)\df S(y)\right| = \int_{\partial B_\varepsilon(x)} |\Phi(y - x)| \cdot |\nabla u(y)|\df S(y)$. For\\ small enough $\varepsilon$ we can guarentee that there is some $C > 0$ with $|\nabla u(y)| \leq C$ for\\ all $y \in B_\varepsilon(x)$. And thus:
-
-	{\centering $\left|\int_{\partial B_\varepsilon(x)} \Phi(y - x) \frac{\partial u}{\partial v}(y)\df S(y)\right| \leq C\varepsilon^{n-1} n\alpha(n) \max_{y \in \partial B_\varepsilon(0)}|\Phi(y)|$ \retTwo\par}
-
-	If $n = 2$ then $\varepsilon \ln(\varepsilon) \to 0$ as $\varepsilon \to 0$. In other words $\ln(\varepsilon) = o(\varepsilon^{-1})$ as $\varepsilon \to 0$.\\ Similarly, if $n \geq 3$ then $\varepsilon^{2-n} = o(\varepsilon^{1 - n})$ as $\varepsilon \to 0$. So in general, we can conclude:
-
-	{\centering $C\varepsilon^{n-1} n\alpha(n) \max_{y \in \partial B_\varepsilon(0)}|\Phi(y)| = \varepsilon^{n-1}o(1 - n) = o(1)$ as $\varepsilon \to 0$. \retTwo\par}
-	
-	Meanwhile, note that if $n = 2$ and $y \neq 0$ then $\nabla \Phi(y) \cdot \frac{y}{|y|} = \frac{-1}{2\pi|y|}$. Similarly, if $n \geq 3$ then $\nabla \Phi(y) \cdot \frac{y}{|y|} = \frac{-1}{n\alpha(n)|y|^{n-1}}$. So, we can say that:
-
-	{\center$\int_{\partial B_\varepsilon(x)}  u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y) = \frac{-1}{n\alpha(n)\varepsilon^{n-1}}\int_{\partial B_\varepsilon(x)}u(y)\df S(y) \to -u(x)$ as $\varepsilon \to 0$. \retTwo\par}
-
-	And thus we've proven that by taking $\varepsilon \to 0$, we have that:
-
-	{\centering\begin{tabular}{l}
-		$\int_{V_\varepsilon} \Phi(y - x)\triangle u(y) \df y = \int_{\partial V_\varepsilon} \Phi(y - x) \frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y)$\\ [8pt]
-		$\phantom{\int_U \Phi(y - x)\triangle u(y) \df y} = \int_{\partial U} \Phi(y - x) \frac{\partial u}{\partial v}(y) - u(y)\frac{\partial (\tau_x\Phi)}{\partial v}(y)\df S(y) - u(x)$. $\blacksquare$
-	\end{tabular}\retTwo\par}
-\end{myIndent}
-
-\hTwo Based on the prior observation, we can thus say that $u$ is uniquely determined on $U$ by $u$ and $\frac{\partial u}{\partial v}$ on $\partial U$ as well as $\triangle u$ on $U$. That said though, our PDE is actually over-determined if we give boundary conditions for both $u$ and $\frac{\partial u}{\partial v}$ on $\partial U$.\retTwo
-
-We focus on the Dirichlet problem (i.e. where we don't control for $\frac{\partial u}{\partial v}$ at all). So, we need to cancel out the integral $\int_{\partial U} \Phi(y - x)\frac{\partial u}{\partial v}(y)\df S(y)$. To do this, we shall assume there exists a corrector function $\phi: U \times \overline{U} \to \mathbb{R}$ such that:
-\begin{itemize}
-	\item $\triangle_y \phi(x, y) = 0$ for all $x, y \in U$
-	\item $\phi(x, y) = \Phi(y - x)$ for all $x \in U$ and $y \in \partial U$.
-	\item $\phi^x(y) \coloneqq \phi(x, y)$ satisfies that $\phi^x \in C^2(\overline{U})$.
-\end{itemize}
-\begin{myIndent}\myComment
-	(Don't worry for now about if $\phi$ exists. It will be our goal later to prove it exists and calculate it in the cases we are interested in.)\newpage
-\end{myIndent}
-
-By {\color{OliveGreen}Green's $2$nd identity} we have that:
-$$-\int_U \phi^x(y)\triangle u(y) \df y = \int_{\partial U}u(y)\frac{\partial \phi^x}{\partial v}(y) - \Phi(y - x) \frac{\partial u}{\partial v}(y) \df S(y)\text{.}$$
-
-\phantom{.}\\And by combining that with our prior observation we get that:
-$$u(x) = \int_{\partial U} u(y)\left[\frac{\partial \phi^x}{\partial v}(y) - \frac{\partial (\tau_x\Phi)}{\partial v}(y)\right]\df S(y) + \int_U \left[\phi^x(y) - \Phi(y - x)\right]\triangle u(y)\df y$$
-
-\phantom{.}\\ Notably the prior expression writes $u$ purely in terms of $u|_{\partial U}$ and $\triangle u$ on $U$.\retTwo
-
-We define {\color{OliveGreen}\udefine{Green's function}}\udefine{ associated to the domain $\overline{U}$} to be the map:
-
-{\centering$G(x, y) \coloneqq \Phi(y - x) - \phi^x(y)$.\retTwo\par}
-
-And by the prior reasoning, we can conclude the following theorem:\retTwo
-
-\exTwo\ul{Theorem:} Suppose $u \in C^2(\overline{U})$ satisfies that $-\triangle u = f$ on $U$ and $u = g$ on $\partial U$ (where\\ $f$ and $g$ are continuous). Then:
-$$u(x) = -\int_{\partial U}u(y)\frac{\partial G}{\partial v}(x, y)\df S(y) + \int_U f(y) G(x, y)\df y\text{.}$$
-\begin{myIndent}\myComment
-	(Here $\frac{\partial G}{\partial v}(x, y) = \nabla_y G(x, y) \cdot v$.)\retTwo
-\end{myIndent}
-
-\hTwo\begin{myIndent}
-	\mySepFour
-\end{myIndent}
-
-Given an open set $U \subseteq \mathbb{R}^n$ with a $C^1$ boundary, another way we can interpret {\color{OliveGreen}Green's\\ function} associated to $\overline{U}$ is that it is the map satisfying that $-\triangle_y G(x, y) = \delta_x$ for all\\ $x, y \in U$ and $G(x, y) = 0$ for all $x \in U$ and $y \in \partial U$.\retTwo
-
-\exTwo\ul{Theorem:} For all $x, y \in U$ with $x \neq y$ we have that $G(x, y) = G(y, x)$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Fix $x, y \in U$ and define $w_1(z) \coloneqq G(x, z)$ and $w_2(z) \coloneqq G(y, z)$. Then $\triangle w_1(z) = 0$ for\\ all $z \in U - \{x\}$, $\triangle w_2(z) = 0$ for all $z \in U - \{y\}$, and $w_1(z) = w_2(z) = 0$ if $z \in \partial U$. Now let $\varepsilon > 0$ be such that $B_{2\varepsilon}(x) \cap B_{2\varepsilon}(y) = \emptyset$ and $B_{2\varepsilon}(x) \cup B_{2\varepsilon}(y) \subseteq U$.\retTwo
-	
-	By {\color{OliveGreen}Green's 2nd Identity} applied to the domain $V = U - (B_{\varepsilon}(x) \cup B_{\varepsilon}(y))$ we have that:
-
-	{\centering $0 = -\int_{\partial B_\varepsilon(x) \cup \partial B_\varepsilon(y)} w_1 \frac{\partial w_2}{\partial v} - w_2 \frac{\partial w_1}{\partial v}\df S$. \retTwo\par}
-
-	Or after some rearranging, we can equivalently say that:
-
-	{\centering $ \int_{\partial B_\varepsilon(y)}w_1 \frac{\partial w_2}{\partial v}\df S - \int_{\partial B_\varepsilon(y)}  w_2 \frac{\partial w_1}{\partial v}\df S =  \int_{\partial B_\varepsilon(x)} w_2 \frac{\partial w_1}{\partial v}\df S - \int_{\partial B_\varepsilon(x)} w_1 \frac{\partial w_2}{\partial v} \df S$ \retTwo\par}
-
-	But now observe the following:
-	\begin{myIndent}\exPPP
-		$w_1$ is a smooth function on $B_\varepsilon(y)$ (since it is harmonic on $U - \{x\}$). So, we can find a constant $C > 0$ with $|\nabla w_1| \leq C$ on $\overline{B_\varepsilon(y)}$. And then:
-
-		{\centering $\left|\int_{\partial B_\varepsilon(y)}  w_2 \frac{\partial w_1}{\partial v}\df S\right| \leq C\int_{\partial B_\varepsilon(y)} |w_2|\df S \leq C\varepsilon^{n-1} n\alpha(n) \max\limits_{z \in \partial B_\varepsilon(y)}|w_2(z)|$ \retTwo\par}
-
-		Next, $w_2(z) = \Phi(z - y) - \phi^y(z)$. But $\phi^y$ is a smooth (since it is harmonic) function around $y$. So there exists a constant $D > 0$ with $|\phi^y(z)| \leq D$ for all $z \in \overline{B_\varepsilon(y)}$.\newpage And now:
-
-		{\centering $ C\varepsilon^{n-1} n\alpha(n) \max\limits_{z \in \partial B_\varepsilon(y)}|w_2(z)| \leq CD\varepsilon^{n-1} n \alpha(n) + o(1)$ as $\varepsilon \to 0$ \retTwo\par}
-
-		This finishes proving that $\int_{\partial B_\varepsilon(y)}  w_2 \frac{\partial w_1}{\partial v}\df S \to 0$ as $\varepsilon \to 0$.\retTwo
-	\end{myIndent}
-
-	Analogous reasoning as in the prior observation shows that $\int_{\partial B_\varepsilon(x)} w_1 \frac{\partial w_2}{\partial v} \df S \to 0$ as\\ $\varepsilon \to 0$. And so, we can conclude that:
-
-	{\centering $\lim\limits_{\varepsilon \to 0^+}\int_{\partial B_\varepsilon(y)}w_1 \frac{\partial w_2}{\partial v}\df S = \lim\limits_{\varepsilon \to 0^+} \int_{\partial B_\varepsilon(x)} w_2 \frac{\partial w_1}{\partial v}\df S$ \retTwo\par}
-
-	Finally, we just have to compute these two limits.
-	\begin{myIndent}\exPPP
-		Note that:
-		
-		{\centering$\int_{\partial B_\varepsilon(y)}w_1 \frac{\partial w_2}{\partial v}\df S = -\frac{1}{n\alpha(n)\varepsilon^{n-1}}\int_{\partial B_\varepsilon(y)}w_1 \df S + \int_{\partial B_\varepsilon(y)} w_1 \frac{\partial \phi^y}{\partial v} \df S$.\retTwo\par}
-
-		As $\varepsilon \to 0$ we have that $-\frac{1}{n\alpha(n)\varepsilon^{n-1}}\int_{\partial B_\varepsilon(y)}w_1 \df S \to -w_1(y)$.\retTwo
-
-		Meanwhile, because $w_1$ and $\phi^y$ are smooth on $\overline{B_\varepsilon(y)}$ (since they are harmonic), we can find a constant $C$ such that $|w_1 \nabla \phi^y| \leq C$ on $\overline{B_\varepsilon(y)}$. And now:
-
-		{\centering $\left|\int_{\partial B_\varepsilon(y)} w_1 \frac{\partial \phi^y}{\partial v} \df S\right|  \leq C\varepsilon^{n-1}\alpha(n) n \to 0$ as $\varepsilon \to 0$.
-		\retTwo\par}
-
-		This finishes showing that $\lim\limits_{\varepsilon \to 0^+}\int_{\partial B_\varepsilon(y)}w_1 \frac{\partial w_2}{\partial v}\df S = -w_1(y)$.\retTwo
-
-		Analogous computations show $\lim\limits_{\varepsilon \to 0^+} \int_{\partial B_\varepsilon(x)} w_2 \frac{\partial w_1}{\partial v}\df S = -w_2(x)$\retTwo
-	\end{myIndent}
-
-	So, we've shown that $-G(x, y) = -w_1(y) = -w_2(x) = -G(y, x)$. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo\begin{myIndent}\mySepFour\end{myIndent}
-
-Right now I don't have the tools to prove when a {\color{OliveGreen}Green's function} does or does not\\ exist. However, I'll at least construct {\color{OliveGreen}Green's function} explicitely for the domain $\overline{B_1(0)}$.\\ [-8pt]
-\begin{myIndent}\pracTwo
-	First I'll find the correction function $\phi^x$ when $x \neq 0$.\retTwo
-
-	Given any $x \in \mathbb{R}^n - \{0\}$ let us denote $\widetilde{x} = \frac{x}{|x|^2}$. Importantly, if $x \in B_1(0)$ then\\ $|\widetilde{x}| > 1$. In turn, we know that $|x|(y - \widetilde{x}) \neq 0$ for all $y \in \overline{B}_1(0)$. And in turn, upon\\ [2pt] letting $\phi^x(y) = \Phi(|x|(y - \widetilde{x}))$, we have that:
-
-	{\center$\triangle \phi^x(y) = |x|^2\triangle \Phi(|x|(y - \widetilde{x})) = |x|^2 \cdot 0 = 0$ for all $y \in B_1(0)$.\retTwo\par}
-
-	Also note that if $|y| = 1$ then:
-
-	{\centering $|x|^2|y - \widetilde{x}|^2 = |y|^2|x|^2 - 2x \cdot y + 1 = 1|x|^2 - 2x \cdot y + |y|^2 = |y - x|^2$ \retTwo\par}
-
-	So $|x||y - \widetilde{x}| = |y - x|$ and this proves that $\phi^x(y) = \Phi(|x|(y - \widetilde{x})) = \Phi(y - x)$\\ for all $y \in \partial B_1(0)$.\retTwo
-
-	Meanwhile, if $x = 0$ then just set the correction function equal to:
-
-	{\centering $\phi^0 \equiv \begin{cases} 0 & \text{ if } n = 2\\ \frac{1}{n(n-2)\alpha(n)} & \text{ if } n = 3\text{.}\end{cases}$\newpage\par}
-
-	Constant functions are trivially harmonic and we know $\phi^0(y) = \Phi(y)$ trivially when\\ $|y| = 1$.
-
-	\mySepFour 
-
-	With that, we are basically done. In the case that $n \geq 3$ we have that:
-	\begin{myIndent}\exPPP
-		If $x \neq 0$ then:
-		
-		{\centering$G(x, y) = \Phi(y - x) - \Phi(|x|(y - \widetilde{x})) = \frac{1}{n(n - 2)\alpha(n)}\left(\frac{1}{|y - x|^{n-2}} - \frac{1}{|x|^{n-2}|y - \widetilde{x}|^{n-2}}\right)$\retTwo\par}
-
-		Meanwhile, $G(0, y) = \Phi(y) - \frac{1}{n(n - 2)\alpha(n)} = \frac{1}{n(n - 2)\alpha(n)}\left(\frac{1}{|y|^{n-2}} - 1\right)$.\retTwo
-	\end{myIndent}
-
-	As for the case $n = 2$, we have that:
-	\begin{myIndent}\exPPP
-		If $x \neq 0$ then:
-		
-		{\centering$G(x, y) = \Phi(y - x) - \Phi(|x|(y - \widetilde{x})) = \frac{-1}{2\pi}\left(\ln|y - x| - \ln(|x| \cdot |y - \widetilde{x}|)\right)$\retTwo\par}
-
-		Meanwhile, $G(0, y) = \Phi(y) - 0 = \frac{-1}{2\pi}\ln|y|$.\retTwo
-	\end{myIndent}
-\end{myIndent}
-
-\hTwo I'd like to use this computation to find an analog of the Poisson integral formula on \inLinkRap{Math 220c Poisson Integral Formula}{page 808}.\\ [-8pt]
-\begin{myIndent}\pracTwo
-	For all $n \geq 2$ and $1 \leq i \leq n$ we can calculate that $\frac{\partial}{\partial y_i}\left(\Phi(y - x)\right) = \frac{x_i - y_i}{n\alpha(n)|x - y|^n}$.\retTwo
-
-	In a similar vein, if $x \neq 0$ and $n \geq 2$ then:
-	
-	{\centering$\frac{\partial}{\partial y_i}\left(\Phi(|x|(y - \widetilde{x}))\right) = \frac{1}{n\alpha(n)|x|^{n-1}|y - \widetilde{x}|^{n-1}} \cdot \frac{|x|}{2|y - \widetilde{x}|} \cdot 2(y_i - \frac{x_i}{|x|^2}) = \frac{1}{n\alpha(n)} \cdot \frac{x_i - y_i|x|^2}{|x|^n |y - \widetilde{x}|^n}$\retTwo\par}
-
-	In particular, if $|y| = 1$ then $|x|^n |y - \widetilde{x}|^n = |y - x|^n$.\retTwo
-
-	Therefore, we get for all $n \geq 2$, $1 \leq i \leq n$, $x \in B_1(0) - \{0\}$, and $y \in \partial B_1(0)$ that:
-
-	{\centering$\frac{\partial}{\partial y_i}G(x, y) = \frac{-1}{n\alpha(n)} \cdot \frac{1 - |x|^2}{|x - y|^n} \cdot y_i$\retTwo\par}
-
-	Also, the prior result extends to when $x = 0$. After all,  because the correction term is constant we know that:
-
-	{\centering$\frac{\partial}{\partial y_i}G(x, y) = \frac{\partial \Phi}{\partial y_i}(y) = \frac{-1}{n\alpha(n)} \cdot \frac{1}{|y|^n} \cdot y_i = \frac{-1}{n\alpha(n)} \cdot \frac{1 - |x|^2}{|x - y|^n} \cdot y_i$\retTwo\par}
-
-	And finally, we can now compute that $\frac{\partial G}{\partial v}(x, y) = \frac{-1}{n\alpha(n)} \cdot \frac{1 - |x|^2}{|x - y|^n} \cdot |y|^2 = \frac{-1}{n\alpha(n)} \cdot \frac{1 - |x|^2}{|x - y|^n}$.\retTwo
-
-	With that, we can now conclude the following corollary:\retTwo
-\end{myIndent}
-
-\exTwo\ul{Theorem:} Suppose $u \in C^2(\overline{B_1(0)})$ satisfies that $\triangle u = 0$ on $B_1(0)$ and $u|_{\partial B_1(0)} = g$. Then for all $x \in B_1(0)$ we have that:
-
-{\centering $u(x) = \frac{(1 - |x|^2)}{n\alpha(n)}\int_{\partial B_1(0)} \frac{g(y)}{|x - y|^n} \df S(y)$ \retTwo\par}
-
-\hTwo\mySepTwo
-
-I need to move onto other topics. So, its time to talk about the heat equation.\newpage
-
-All exercises for this class are from the Evan's PDE book (see \inLinkRap{Citation 16}{citation 16}). Also as a reminder, $\triangle$ and $\nabla$ and $\partial/\partial v$ are always assumed to be derivative operators on only the spatial variables.\retTwo
-
-\Hstatement\blab{Exercise 2.10:} Suppose $u$ is smooth and satisfies $u_t - \triangle u = 0$ on $\mathbb{R}^n \times \mathbb{R}_{> 0}$.
-\begin{enumerate}
-	\item[(a)] Show that $w(x, t) \coloneqq u(\lambda x, \lambda^2 t)$ also satisfies that $w_t - \triangle w = 0$ on $\mathbb{R}^n \times \mathbb{R}_{> 0}$ for\\ every $\lambda \in \mathbb{R} - \{0\}$.
-	\begin{myIndent}\HexOne
-		Proof:\\
-		So long as $\lambda \neq 0$ we know that $\lambda^2 t \in \mathbb{R}_{>0}$ for all $t \in \mathbb{R}_{> 0}$. Hence, $w$ is well-defined for all $\lambda \in \mathbb{R} - \{0\}$.\retTwo
-
-		Next, note for any $1 \leq i \leq n$ that $\frac{\partial w}{\partial x_i} (x, t) = \lambda \frac{\partial u}{\partial x_i}(\lambda x, \lambda^2 t)$. In turn:
-		
-		{\centering$\frac{\partial^2 w}{\partial x_i^2} (x, t) = \lambda^2 \frac{\partial^2 u}{\partial^2 x_i}(\lambda x, \lambda^2 t)$ and $\triangle w(x, t) = \lambda^2 \triangle u(\lambda x, \lambda^2 t)$.\retTwo\par}
-
-		Similarly, we get that $w_t(x, t) = \lambda^2 u_t(\lambda x, \lambda^2 t)$. And now we can compute that:
-
-		{\centering $w_t(x, t) - \triangle w(x, t) = \lambda^2(u_t(\lambda x, \lambda^2 t) - \triangle u(\lambda x, \lambda^2 t)) = \lambda^2 \cdot 0 = 0$. \retTwo\par}
-	\end{myIndent}
-
-	\item[(b)] Show that $w(x, t) \coloneqq x \cdot \nabla u(x, t) + 2t u_t(x, t)$ satisfies that $w_t - \triangle w = 0$ on\\ $\mathbb{R}^n \times \mathbb{R}_{>0}$.
-	\begin{myIndent}\HexOne
-		Proof:\\
-		Note that due to the product rule plus the fact that derivatives commute with each other, we know for any $1 \leq i \leq n$ that:
-
-		{\centering\begin{tabular}{l}
-			$\partial_{x_i} w(x, t) = e_i \cdot \nabla u(x, t) + x \cdot \frac{\partial}{\partial x_i}\nabla u(x, t) + 2t\partial_{x_i} u_t$\\ [4pt]
-			$\phantom{\partial_{x_i} w(x, t)} = u_{x_i}(x, t) + x \cdot \nabla u_{x_i}(x, t) + 2t(u_{x_i})_t(x, t)$.
-		\end{tabular} \retTwo\par}
-
-		We can similarly take another partial derivative and get that:
-
-		{\centering\begin{tabular}{l}
-			$\partial_{x_i}^2 w(x, t) = u_{x_i, x_i}(x, t) + e_i \cdot \nabla u_{x_i}(x, t) + x \cdot \frac{\partial}{\partial x_i}\nabla u_{x_i}(x, t) + 2t\partial_{x_i}(u_{x_i})_t(x, t)$\\ [4pt]
-			$\phantom{\partial_{x_i}^2 w(x, t)} = 2u_{x_i, x_i}(x, t) + x \cdot \nabla u_{x_i, x_i}(x, t) + 2t(u_{x_i, x_i})_t(x, t)$.
-		\end{tabular} \retTwo\par}
-
-		And now we can conclude that:
-		
-		{\centering$\triangle w(x, t) = 2\triangle u(x, t) + x \cdot \nabla \triangle u(x ,t) + 2t \frac{\partial}{\partial t}\triangle u(x, t)$\retTwo\par}
-
-		Similarly, we can calculate that:
-
-		{\centering $w_t(x, t) = x \cdot \nabla u_t(x, t) + 2u_t(x, t) + 2t \frac{\partial}{\partial t}u_{t}(x, t)$ \retTwo\par}
-
-		And now we get that:
-		
-		{\centering\begin{tabular}{l}
-			$w_t(x, t) - \triangle w(x, t)$\\
-			$\phantom{aaaaaaa} = 2(u_t(x, t) - \triangle u(x, t)) + x \cdot \nabla (u_t - \triangle u)(x, t) + 2t \frac{\partial}{\partial t}(u_t - \triangle u)(x, t)$\\ [10pt]
-			$\phantom{aaaaaaa} = 2(0) + x \cdot 0 + 2t (0) = 0$. $\blacksquare$
-		\end{tabular}\retTwo\par}
-	\end{myIndent}
-\end{enumerate}
-
-\hTwo Now recall from \inLinkRap{Page 921 Fundamental Solution}{page 921} what the fundamental solution to the equation $u_t - \triangle u = 0$ on $\mathbb{R}^n \times \mathbb{R}_{> 0}$ is. In math 148 we denoted it $S^{(n)}$. In math 231 we will denote it $\Phi$.\newpage
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The last thing I will probably get to take notes on before returning to differential geometry is finally addressing the incomplete proof \hypertarget{idk reference 3}{on} \inLinkRap{incomplete proof page 925}{pages 924-925}. For the sake of completeness I will not assume a normalized constant of heat transport when I'm showing the following.\retTwo
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\exTwo\ul{Proposition:} Let $\Phi(x, t) = \frac{1}{(2\pi \kappa t)^{n/2}} e^{\frac{-|x|^2}{4\kappa t}}$. Also suppose $f \in C^{2,1}(\mathbb{R}^n \times \mathbb{R}_{\geq 0})$ with $f$ and all its derivatives bounded by a constant. Then:
-
-{\centering$u(x, t) \coloneqq \int_0^t \int_{\mathbb{R}^n} f(y, s)\Phi(x - y, t - s)\df y\df s$\\ [4pt]\par}
-
-satisfies that:
-
-{\centering$\lim\limits_{\substack{t \to 0 \\ x^\prime \to x}}u(x^\prime, t) = 0$, that $u \in C^{2,1}(\mathbb{R}^n \times \mathbb{R}_{>0})$, and $u_t - \kappa \triangle u = f$.\retTwo\par}
-
-\begin{myIndent}\exThreeP
-	Proof:\\
-	See the work on \inLinkRap{incomplete proof page 925}{pages 924-925} for why $\lim\limits_{\substack{t \to 0 \\ x^\prime \to x}}u(x^\prime, t) = 0$.\retTwo
-	
-	Now we just need to show the other claims. To do this, I will first change variables and write $u(x, t) = \int_0^t \int_{\mathbb{R}^n} f(x - y, t - s)\Phi(y, s) \df y \df s$.\retTwo
-
-	We'll in particular write $G(x, t, s) \coloneqq \int_{\mathbb{R}^n} f(x - y, t - s)\Phi(y, s)\df y$.\retTwo
-
-	Note that $G_t, G_{x_i}$, and $G_{x_i, x_j}$ all exist, equal what they should equal, and are continuous on $\{(x, t, s) : x \in \mathbb{R}^n, t > 0, \text{ and } 0 < s < t\}$.
-	\begin{myIndent}\exPPP
-		I'll only show this for the $t$th partial derivative. Note that if $0 < s_0 < s < t < s_1$ then:
-		
-		{\centering$|f_t(x - y, t - s)\Phi(y, s)| \leq \|f_t\|_u\frac{1}{\sqrt{4 \pi \kappa s_0}} e^{\frac{-|y|^2}{4\kappa s_1}}$ where the latter is integrable.\retTwo\par}
-
-		Thus by Leibniz' rule applied to a properly chosen neighborhood containing any $(x, t, s)$ we are interested in, we can conclude that:
-		
-		{\centering$G_t(x, t, s) = \int_{\mathbb{R}^n} f_t(x - y, t - s)\Phi(y, s)\df y$.\retTwo\par}
-		
-		Also as $f_t(x - y, t - s)\Phi(y, s)$ is continuous, the same bound from before shows that $G_t$ is continuous.\retTwo
-	\end{myIndent}
-
-	I'll furthermore point out that $f$ can be uniquely extended continuously to $\mathbb{R}^n \times \mathbb{R}_{\geq 0}$ via a result I am about to prove in a tangent, and then nonuniquely extended to a continuous bounded function on all of $\mathbb{R}^n \times \mathbb{R}$ via the Tietz extension theorem. We shall choose such an extension and it doesn't matter which we pick since for the computations of $u_t$ and $\triangle u$ we will only access the value of $f$ on $\mathbb{R}^n \times \mathbb{R}_{\geq 0}$.
-\end{myIndent}
-\pracOne\mySepTwo
-I'll actually prove a slightly stronger statement in this tangent because why not?\retTwo
-
-\ul{Proposition:} Suppose $D \subseteq \mathbb{R}^n$ is an embedded $C^1$ submanifold of codimension $0$ with a nonempty boundary. If $f: D^\circ \to \mathbb{R}$ is a $C^1$ map with  $|\nabla f|$ bounded on $D^\circ$, then for all $x \in \partial D$ we have that $\lim_{x^\prime \to x} f(x^\prime)$ exists.
-\begin{myIndent}\pracTwo 
-	Proof:\\
-	Let $(V, \varphi)$ be a smooth chart on $D$ containing $x$. Then let $\widehat{V} = \varphi(V)$ and $\widehat{x} = \varphi(x)$. Note\newpage that $(V, \varphi)$ must be a boundary chart as $x \in \partial D$. Hence, without loss of generality we can assume that $\widehat{x} \in \partial \mathbb{R}_{\geq 0}^n$ and $f \circ \varphi^{-1}$ is defined on $\widehat{V} \cap (\mathbb{R}_{>0}^n)$. Furthermore, because $\varphi$ is a homeomorphism, we know that $\lim_{x^\prime \to x} f(x^\prime)$ exists iff $\lim_{\widehat{x^\prime} \to \widehat{x}} f \circ \varphi^{-1}(\widehat{x^\prime})$ exists. And finally, if we restrict $V$ to the interior of a compact subneighborhood of $x$, we can guarentee that $\|Df \varphi^{-1}\|_{\opnorm}$ is bounded on $\widehat{V}$. In turn, we will get that $|\nabla (f \circ \varphi^{-1})|$ is also bounded on $D^\circ$.\retTwo
-
-	Based on the prior reasoning, it thus suffices to assume $D$ is an open subset of $[0, \infty)^n$\\ and $f \in C^1(D \cap (0, \infty)^n, \mathbb{R})$ with $|\nabla f|$ bounded by some constant. Also, upon\\ writing $x = (x_1, \ldots, x_n)$, we know at least one $x_i$ is zero. By permuting our\\ coordinates if necessary we can always make it so that specifically $x_n = 0$.\retTwo
-
-	Pick $R > 0$ such that $B_R(x) \cap [0, \infty)^n \subseteq D$. Then make the key observation that\\ $B_R(x) \cap (0, \infty)^n$ is convex. As a result, if $|\nabla f(y)| \leq C$ for all $y \in D$, we have that:
-
-	{\centering $|f(y_1) - f(y_2)| \leq C|y_2 - y_1|$ for all $y_1, y_2 \in B_R(x) \cap (0, \infty)^n$. \retTwo\par}
-
-	This lets us conclude that if $\{x_k\}_{k \in \mathbb{N}}$ is \textit{any} sequence in $D$ converging to $x$, then\\ $\{f(x_k)\}_{k \in \mathbb{N}}$ is a Cauchy sequence (and thus converges).
-	\begin{myIndent}\exPPP
-		Why?\\
-		For any $\varepsilon > 0$ there exists $N$ with $|x_m - x_n| < \varepsilon / C$ for all $m, n \geq N$. In turn, $|f(x_m) - f(x_n)| < \varepsilon$ for all $m, n \geq N$.\retTwo
-	\end{myIndent}
-
-	Also, if $\{x_k\}_{k \in \mathbb{N}}$ and $\{y_k\}_{k \in \mathbb{N}}$ are differing sequences in $D$ converging to $x$ then $\{f(x_k)\}_{k \in \mathbb{N}}$ and $\{f(y_k)\}_{k \in \mathbb{N}}$ must converge to the same thing.
-	\begin{myIndent}\exPPP
-		Why?\\
-		Suppose to the contrary that they don't and then construct a new sequence by\\ $z_{2k - 1} = x_k$ and $z_{2k} = y_k$ for all $k$. Then $\{f(z_k)\}_{k \in \mathbb{N}}$ will have two distinct\\ subsequential limits (and thus not converge). Yet we also know $\{z_k\}_{k \in \mathbb{N}}$ converges to $x$ in $D$. This contradicts our prior observation. \pracTwo $\blacksquare$
-	\end{myIndent}
-\end{myIndent}
-\mySepTwo\hTwo
-
-\begin{myIndent}\exThreeP
-	Continuing where I left off, if $x \in \mathbb{R}^n$, $t \in \mathbb{R}$, and  $0 < s_0 < s < s_1$ then:
-	
-	{\centering$|f(x - y, t - s) \Phi(y, s)| \leq \|f\|_u\frac{1}{\sqrt{4 \pi \kappa s_0}} e^{\frac{-|y|^2}{4\kappa s_1}}$\retTwo\par}
-
-	So by Leibniz' rule, we know that $G$ is a well-defined continuous function on the\\ set $\{(x, t, s) \in \mathbb{R}^n \times \mathbb{R} \times (0, \infty)\}$.\retTwo
-
-	Now, we're ready to define $H(x, t, a) \coloneqq \int_0^a G(x, t, s)\df s$ on $\mathbb{R}^n \times \mathbb{R} \times (0, \infty)$.\\ Importantly, $\|G\|_u \leq \|f\|_u$ for all $(x, t, s) \in \mathbb{R}^n \times \mathbb{R} \times (0, \infty)$. So, $H$ is well-defined\\ and continuous. Plus, by the fundamental theorem of calculus we have that:
-	
-	{\centering$\frac{\partial H}{\partial a}(x, t, a) = G(x, t, a)$ for all $(x, t, a) \in \mathbb{R}^n \times \mathbb{R} \times (0, \infty)$.\retTwo\par}
-
-	Next note that $|G_t(x, t, s)| \leq \|f_t\|_u$ for all:
-	
-	{\centering$(x, t, s) \in \{(x, t, s) : x \in \mathbb{R}^n, t > 0, \text{ and } 0 < s < t\}$.\retTwo\par}
-
-	This is enough to show by Leibniz's rule that for any $x \in \mathbb{R}^n$, $t > 0$, and $0 < a \leq t$ that $\frac{\partial H}{\partial t}(x, t, a)$ exists and equals $\int_0^a G_t(x, t, s)\df s$.\newpage
-
-	Now, we can apply chain rule to get that if $x \in \mathbb{R}^n$ and $t > 0$ then:
-
-	{\centering\begin{tabular}{l} 
-		$u_t(x, t) = \frac{\partial H(x, t, t)}{\partial t} = \int_0^t G_t(x, t, s)\df s + G(x, t, t)$\\ [4pt]
-		$\phantom{u_t(x, t) = \frac{\partial H(x, t, t)}{\partial t}} = \int_0^t \int_{\mathbb{R}^n} f_t(x - y, t - s)\Phi(y, s)\df y \df s + \int_{\mathbb{R}^n}f(x - y, 0)\Phi(y, t)$
-	\end{tabular}\retTwo\par}
-
-	Meanwhile, because $|G_{x_i}(x, t, s) \leq \|f_{x_i}\|_u$ and $|G_{x_i, x_j}(x, t, s)| \leq \|f_{x_i, x_j}\|_u$ for all:
-
-	{\centering$(x, t, s) \in \{(x, t, s) : x \in \mathbb{R}^n, t > 0, \text{ and } 0 < s < t\}$,\\ [4pt]\par}
-
-	we can analogously apply Leibniz's rule to get that:
-	
-	{\centering\begin{tabular}{l}
-	$u_{x_i, x_i}(x, t) = \frac{\partial^2 H}{\partial x_i^2}(x, t, t) = \int_{0}^t G_{x_i, x_i}(x, t, s)\df s$\\ [4pt]
-	$\phantom{u_{x_i, x_i}(x, t) = \frac{\partial^2 H}{\partial x_i^2}(x, t, t)} = \int_0^t \int_{\mathbb{R}^n} f_{x_i, x_i}(x - y, t- s)\Phi(y, s)\df y \df s$.
-	\end{tabular}\retTwo\par}
-
-	And with that the hard part is now done because we have successfully moved the derivative operators inside our integral expression and proven that:
-
-	{\centering\begin{tabular}{l}
-		$(\partial_t - \triangle)u(x, t)$\\ [2pt]
-		$\phantom{aaaaaa} = \int_0^t \int_{\mathbb{R}^n}(\partial_t - \triangle)f(x - y, t - s)\Phi(y, s)\df y \df s + \int_{\mathbb{R}^n}f(x - y, 0)\Phi(y, t)\df y$.
-	\end{tabular} \retTwo\par}
-
-	\mySepThree 
-
-	Now we still need to actually show for any fixed $(x, t) \in \mathbb{R}^n \times \mathbb{R}_{>0}$ that our awful integral expression evaluates to $f(x, t)$. To do this, we consider any fixed $0 < \varepsilon < t$ and then we set:
-	\begin{itemize}
-		\item $I_\varepsilon \coloneqq \int_\varepsilon^t \int_{\mathbb{R}^n}(\partial_t - \triangle)f(x - y, t - s)\Phi(y, s)\df y \df s$
-		\item $J_\varepsilon \coloneqq \int_0^\varepsilon \int_{\mathbb{R}^n}(\partial_t - \triangle)f(x - y, t - s)\Phi(y, s)\df y \df s$
-		\item $K \coloneqq \int_{\mathbb{R}^n}f(x - y, 0)\Phi(y, t)\df y$.\retTwo
-	\end{itemize}
-
-	Note that $(\partial_t - \triangle)u(x, t) = I_\varepsilon + J_\varepsilon + K$.\retTwo
-
-	\ul{Claim 1:} $J_\varepsilon \to 0$ as $\varepsilon \to 0^+$.
-	\begin{myIndent}\exPPP
-		Why?\\
-		We know from our assumptions on $f$ that $\|f_t - \triangle f\|_u < \infty$. In turn, we have that:
-		
-		{\centering$|J_\varepsilon| \leq \varepsilon \|f_t - \triangle f\|_u \to 0$ as $\varepsilon \to 0$\retTwo\par}
-	\end{myIndent}
-
-	\ul{Claim 2:} $I_\varepsilon \to f(x, t) - K$ as $\varepsilon \to 0^+$.
-	\begin{myIndent}\exPPP
-		Why?\\
-		Observe that:
-
-		{\centering\begin{tabular}{l}
-			$\int_\varepsilon^t \int_{\mathbb{R}^n}f_t(x - y, t - s)\Phi(y, s)\df y \df s$\\ [4pt]
-			$\phantom{aaaaaaaaaa} = \int_{\mathbb{R}^n} \int_\varepsilon^t f_t(x - y, t - s)\Phi(y, s) \df s \df y$ {\color{red}(by Fubini)}\\ [4pt]
-			$\phantom{aaaaaaaaaa} = -\int_{\mathbb{R}^n} \int_\varepsilon^t \frac{\partial f(x - y, t - s)}{\partial s}\Phi(y, s) \df s \df y$\\ [4pt]
-			$\phantom{aaaaaaaaaa} = -\int_{\mathbb{R}^n} f(x - y, 0)\Phi(y, t)\df y + \int_{\mathbb{R}^n} f(x - y, t - \varepsilon)\Phi(y, \varepsilon) \df y$\\
-			$\phantom{aaaaaaaaaaaa = -\int_{\mathbb{R}^n} f(x - y, 0)\Phi(y, t)\df y} + \int_{\mathbb{R}^n} \int_\varepsilon^t f(x - y, t - s)\Phi_t(y, s) \df s \df y$\\
-			$\phantom{aaaaaaaaaaaaaaaaaa = -\int_{\mathbb{R}^n} f(x - y, 0)\Phi(y, t)\df y}$ {\color{red}(by integration by parts)}\\ [4pt]
-			$\phantom{aaaaaaaaaa} = -K + \int_{\mathbb{R}^n} f(x - y, t - \varepsilon)\Phi(y, \varepsilon) \df y$\\
-			$\phantom{aaaaaaaaaaaaaaaaa - K} + \int_\varepsilon^t\int_{\mathbb{R}^n} f(x - y, t - s)\Phi_t(y, s) \df y \df s$ {\color{red}(by Fubini)}.
-		\end{tabular}\newpage\par}
-
-		Meanwhile, because $\Phi$ and all its derivatives vanish at infinity, we can conclude via integration by parts that for any $1 \leq i \leq n$ and fixed $\varepsilon \leq s \leq t$ that:
-
-		{\center\begin{tabular}{l}
-			$\int_{\mathbb{R}^n} f_{x_i, x_i}(x - y, t - s)\Phi(y, s)\df y = -\int_{\mathbb{R}^n}\frac{\partial(f_{x_i}(x - y, t - s))}{\partial y_i} \Phi(y, s) \df y$\\ [4pt]
-			$\phantom{\int_{\mathbb{R}^n} f_{x_i, x_i}(x - y, t - s)\Phi(y, s)\df y} = \int_{\mathbb{R}^n} f_{x_i}(x - y, t - s)\Phi_{y_i}(y, s) \df y$\\ [4pt]
-			$\phantom{\int_{\mathbb{R}^n} f_{x_i, x_i}(x - y, t - s)\Phi(y, s)\df y} = -\int_{\mathbb{R}^n} \frac{\partial f(x - y, t - s)}{\partial y_i}\Phi_{y_i}(y, s) \df y$\\ [4pt]
-			$\phantom{\int_{\mathbb{R}^n} f_{x_i, x_i}(x - y, t - s)\Phi(y, s)\df y} = \int_{\mathbb{R}^n} f(x - y, t - s)\Phi_{y_i, y_i}(y, s) \df y$.\\ [4pt]
-		\end{tabular}\retTwo\par}
-
-		So in conclusion, we get that:
-
-		{\centering\begin{tabular}{l}
-			$I_\varepsilon = -K + \int_{\mathbb{R}^n}f(x - y, t - \varepsilon)\Phi(y, \varepsilon)\df y + \int_\varepsilon^t \int_{\mathbb{R}^n}f(x - y, t - s)(\Phi_t - \triangle \Phi)(y, s)\df y \df s$
-		\end{tabular}\retTwo\par}
-
-		But now $\Phi$ satisfies the (homogeneous) heat equation. So the last integral cancels and we are left with:
-
-		{\centering$I_\varepsilon = \int_{\mathbb{R}^n} f(x - y, t - \varepsilon)\Phi(y, \varepsilon)\df y - K$.\retTwo\par}
-
-		Now note that:
-		
-		{\centering\begin{tabular}{l}
-			$\int_{\mathbb{R}^n} f(x - y, t - \varepsilon)\Phi(y, \varepsilon)\df y$\\ [4pt]
-			$\phantom{aaaaaaa} = \int_{\mathbb{R}^n} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y + \int_{\mathbb{R}^n} f(x - y, t)\Phi(y, \varepsilon)\df y$
-		\end{tabular}\retTwo\par}
-
-		I claim that $\int_{\mathbb{R}^n} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y \to 0$ as $\varepsilon \to 0^+$.\\ [-8pt]
-		\begin{myIndent}\pracTwo
-			After all, since $f$ is continuous (and thus in particular uniformly continuous on a compact ball containing $(x, t)$) we can for any $\kappa > 0$ pick some $\delta > 0$ such that $|f(x - y, t - \varepsilon) - f(x - y, t)| < \kappa$ for all $y \in \overline{B_\delta}(x)$ and $\varepsilon < \delta$. In turn for $\varepsilon < \delta$ we have that:
-
-			{\centering\begin{tabular}{l}
-				$\left|\int_{\overline{B_\delta(x)}} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y\right|$\\ [8pt]
-				$\phantom{aaaaaaaaaaaaaaaa} \leq \kappa\int_{\overline{B_\delta(x)}}\Phi(y, \varepsilon)\df y \leq \kappa \int_{\mathbb{R}^n}\Phi(y, \varepsilon) \df y = \kappa$.
-			\end{tabular}\retTwo\par}
-			
-			Yet simultaneously, because $|f(x - y, t - \varepsilon) - f(x - y, t)|$ is bounded by $2\|f\|_u$, it is an easy to establish fact that:
-
-			{\centering\begin{tabular}{l}
-				$\lim\limits_{\varepsilon \to 0^+}\int_{B_\delta(x)^\comp} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y \to 0$ as $\varepsilon \to 0$
-			\end{tabular}\retTwo\par}
-
-			Therefore:
-			
-			{\centering\begin{tabular}{l}
-				$\limsup\limits_{\varepsilon \to 0^+}\left|\int_{\mathbb{R}^n} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y\right|$\\ [8pt]
-				$\phantom{aaaaaaaaaaaa} = \limsup\limits_{\varepsilon \to 0^+}\left|\int_{\overline{B_\delta(x)}} \left[f(x - y, t - \varepsilon) - f(x - y, t)\right]\Phi(y, \varepsilon)\df y\right| \leq \kappa$
-			\end{tabular}\retTwo\par}
-
-			And since $\kappa$ was arbitrary, we can take $\kappa \to 0$ to finish showing this claim.\retTwo
-		\end{myIndent}
-
-		Meanwhile, note that $w(x, \varepsilon) \coloneqq \int_{\mathbb{R}^n} f(x - y, t)\Phi(y, \varepsilon)\df y$ is just the solution\\ to the (homogeneous) heat equation $w_t - \triangle w = 0$ with an initial value of\\ $w(x, 0) = f(x, t)$. So we can already identify from the proof on \inLinkRap{Heat Equation Homogeneous Solution page 921}{pages 921-922}\\ that $\int_{\mathbb{R}^n} f(x - y, t)\Phi(y, \varepsilon)\df y \to f(x, t)$ as $\varepsilon \to 0^+$.\retTwo
-
-		This finishes showing that $I_\varepsilon \to f(x, t) - K$ as $\varepsilon \to 0$.\retTwo
-	\end{myIndent}
-
-	And now adding together the limits we just proved finishes showing that:
-	
-	{\centering$u_t(x, t) - \triangle u(x, t) = f(x, t)$. $\blacksquare$\newpage\par}
-\end{myIndent}
-
-\hTwo\dispDate{10/23/2026}
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\blect{Math 250A Lecture Notes:}\\
-Today and maybe tomorrow I need to take lecture notes for this class and also do\\ homework. Once I've dealt with that, I can go back to taking PDE notes.\retTwo
-
-To start off, I want to give an actual atlas for $S^n \subseteq \mathbb{R}^{n+1}$. Note that this is in fact\\ an embedded submanifold as it is the regular zero set of $\Phi: \mathbb{R}^{n+1} \to \mathbb{R}$ given by\\ $\Phi(x) = |x|^2 - 1$. Note that all the following reasoning is heavily inspired by work on\\ \inLinkRap{placeholder}{page 241} showing that $\mathbb{C}_\infty$ is homeomorphic to $S^2$.
-\begin{myIndent}\pracTwo
-	Let $U_1 = S^n - \{(0, \ldots, 0, 1)\}$ and let $\widehat{U}_1 = \mathbb{R}^n$. We define:
-	\begin{itemize}
-		\item $\varphi_1 : \mathbb{R}^{n+1} - \{(0, \ldots, 0, 1)\} \to \widehat{U}_1$ by:
-		
-		{\centering$\varphi_1(x_1, \ldots, x_n, x_{n+1}) \coloneqq (\frac{x_1}{1 - x_{n+1}}, \ldots, \frac{x_n}{1 - x_{n+1}})$\retTwo\par}
-
-		\item $\psi_1 : \widehat{U}_1 \to \mathbb{R}^{n+1}$ by $\psi_1(x_1, \ldots, x_n) \coloneqq (\frac{2x_1}{1 + |x|^2}, \ldots, \frac{2x_n}{1 + |x|^2}, \frac{|x|^2 - 1}{1 + |x|^2})$.\retTwo
-	\end{itemize}
-
-	Note that $\varphi_1$ is a smooth map. It follows that it's restriction to $U_1$ will still be a smooth\\ map with respect to the smooth structure on the open submanifold $U_1 \subseteq S^n \subseteq \mathbb{R}^{n+1}$.\retTwo
-
-	Meanwhile, note that $\psi_1$ is a smooth map. Furthermore:
-	
-	{\centering$|\psi_1(x)|^2 = \frac{1}{(1 + |x|^2)^2}(4|x|^2 + (|x|^2 - 1)^2) =  \frac{1}{(1 + |x|^2)^2}(|x|^4 + 2|x|^2 + 1) = 1$.\retTwo\par}
-
-	So, $\psi_1$ maps into $S^n$. \retTwo
-
-	We can further note that $(0, \ldots, 0, 1) \notin \psi_1(\widehat{U}_1)$. And since $U_1 \subseteq S^n \subseteq \mathbb{R}^{n+1}$ is an \textit{embedded} submanifold, we can thus conclude that restricting the codomain of $\psi_1$ does not change that $\psi_1$ is a smooth map.\retTwo
-
-	With that, we've proven that $\varphi_1: U_1 \to \widehat{U}_1$ and $\psi_1: \widehat{U}_1 \to U_1$ are both smooth maps. Finally, I claim that $\psi_1 \circ \varphi_1 = \myId_{U_1}$ and $\varphi_1 \circ \psi_1 = \myId_{\widehat{U}_1}$.
-	\begin{myIndent}\exPPP
-		You do this computation yourself. There's no fancy ideas.\retTwo
-	\end{myIndent}
-
-	And with that, we've proven that $(U_1, \varphi_1)$ is a smooth chart on $S^n$.\retTwo
-
-	\mySepThree
-
-	In a similar vein, if $U_2 = S^{n} - \{(0, \ldots, 0, -1)\}$ then we can define another smooth chart $(U_2, \varphi_2)$ on $S^{n}$ by:
-
-	\begin{itemize}
-		\item $\varphi_2(x_1, \ldots, x_{n+1}) = (\frac{x_1}{1 + x_{n+1}}, \ldots, \frac{x_n}{1 + x_{n+1}})$,
-		\item $\varphi_2^{-1}(x_1, \ldots, x_n) = (\frac{2x_1}{1 + |x|^2}, \ldots, \frac{2x_n}{1 + |x|^2}, \frac{1 - |x|^2}{1 + |x|^2})$.\retTwo
-	\end{itemize}
-\end{myIndent}
-
-The prior two charts $(U_1, \varphi_1)$ and $(U_2, \varphi_2)$ are called the \udefine{stereographic projections} and\\ they let you cover $S^n$ with the fewest possible charts.
-\begin{myIndent}\myComment
-	(We can't cover $S^n$ with just a single chart (smooth or not) because that would imply the compact set $S^n$ is homeomorphic to an open subset of $\mathbb{R}^n$ (since $S^n$ has no boundary). But that's impossible.)\newpage
-\end{myIndent}
-
-Sometimes, we want to use a smooth graph chart instead though. I'll construct that here.
-\begin{myIndent}\pracTwo
-	Let $U = \{(x_1, \ldots, x_{n+1}) \in S^{n} : x_{n+1} > 0\}$. Next set $\widehat{U} = B_1(0) \subseteq \mathbb{R}^n$. And finally, define the maps:
-	\begin{itemize}
-		\item $\varphi: \mathbb{R}^{n+1} \to \mathbb{R}^n$ by $\varphi(x_1, \ldots, x_n, x_{n+1}) \coloneqq (x_1, \ldots, x_n)$,
-		\item $\psi: \widehat{U} \to \mathbb{R}^{n+1}$ by $\psi(x_1, \ldots, x_n) = (x_1, \ldots, x_n, \sqrt{1 - x_1^2 - \ldots - x_n^2})$.\retTwo
-	\end{itemize}
-
-	By identical reasoning as before, these become smooth maps from $U$ to $\widehat{U}$ and $\widehat{U} \to U$ respectively. And identically to before, we can prove that $\psi \circ \varphi = \myId_U$ and $\varphi \circ \psi = \myId_{\widehat{U}}$.\retTwo
-
-	This finishes showing that $(U, \varphi|_{U})$ is a smooth chart on $S^{n}$.\retTwo
-\end{myIndent}
-
-In the prior construction, we can also obviously make the dependent variable in\\ our graph any $x_i$ instead of just $x_{n+1}$. Also, instead of considering the open set\\ $\{(x_1, \ldots, x_{n+1}) \in S^{n} : x_{n+1} > 0\}$ we can insetad consider the open set\\ $\{(x_1, \ldots, x_{n+1}) \in S^{n} : x_{n+1} < 0\}$. And then we just have to negate $\sqrt{1 - x_1^2 - \ldots - x_n^2}$ in our expression for the inverse map.\retTwo
-
-\Hstatement\blab{Set 3 Problem 1:} Note that Oprea writes $\mSpan((x_1, \ldots, x_{n+1})) \in \mathbb{RP}^n$ as $[x_1 : \cdots : x_{n+1}]$.
-\begin{enumerate}
-	\item[(i)] Show that the map $q: S^2 \to \mathbb{RP}^2$ given by $q(x, y, z) = [x : y : z]$ is a smooth local diffeomorphism.
-	\begin{myIndent}\HexOne
-		Given any $(x_0, y_0, z_0) \in S^2$ we know at least one coordinate is nonzero. Without loss of generality, I will assume $z_0 > 0$. After all, the argument remains basically identical if $z_0 < 0$. And if $z_0 = 0$ then we can just rename our coordinates and do the exact same proof on our renamed coordinates.\retTwo
-
-		Let $U = \{(x, y, z) \in S^2 : z > 0\}$. Then we have a smooth parametrization\\ $X: B_1(0) \subseteq \mathbb{R}^2 \to U$ given by $X(x, y) = (x, y, \sqrt{1 - x^2 - y^2})$. In other\\ words, $(U, X^{-1})$ is a smooth chart on $S^2$ containing $(x_0, y_0, z_0)$.\retTwo
-
-		Meanwhile, recall that $V = \{[x:y:z] \in \mathbb{RP}^2 : z \neq 0\}$ and $\psi: V \to \mathbb{R}^2$ given by $\psi([x:y:z]) = (\frac{x}{z}, \frac{y}{z})$ define a smooth chart on $\mathbb{RP}^2$. In particular, we have that $q(U) \subseteq V$.\retTwo
-
-		To check that $q$ is smooth and a local diffeomorphism, it suffices to show that $q$ is smooth with respect to the local coordinates $(U, X^{-1})$ and $(V, \psi)$, and also that\\ $\Df(\psi \circ q \circ X)$ is invertible on $B_1(0)$. Fortunately, this is easy.
-		\begin{myIndent}\HexTwoP
-			Note that $\widehat{q} \coloneqq \psi \circ q \circ X: B_1(0) \to \mathbb{R}^2$ is given by:
-			
-			{\centering$\widehat{q}(x, y) = (\frac{x}{\sqrt{1 - x^2 - y^2}}, \frac{y}{\sqrt{1 - x^2 - y^2}})$.\retTwo\par}
-
-			This is a smooth map on $B_1(0)$. Also:
-			$$\Df \widehat{q}(x, y) = \begin{bmatrix} \frac{1 - y^2}{(1 - x^2 - y^2)^{3/2}} & \frac{xy}{(1 - x^2 - y^2)^{3/2}} \\ \frac{xy}{(1 - x^2 - y^2)^{3/2}} & \frac{1 - x^2}{(1 - x^2 - y^2)^{3/2}}\end{bmatrix} = \frac{1}{(1 - x^2 - y^2)^{3/2}}\begin{bmatrix} 1 - y^2 & xy \\ xy & 1 - x^2\end{bmatrix}$$\newpage
-
-			Since $\frac{1 - y^2}{(1 - x^2 - y^2)^{3/2}} \neq 0$ ever, we can thus conclude that $\Df \widehat{q}(x, y)$ is singular iff:
-			
-			{\centering$\begin{bmatrix} 1 - y^2 & xy \\ xy & 1 - x^2\end{bmatrix}$ is singular.\retTwo\par}
-
-			This happens iff $0 = (1 - y^2)(1 - x^2) - x^2 y^2 = 1 - x^2 - y^2$. Yet the latter never happens for all $(x, y) \in B_1(0)$.\retTwo
-		\end{myIndent}
-	\end{myIndent}
-
-	\item[(ii)] Let $f: S^2 \to \mathbb{R}^4$ be given by $f(x, y, z) = (x^2 - y^2, xy, xz, yz)$. Show that $f$ is a smooth immersion.
-	\begin{myIndent}\HexOne
-		To start off, let $\iota: S^2 \hookrightarrow \mathbb{R}^3$ be the embedding map. Also let $F: \mathbb{R}^3 \to \mathbb{R}^4$ be defined by $F(x, y, z) =(x^2 - y^2, xy, xz, yz)$. Then we have that $f = F \circ \iota$. Note that because $F$ an $\iota$ are both smooth, we trivially have that $f$ is smooth. The harder part is showing that $f$ is an immersion.\retTwo
-
-		Now $\Df F(x, y, z) = \begin{bmatrix} 2x & -2y & 0 \\ y & x & 0 \\ z & 0 & x \\ 0 & z & y\end{bmatrix}$.\retTwo
-
-		Based on the above expression, we can now conclude that $\Df F$ is full rank at most points of $S^2$. After all:
-		\begin{itemize}
-			\item If $x \neq 0$, $y \neq 0$, and $z \neq 0$, then the determinant of the bottom three rows\\ is $-2xyz \neq 0$. 
-			\item If $z = 0$ then our matrix simplifies and we can show that $\Df F(x, y, z)$ has full\\ rank if and only if either $x \neq 0$ or $y \neq 0$.
-			\item If $x = 0$ and $y \neq 0$ and $z \neq 0$ then we can also simplify our matrix and show\\ that $\Df F(x, y, z)$ has full rank.
-			\item And if $y = 0$ and $x \neq 0$ and $z \neq 0$, then we similarly can show that\\ $\Df F(x, y, z)$ has full rank.\retTwo
-		\end{itemize}
-
-		In other words, the only points of $S^2$ where $\Df F$ is not full rank are $(0, 0, 1)$\\ and $(0, 0, -1)$. Since a composition of injective linear maps is injective, we can\\ thus conclude that $\df f_p$ is injective for all $p \in S^2 - \{(0, 0, 1), (0, 0, -1)\}$.\retTwo
-
-		As for showing that $\df f_{(0, 0, \pm 1)}$ is injective, we need to show that:
-		
-		{\centering$T_{(0, 0, \pm 1)} S^2 \cap \ker(\df F_{(0, 0, \pm 1)}) = \{0\}$.\retTwo\par}
-
-		Fortunately, $S^2$ is regular zero set of $\Phi: \mathbb{R}^{3} \to \mathbb{R}$ given by $\Phi(x) = |x|^2 - 1$. Therefore:
-
-		{\centering $T_{(0, 0, \pm 1)} S^2 = \ker(\Df \Phi(0, 0, \pm 1)) = \ker(\begin{bmatrix} 0 & 0 & \pm 2\end{bmatrix}) = \mathbb{R}^2 \times \{0\}$ \retTwo\par}
-
-		Meanwhile, $\ker(\df F_{(0, 0, \pm 1)}) = \ker\left(\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ \pm 1 & 0 & 0 \\ 0 & \pm 1 & 0\end{bmatrix}\right) = \{(0, 0)\} \times \mathbb{R}$.\retTwo
-	\end{myIndent}
-
-	\item[(c)] Deduce there exists an embedding $g: \mathbb{RP}^2 \to \mathbb{R}^4$ such that $g \circ q = f$.\newpage
-	\begin{myIndent}\HexOne
-		From part (a) we know that $q$ is a smooth submersion from $S^2$ to $\mathbb{RP}^2$. Its pretty trivial that $q$ is also surjective. Thirdly, note that the fibers of $q$ are precisely the sets $\{\mVecAst{x}, -\mVecAst{x}\}$ for any $\mVecAst{x} \in S^2$. This is notable because we in turn can see that $f$ is constant on each of the fibers of $q$.\retTwo
-
-		By corollary 4.30 on \inLinkRap{Corollary 4.30 page 1109}{pages 1108-1109}, we thus know there is a unique smooth map $g: \mathbb{RP}^2 \to \mathbb{R}^4$ satisfying that $g \circ q = f$.\retTwo
-		
-		Now to show that $g$ is an immersion, note for any $[x] \in \mathbb{RP}^2$ that we can pick $x \in S^2$ with $q(x) = [x]$. Then $\df g_{[x]} \circ \df q_x = \df f_x$. Yet because $q$ is a local diffeomorphism, we know  $\df q_x$ is invertible. So, $\df g_{[x]} = \df f_x \circ (\df q_x)^{-1}$ is the composition of two injective linear maps and is thus injective.\retTwo
-
-		Next, to prove that $g$ is an injection it suffices to show that if $f(x_1, y_1, z_1) = f(x_2, y_2, z_2)$ then $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$ are in the same fiber of $p$.
-		\begin{myIndent}\HexTwoP
-			In other words, we need to show that $(x_2, y_2, z_2) = \pm(x_1, y_1, z_1)$.\retTwo
-
-			To do this, recall from math 220 that the map $s(x, y) \coloneqq (x^2 - y^2, 2xy)$ acts homeomorphically (and in fact biholomorphically) from:
-			\begin{itemize}
-				\item $\mathbb{R} \times (0, \infty) \to \mathbb{R}^2 - \{(x, 0) : x \geq 0\}$,
-				\item $\mathbb{R} \times (-\infty, 0) \to \mathbb{R}^2 - \{(x, 0) : x \geq 0\}$.\retTwo
-			\end{itemize}
-
-			Scaling the $y$ axis afterwards doesn't modify the codomain. So, the fiber of any $(x^\prime, y^\prime) \in \mathbb{R}^2 - \{(x, 0) : x \geq 0\}$ under intersects $\mathbb{R}^2 - \{\mathbb{R} \times \{0\}\}$ at exactly two points.\retTwo
-
-			Meanwhile, if $y = 0$ then we know $(x^2 - y^2, xy) = (x^2, 0) \in (0, \infty) \times \{0\}$. So, none of the $(x, 0)$ contribute any points to the fibers in the prior paragraph. Also, the fiber of every $(x^\prime, 0) \in \mathbb{R}^2 - \{(x, 0) : x > 0\}$ has exactly two points. Meanwhile, the fiber of $(0, 0)$ is just $\{(0, 0)\}$.\retTwo
-
-			With that, we've shown that if $h: \mathbb{R}^2 \to \mathbb{R}^2$ is given by $h(x, y) = (x^2 - y^2, xy)$ then $h^{-1}(\{(x^\prime, y^\prime)\})$ has exactly two points unless $(x^\prime, y^\prime) = (0, 0)$.\retTwo
-
-			Finally, note that $h(x, y) = h(-x, -y)$ for all $(x, y) \in \mathbb{R}^2$. Hence, we've proven that if $h(x_1, y_1) = a = h(x_2, y_2)$ then $(x_1, y_1) = \pm (x_2, y_2)$.
-
-			\mySepFour
-
-			Now the prior reasoning was relevant because if $f(x_1, y_1, z_1) = f(x_2, y_2, z_2)$ then automatically $h(x_1, y_1) = h(x_2, y_2)$. So,  there exists $\kappa \in \{-1, +1\}$ with $x_2 = \kappa x_1$ and $y_2 = \kappa y_1$.\retTwo
-
-			Now suppose $x_1 \neq 0$. Then $x_1 z_1 = x_2 z_2 = \kappa x_1 z_2 \implies z_1 = \kappa z_2$. But $\kappa = \kappa^{-1}$. So, we can conclude $z_2 = \kappa z_1$ as well.\retTwo
-
-			Similarly, if $y_1 \neq 0$ then we can conclude that $z_2 = \kappa z_1$.\newpage
-			
-			Finally, suppose that $x_1 = y_1 = 0$. Then we know $z_1, z_2 \in \{-1, +1\}$ since\\ otherwise $(x_i, y_i, z_i) \notin S^2$. And thus, the claim becomes trivial that\\ $(x_1, y_1, z_1) = \pm (x_2, y_2, z_2)$.\retTwo
-		\end{myIndent}
-
-		Finally, since $g$ is a smooth injective immersion from the manifold $\mathbb{RP}^2$ which happens to be compact, we can conclude by \inLinkRap{Problem 5-3 page 1136}{problem 5-3} that $g$ is a smooth embedding. $\blacksquare$\retTwo
-	\end{myIndent}
-\end{enumerate}
-
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-\hTwo The next exercise will be important to proving a theorem in class.\retTwo
+\hTwo The next reasoning will be reminiscent of \inLinkRap{placeholder}{pages 99-116 and 151-153} when I was\\ studying Guillemin's \textit{Differential Forms}, as well as \inLinkRap{page 1070 reference}{pages 1070-1089} when I was\\ studying Northcott's \textit{Multilinear Algebra}. That said, professor Oprea has some differing\\ choices of notation which I will make clear as the need arises.\retTwo
 
-\Hstatement\blab{Set 3 Problem 5:} Let $M$ be a $C^r$ manifold (where $r \geq 1$) and let $\delta: M \to (0, \infty)$ be\\ a continuous function. Suppose $f: M \to \mathbb{R}^k$ is another continuous function. Then there\\ [2pt] is a $C^r$ map $F: M \to \mathbb{R}^k$ such that $|F(x) - f(x)| < \delta(x)$ for all $x \in M$.
-\begin{myIndent}\HexOne
-	Proof:\\
-	Firstly, I shall find a sequence of points $\{a_n\}_{n \in \mathbb{N}}$ and open sets $\{U_n\}_{n \in \mathbb{N}}$ such that:
-	
-	{\centering$\bigcup_{n \in \mathbb{N}}U_n = M$, $a_n \in U_n$ for all $n$, and $|f(x) - f(a_n)| < \delta(x)$ for all $x \in U_n$.\\ [6pt]\par}
+Our next goal is to construct vector bundles of alternating or symmetric (covariant)\\ $k$-tensors for a $C^r$ vector bundle $E \to M$. The easiest way can go about accomplishing\\ this while guarenteeing regularity is by just constructing these bundles as subbundles of $T^k E^*$.\retTwo
 
-	\begin{myIndent}\HexTwoP
-		Note that if $a \in M$ then we know that $\delta(a) > 0$. And now as $\delta$ is continuous, for any $0 < r < \delta(a)$ we can find an open set $V_a$ containing $a$ with $\delta(x) > r$ for all $x \in V_a$. Next, because $f$ is continuous at $a$, we can find an open set $U_a \subseteq V_a$ containing $a$ such that $|f(x) - f(a)| < r$ for all $x \in U_a$. In turn, $|f(x) - f(a)| < \delta(x)$ for all $x \in U_a$.\retTwo
+To start off, here's an algebra lemma:\retTwo
 
-		The prior paragraph shows us how to give an open covering of $M$ consisting of open sets $\{U_a\}_{a \in M}$ satisfying that $a \in U_a$ for all $a$ and $|f(x) - f(a)| < \delta(x)$ for all $x \in U_a$. Now we just use the second countability of $M$ in order to take a countable subcover.\retTwo
-	\end{myIndent}
-
-	Now that I have the prior sequence, I'm going to construct a $C^r$ partition of unity $\{\phi_n\}_{n \in \mathbb{N}}$ subordinate to the open sets $U_n$. Then, I'm going to define $F: M \to \mathbb{R}^k$ by:
-	
-	{\center$F(x) = \sum_{n = 0}^\infty \phi_n(x)f(a_n)$.\retTwo\par}
-
-	Note that since any $x \in M$ has a neighborhood on which only finitely many $\phi_n$ are\\ nonzero, we can say that locally $F$ is a linear combination of $C^r$ maps. Hence, $F$ is also\\ a $C^r$ map.\retTwo
-
-	Also for any fixed $x \in X$, let $n_1, \ldots, n_k$ be the finitely many integers such that $\phi_{n_i}(x) \neq 0$. Then we have that:
-
-	{\centering\begin{tabular}{l}
-		$|F(x) - f(x)| = \left|\sum_{i=1}^k \phi_{n_i}(x) \cdot [f(a_n) - f(x)]\right|$\\ [8pt]
-		$\phantom{|F(x) - f(x)|} \leq \sum_{i=1}^k \phi_{n_i}(x) |f(x) - f(a_n)| < \sum_{i=1}^k \phi_{n_i}(x) \delta(x) = \delta(x)$. $\blacksquare$
-	\end{tabular} \retTwo\par}
-\end{myIndent}
-
-\hTwo The final exercises on the homework all are about introducing Lie groups. Since 251 and not 250 is the Lie groups class, I don't think these will come up again in my differential geometry class. I'll still take notes on this though.\retTwo
-
-Let $G$ be a group (written multiplicatively). We let $m: G \times G \to G$ denote the\\ multiplication map and $i: G \to G$ denote the inverse map. Also let $e$ denote the identity of $G$. If $G$ is also a smooth manifold and $m$ and $i$ are $C^\infty$ functions, we say $G$ is a \udefine{Lie group}.
-\begin{myIndent}\myComment
-	Note in particular that all Lie groups are topological groups.\newpage
-\end{myIndent}
-
-A special property of a Lie group $G$ is that the group of smooth diffeo-automorphisms on $G$ acts transitively on $G$. After all, given any $g \in G$ we define $L_g : G \to G$ and $R_g : G \to G$ by:
-
-{\centering$L_g(h) \coloneqq gh$ and $R_g(h) \coloneqq hg$.\retTwo\par}
-
-\begin{myIndent}\pracTwo
-	Note that $L_g$ is the composition of the smooth map $h  \mapsto (g, h)$ and the smooth map $m$. So, $L_g$ is a smooth map. We similarly can show that $R_g$ is a smooth map. Also, both $L_g$ and $R_g$ are diffeomorphisms since they have smooth inverses given by $L_{g^{-1}}$ and $R_{g^{-1}}$.\retTwo
-\end{myIndent}
-
-Now if we consider the obvious action of diffeo-automorphisms of $G$ on $G$, we can see for any $g \in G$ that $L_g(e) = g$ for all $g$. This proves that the orbit of $e$ is all of $G$.\retTwo
-
-
-\exTwo\ul{Corollary:} Lie groups have no boundary.
+\exTwo\ul{Lemma:} Let $\Sigma_k$ denote the symmetric group on $\{1, \ldots, k\}$. Also suppose $R$ is a\\ commutative ring and $N$ is an $R$-module. Then there is a unique left group action\\ $\Sigma_k \curvearrowright N^{\otimes k}$ by $R$-linear maps such that $\sigma \cdot (n_1 \otimes \cdots \otimes n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$\\ for all $\sigma \in \Sigma_k$ and $n_1, \ldots, n_k \in N$.
 \begin{myIndent}\exThreeP
 	Proof:\\
-	Let $g$ be an interior point of $G$ and then suppose $h$ is any other point in $G$. We know there is a diffeomorphism $F: G \to G$ satisfying that $f(h) = g$. Yet diffeomorphisms must map interior points to interior points (see exercise 4-2 on \inLinkRap{Exercise 4-2 page 1057}{page 1057}). So, we know $h$ is an interior point of $G$. $\blacksquare$\retTwo
+	Given any $\sigma \in \Sigma_k$ let $f_\sigma(n_1, \ldots, n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$. This is a $k$-linear map. So, there exists a unique linear map $\mu_\sigma: N^{\otimes k} \to N^{\otimes k}$ such that:
+	
+	{\centering$\mu_\sigma(n_1, \ldots, n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$ for all $n_1, \ldots, n_k \in N$\retTwo\par}
+
+	Already, this finishes proving the uniqueness part of the lemma. However, we still need to justify that the $\mu_\sigma$ define a left group action.\retTwo
+
+	Fortunately, by looking at where pure tensors are sent and invoking the universal property of $N^{\otimes k}$, we can easily see that $\mu_{1_{\Sigma_k}} = \myId_{N^{\otimes k}}$ and $\mu_{\sigma_2 \circ \sigma_1} = \mu_{\sigma_2} \circ \mu_{\sigma_1}$.
+	\begin{myIndent}\exPPP 
+		To show the second claim, let $m_i = n_{\sigma_1^{-1}(i)}$ for each $i$. Then: 
+		
+		{\centering\begin{tabular}{l}
+			$\mu_{\sigma_2}(\mu_{\sigma_1}(n_1 \otimes \cdots \otimes n_k)) = \mu_{\sigma_2}(m_1 \otimes \cdots \otimes m_k)$\\
+			$\phantom{\mu_{\sigma_2}(\mu_{\sigma_1}(n_1 \otimes \cdots \otimes n_k))} = m_{\sigma_2^{-1}(1)} \otimes \cdots \otimes m_{\sigma_2^{-1}} = n_{\sigma_1^{-1} \circ \sigma_2^{-1}(1)} \otimes \cdots \otimes n_{\sigma_1^{-1} \circ \sigma_2^{-1}(k)}$. {\exThreeP$\blacksquare$}
+		\end{tabular}\retTwo\par}
+	\end{myIndent}
 \end{myIndent}
 
-\hTwo A homomorphism $f: G \to H$ of Lie groups is a group homomorphism that is also a smooth map. An isomorphism of Lie groups is similarly a group isomorphism which is also a smooth diffeomorphism.\retTwo
+\hTwo Now stepping a bit further out, let $M$ be a $C^r$ manifold and $E \to M$ be a $C^r$ vector bundle of rank $n$ (where $r \geq 0$). For the time being I don't want to keep track of dual bundles and what not. So I'm going to consider the \udefine{(contravariant) $C^r$ tensor bundle} $T^k E \coloneqq \bigotimes_{i=1}^k E$.\retTwo
 
-A \udefine{Lie subgroup} $H$ of $G$ is a subgroup of $G$ endowed with a smooth structure making $H$ into a Lie group and an immersed submanifold of $G$.\retTwo
-
-\Hstatement\blab{Set 3 Problem 2:} Let $G$ be a Lie group.
-\begin{enumerate}
-	\item[(i)] Show that if $H$ is a weakly embedded smooth submanifold of $G$ that is also a subgroup of $G$, then $H$ is a Lie subgroup of $G$.
-	\begin{myIndent}\HexOne
-		\ul{Lemma:} Suppose $M_1, M_2, N_1, N_2$ are $C^r$ manifolds. If $F: M_1 \to N_1$ and\\ $G: M_2 \to N_2$ are both $C^r$ immersions, then $F \times G: M_1 \times M_2 \to N_1 \times N_2$ is\\ also a $C^r$ immersion.
-		\begin{myIndent}\HexTwoP
-			Proof:\\
-			Let $(p, q) \in M_1 \times M_2$ and recall that there are standard identifications:
-			\begin{itemize}
-				\item $T_{(p, q)} (M_1 \times M_2) \cong T_p M_1 \oplus T_q M_2$,
-				\item $T_{(F(p), G(q))} (N_1 \times N_2) \cong T_{F(p)} N_1 \oplus T_{G(q)} N_2$.\retTwo
-			\end{itemize}
-
-			For each $i$ let $\pi_i : M_1 \times M_2 \to M_i$ and $\widetilde{\pi}_{i} : N_1 \times N_2 \to N_i$ be the\\ projection maps. Then importantly we have that $F \circ \pi_1 = \widetilde{\pi}_1 \circ (F \times G)$ and $G \circ \pi_2 = \widetilde{\pi}_2 \circ (F \times G)$. As a result for any $v \in T_{(p, q)} (M_1 \times M_2)$ we have that:\\ [-6pt]
-
-			\hspace{-6em}\begin{tabular}{l}
-				$\df (F \times G)_{(p, q)}(v) = \left(\df(\widetilde{\pi}_1)_{(F(p), G(p))} \circ \df (F \times G)_{(p, q)}(v), \phantom{a}\df(\widetilde{\pi}_2)_{(F(p), G(p))} \circ \df (F \times G)_{(p, q)}(v)\right)$\\ [6pt]
-				$\phantom{\df (F \times G)_{(p, q)}(v)} = \left(\df(\widetilde{\pi}_1 \circ (F \times G))_{(p, q)}(v), \phantom{a}\df(\widetilde{\pi}_2 \circ (F \times G))_{(p, q)}(v)\right)$\\ [6pt]
-				$\phantom{\df (F \times G)_{(p, q)}(v)} = \left(\df(F \circ \pi_1)_{(p, q)}(v), \phantom{a}\df(G \circ \pi_2)_{(p, q)}(v)\right)$\\ [6pt]
-				$\phantom{\df (F \times G)_{(p, q)}(v)} = \left(\df F_p \circ \df (\pi_1)_{(p, q)}(v), \phantom{a}\df G_q \circ \df (\pi_2)_{(p, q)}(v)\right)$.
-			\end{tabular}\newpage
-
-			In other words, according to the standard identifications we have that:
-			
-			{\centering$\df (F \times G)_{(p, q)}(v_1, v_2) = (\df F_p(v_1), \df G_q(v_2))$.\retTwo\par}
-
-			Even more succinctly, this means $\df (F \times G)_{(p, q)} = \df F_p \times \df G_q$ under this\\ identication. Finally, note that:
-			
-			{\centering$\ker(\df F_p \times \df G_q) = \ker(\df F_p) \oplus \ker(\df G_q) = \{0\} \oplus \{0\} = \{0\}$.\retTwo\par}
-			
-			So, we've finished showing that $\df (F \times G)_{(p, q)}$ is injective.\retTwo
-		\end{myIndent}
-
-		I went to the effort of showing the prior lemma because we can now use it to conclude that $H \times H$ is an immersed submanifold of $G \times G$. In turn, if $m: G \times G \to G$ is a smooth map then so is $m|_{H \times H} : H \times H \to G$.\retTwo
-
-		Next, as $H$ is a subgroup of $G$, we know that the image of $m|_{H \times H}$ is contained in $H$. Therefore, as $H$ is weakly embedded we know that we can restrict the codomain of $m|_{H \times H}$ in order to get that $m|_{H \times H}: H \times H \to H$ is a smooth map.\retTwo
-
-		We can use analogous reasoning to show that the inversion map $i$ is smooth from $H$ into $H$.\retTwo
-	\end{myIndent}
-
-	\item[(b)] Give an example of a dense immersed Lie subgroup of the torus $\mathbb{T} \coloneqq S^1 \times S^1$.
-	\begin{myIndent}\HexOne
-		Let $\alpha \in \mathbb{R} - \mathbb{Q}$ and then define $\gamma: \mathbb{R} \to \mathbb{T}$ by $\gamma(t) = (e^{2\pi i t}, e^{2\pi i \alpha t})$. We know\\ from set 2 problem 7 on \inLinkRap{Math 250A Set 2 Problem 7}{pages 1214-1216} that $\gamma$ is an injective immersion\\ whose image is dense in $\mathbb{T}$. Therefore, $H \coloneqq \gamma(\mathbb{R})$ is an immersed submanifold\\ of $\mathbb{T}$ that is dense in $S^1 \times S^1$.\retTwo
-
-		Next, note that $\mathbb{T}$ is a Lie group under pointwise complex multiplication. 
-		\begin{myIndent}\HexTwoP
-			I don't feel like proving it since it seems obvious to me.\retTwo
-		\end{myIndent}
-
-		Furthermore, note that $\mathbb{R}$ is a Lie group under addition. Plus, $\gamma: \mathbb{R} \to \mathbb{T}$ is a group homomorphism. Thus, $H$ is automatically a subgroup of $\mathbb{T}$. And by definition we have that $\gamma$ is a smooth diffeomorphism from $\mathbb{R}$ to $H$.\retTwo
-
-		It follows that multiplication and inversion are continuous with respect to the topology on $H$ because addition and negation is smooth with respect to the topology on $\mathbb{R}$.\retTwo
-	\end{myIndent}
-
-	\item[(c)] If $G$ is a Lie group, show that the connected component $G^0$ of the identity element $e$\\ is a Lie subgroup. Furthermore, every other connected component of $G$ is diffeomorphic\\ to $G^0$.
-	\begin{myIndent}\HexOne
-		To start off, because $G$ is locally connected (because it is a manifold), we know that every connected component of $G$ is an open set. Thus, $G^0$ is an open embedded submanifold of $G^0$.\retTwo
-
-		Next, I claim that if $g \in G^0$ then so is $g^{-1}$. To see why, note that $i: G \to G$ is in particular a homeomorphism. So, it must permute the connected components of $G$. Yet also note that $e \in G^0$ and $i(e) = e$. So $i$ must map $G^0$ back to $G^0$.\newpage
-
-		In a similar vein, I claim that if $g, h \in G^0$ then $gh \in G^0$ as well. After all, consider any fixed $g \in G^0$ and let $L_g: G \to G$ be the map $L_g(h) = gh$. Then $L_g$ is in particular a homeomorphism. So, it also must permute the connected components of $G$. Yet $e \in G^0$ and $L_g(e) = g \in G^0$. So, $L_g$ must map $G^0$ back to $G^0$. So, in particular, if $h \in G^0$ then $gh \in G^0$.\retTwo
-
-		With that, we can now conclude by part (a) that $G^0$ is a Lie subgroup of $G$.\retTwo
-
-		Finally, suppose $G^1$ is another connected component of $G$ and let $g^\prime \in G^1$. Then define $L_{g^\prime}: G \to G$ by $L_{g^\prime}(h) = g^\prime h$. Because $L_{g^\prime}$ is a homeomorphism, it must permute the connected components of $G$. Yet $e \in G^0$ and $L_{g^\prime}(e) = g^\prime \in G^1$. So, $L_{g^\prime}(G^0) = G^1$. And now by restricting the domain and codomain of $L_{g^\prime}$, we get that $L_{g^\prime}$ is a smooth diffeomorphism from $G^0$ to $G^1$. $\blacksquare$\retTwo
-	\end{myIndent}
-\end{enumerate}
-
-\hTwo Let $G$ be a Lie group and $X$ a $C^r$ manifold. We say $G$ acts on $X$ (on the left) if we have a $C^r$ map $G \times X \to X$ written as $(g, x) \mapsto gx$ satisfying the standard group action axioms.\retTwo
-
-If $X, Y$ are two $C^r$ manifolds being acted on by a Lie group $G$ and $f: X \to Y$ is any map, we say $f$ is \udefine{$G$-equivariant} if $f(gx) = gf(x)$ for all $x \in X$ and $g \in G$.\retTwo
-
-\Hstatement\blab{Set 3 Problem 3:}
+By the prior lemma, there exists a unique left group action $\Sigma_k \curvearrowright T^k E$ such that:\\ [-20pt]
 \begin{itemize}
-	\item[(i)] Suppose $G$ is a Lie group acting on a $C^r$ manifold $X$. Show that the maps $\mu_g: X \to X$ giveny by $\mu_g(x) = gx$ are all $C^r$-diffeomorphisms.
-	\begin{myIndent}\HexOne
-		To see that $\mu_g$ is $C^r$ for any fixed $g$, first note that $\iota_g : X \to G \times X$ given by\\ $x \mapsto (g, x)$ is a $C^r$ map. Then if $a: G \times X \to X$ is the group action, we know\\ that $\mu_g = a \circ \iota_g$ is a composition of two $C^r$ functions. So, $\mu_g$ is itself $C^r$.\retTwo
+	\item for any $v_1, \ldots, v_k \in E_p$ for some $p$ we have that:
 
-		Also note that $\mu_g$ is a diffeomorphism because it has the inverse function $\mu_{g^{-1}}$ which is a $C^r$ map by identical reasoning.\retTwo
-	\end{myIndent}
+	{\centering $\sigma \cdot (v_1 \otimes \cdots \otimes v_k) = v_{\sigma^{-1}(1)} \otimes \cdots \otimes v_{\sigma^{-1}(k)}$,\\ [4pt]\par}
 
-	\item[(ii)] As an example, show that the Lie group $G$ acts on itself via the conjugation action\\ $\mu_g(h) = ghg^{-1}$.
-	\begin{myIndent}\HexOne
-		We define the $a: G \times G \to G$ by $(g, h) \mapsto \mu_g(h) = ghg^{-1}$. Then, we just need to show that the map $a$ is smooth.\retTwo
+	\item for every $p \in M$ and $\sigma \in \Sigma_k$ we have that $\mu_{\sigma}() \coloneqq \sigma \cdot ()$ restricted to $(T_k E)_p = E_p^{\otimes k}$ is a linear automorphism.\retTwo
+\end{itemize}
 
-		Fortunately, we know that the multiplication map $m: G \times G \to G$ given by\\ $m(g, h) = gh$ is a smooth map. Meanwhile, if we let $\pi_1: G \times G \to G$ be the\\ map $\pi_1(g, h) = g$, then we know that function is smooth. Then by composing\\ $\pi_1$ with the inverting function $i: G \to G$ which is also smooth, we get that\\ $i \circ \pi_1: G \times G \to G$ is a smooth map.\retTwo
+\exTwo\ul{Lemma:} $\Sigma_k \curvearrowright T^k E$ by $C^r$ vector bundle isomorphisms.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Each of the $\mu_{\sigma}$ satisfy all the algebraic properties needed to be $C^r$ vector bundle\\ homomorphisms from $T^k E$ to $T^k E$. And since $\mu_{\sigma}^{-1} = \mu_{\sigma^{-1}}$, once we prove that each\\ of the $\mu_{\sigma}$ are in fact $C^r$ maps then we will be able to conclude that the group action\\ $\Sigma_k \curvearrowright T^k E$ acts by $C^r$ vector bundle isomorphisms.\newpage
 
-		By the universal property of product manifolds, we now know that:
+	Fortunately, given any $p \in M$ we can choose an open set $V \subseteq M$ containing $p$\\ that admits a $C^r$ frame $(\eta_1, \ldots, \eta_n)$ for $E$ over $M$. And now, given any $k$-tuple\\ $(i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$ we let $\eta_I: V \to T^k E$ be the $C^r$ section given by:
+	
+	{\centering$\eta_I(p) \coloneqq \eta_{i_1}(p) \otimes \cdots \otimes \eta_{i_k}(p)$.\retTwo\par}
+
+	The set of all $\eta_I: V \to T^k E$ form a $C^r$ frame for $T^k E$ over $V$. Finally, let\\ $\Phi: (T^k E)|_V \to V \times \mathbb{R}^{n^k}$ be a $C^r$ local trivialization associated to that $C^r$ frame.\\ Then $\Phi \circ \mu_\sigma|_{(T^k E)|_V} \circ \Phi^{-1}(q, v) = (q, Pv)$ for every $q \in V$ and $v \in \mathbb{R}^{n^k}$ where\\ $P$ is some coordinate permutation matrix. So, we know that $\Phi \circ \mu_\sigma|_{(T^k E)|_V} \circ \Phi^{-1}$\\ is a $C^r$ map. And since each $\Phi$ is a diffeomorphism, this equivalently says that\\ $\mu_\sigma|_{(T^k E)|_V}$ is a $C^r$ map.\retTwo
+
+	Since $\mu_\sigma$ is a $C^r$ map on a collection of open sets covering $T^kE$, we can finally\\ conclude $\mu_{\sigma}$ is globally a $C^r$ map. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo One other hopefully obvious observation is as follows:\retTwo
+
+\exTwo\ul{Lemma:} Suppose $X, Y$ are $C^r$ manifolds (where $r \geq 0$), $\pi_E: E \to X$ and $\pi_F: F \to Y$ are $C^r$ vector bundles, $f, g : E \to F$ are $C^r$ vector bundle homomorphisms covering a common function $a: X \to Y$, and $\phi_1, \phi_2 \in C^r(X, \mathbb{R})$. Then $\phi_1 f + \phi_2 g$ given by $(\phi_1 f + \phi_2 g)(v \in E_p) \coloneqq \phi_1(p)f(v) + \phi_2(p)g(v) \in F_{a(p)}$ is another $C^r$ vector bundle homomorphism covering $a$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	As was true for the prior lemma, the algebraic properties $\phi_1 f + \phi_2 g$ must satisfy are\\ obvious. Hence, it suffices to just prove that $\phi_1 f + \phi_2 g$ is a $C^r$ map.\retTwo
+
+	Fortunately, let $(\eta_1, \ldots, \eta_n)$ be a $C^r$ frame for $F$ over an open set $V_1 \subseteq Y$ containing $a(p)$. Also let $(V_2, \psi)$ be a $C^r$ chart on $Y$ containing $a(p)$. And then set $V = V_1 \cap V_2$. Next note that since $a$ is a $C^r$ map, we know that $a^{-1}(V)$ is an open subset of $X$ containing $p$. So, let $(\sigma_1, \ldots, \sigma_m)$ be a $C^r$ frame over an open set $U_1 \subseteq X$ containing $p$. Also let $(U_2, \varphi)$ be a $C^r$ chart on $X$ containing $p$. And finally, set $U = a^{-1}(V) \cap U_1 \cap U_2$.\retTwo
+
+	By corollary 10.21 on \inLinkRap{Corollary 10.21 page 1202}{page 1202}, we know that $\widetilde{\varphi}(\sum_{i=1}^m v_i \sigma_i(p)) = (\varphi(p), (v_1, \ldots, v_m))$ and $\widetilde{\psi}(\sum_{j=1}^n v_j \eta_j(p)) = (\psi(p), (v_1, \ldots, v_n))$ both satisfy that $(E|_U, \widetilde{\varphi})$ and $(F|_V, \widetilde{\psi})$ are smooth charts on $E$ and $F$ respectively.\retTwo
+
+	Now to finish off, $p \in U$ and $(\phi_1 f + \phi_2 g)(E|_U) \subseteq F|_V$. Also, by identical reasoning\\ as in homework 4 problem 1 on \inLinkRap{Homework 4 Problem 1 math 250a}{pages 1258-1260}, we know that there are $C^r$ maps\\ $A, B: U \to M_{n \times m}(\mathbb{R})$ such that $\widetilde{\psi} \circ f \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), A(\widehat{p})v)$ and\\ $\widetilde{\psi} \circ g \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), B(\widehat{p})v)$. In turn, we also have that:
+
+	{\center $\widetilde{\psi} \circ (\phi_1 f + \phi_2 g) \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), \phi_1(\widehat{p})A(\widehat{p})v + \phi_2(\widehat{p})B(\widehat{p})v)$ \retTwo\par}
+
+	This is a $C^r$ map. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo Based on the prior two lemmas, we can now define $C^r$ vector bundle homomorphisms $g_+: T^k E \to T^k E$ and $g_-: T^k E \to T^k E$ by:
+
+{\centering $g_+(A) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k} \sigma \cdot A$ and $g_-(A) \coloneqq \frac{1}{k!} \sum_{\sigma \in \Sigma_k} \sgn(\sigma) \sigma \cdot A$ \newpage\par}
+
+\begin{myIndent}\myComment
+	Note that $g_+$ and $g_-$ are just normalized symmetrization and alternation operations on\\ each fiber $(T^k E)_p$ (see \inLinkRap{placeholder}{pages 103-108} and \inLinkRap{placeholder}{pages 110-111}). As a result, I already know\\ from past studying about how these maps ought to behave.\retTwo
+\end{myIndent}
+
+\hTwo For any $\alpha \in T^k E$ we say that:
+\begin{itemize}
+	\item $\alpha$ is \udefine{symmetric} if $\sigma \cdot \alpha = \alpha$ for all $\sigma \in \Sigma_k$,
+	\item $\alpha$ is \udefine{alternating} if $\sigma \cdot \alpha = \sgn(\sigma)\alpha$ for all $\sigma \in \Sigma_k$.\retTwo
+\end{itemize}
+
+Also, we let:
+
+{\centering$S^k E \coloneqq \{\alpha \in T^k E : \alpha \text{ is symmetric}\}$ and $\Lambda^k E \coloneqq \{\alpha \in T^k E : \alpha \text{ is alternating}\}$.\\ [-8pt]\par}
+
+\begin{myIndent}\mySepFour\end{myIndent}
+
+At least briefly, it will be notationally more convenient to focus on a single fiber $V = E_p$ for some fixed $p \in M$, and then look at the restriction of $g_+$ and $g_-$ to just that fiber. Also, I will define $S^k V \coloneqq S^k E \cap V$ and $\Lambda^k V \coloneqq \Lambda^k E \cap V$. The majority of these facts can be proven via mostly identical calculations as on \inLinkRap{placeholder}{pages 103-108} and \inLinkRap{placeholder}{pages 110-111}.\retTwo
+
+\exTwo\blab{Facts about $g_+$ and $S^k V$:}
+\begin{itemize}
+	\item $S^k V$ is a vector subspace of $V^{\otimes k}$.
+	\item $g_+(\alpha) \in S^k V$ for all $\alpha \in V^{\otimes k}$ and $g_+(\alpha) = \alpha$ if $\alpha \in S^k V$. Thus, $g_+$ is a projection onto $S^k V \subseteq V^{\otimes k}$.
+	\item 
+	
+	Let $e_1, \ldots, e_n$ be any basis for $V$. Then consider any $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$ and set $e_I = e_{i_1} \otimes \cdots \otimes e_{i_k}$. Recall that the set of vectors $e_I$ form a basis for $V^{\otimes k}$. Hence, we can consider the corresponding dual basis vectors $e_I^*$ for $(V^{\otimes k})^*$.
+	\begin{itemize}
+		\item[$\circ$] Suppose $e_I = \sigma \cdot e_J$ where $I, J \in \{1, \ldots, n\}^k$. Then $g_+(e_I) = g_+(e_J)$.
+		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ and $J = (j_1, \ldots, j_k)$ are non-decreasing. In other words, $i_1 \leq i_2 \leq \cdots \leq i_k$ and $j_1 \leq j_2 \leq \cdots \leq j_k$. Then:
 		
-		{\centering$(g, h) \mapsto (m(g, h), i \circ \pi_1(g, h)) = (gh, g^{-1})$\\ [4pt]\par}
+		{\centering$e_J^*(g_+(e_I)) = \#\{\sigma \in \Sigma_k : i_{\sigma(k)} = j_{k} \text{ for every }k\}$.\\ [4pt]\par}
 
-		is a smooth map from $G \times G$ to $G \times G$. And now we just compose that with the multiplication map $m$ one more time to get that $a(g, h) = ghg^{-1}$ is a smooth map.\newpage
-	\end{myIndent}
-
-	\item[(iii)] Show that if $f: G \to H$ is a Lie group homomorphism then $f$ has constant rank.
-	\begin{myIndent}\HexOne
-		Note for any fixed $g \in G$ that:
+		In particular, this means:
 		
-		{\centering$f(h) = f(g)f(g^{-1} h) = (L^\prime \circ f \circ L)(h)$.\\ [4pt]\par}
+		{\centering$e_J^*(g_+(e_I)) = 0$ if $I \neq J$ and $e_J^*(g_+(e_I)) \in \mathbb{Z}_{> 0}$ if $I = J$.\retTwo\par}
 
-		where $L^\prime: H \to H$ is the diffeomorphism given by the left multiplication of $f(g)$\\ and $L : G \to G$ is the diffeomorphism given by the left multiplication of $g^{-1}$.\retTwo
+		\item[$\circ$] Consequently, we have that the vectors $g_+(e_I)$ for every non-decreasing\\ $I \in \{1, \ldots, n\}^k$ form a basis for $S^k V$.
+		\begin{myIndent}\exThreeP
+			Why?\\
+			We know that the set of vectors $g_+(e_I)$ for all $I \in \{1, \ldots, n\}^k$ span $S^k V$ since $g_+$ has all of $S^k V$ as its range. That said, we can focus on specifically the $I$ that are non-decreasing because if $J$ is not non-decreasing then we know there is a permutation that can be applied to make $J$ non-decreasing. Hence, we know that the $g_+(e_I)$ where $e_I$ is non-decreasing span $S^k V$.\newpage
 
-		But now in particular, if $h = g$ then we can see that:
+			As for showing that the vectors $g_+(e_I)$ are linearly independent, suppose:
+			
+			{\centering$0 =\hspace{-1.5em} \sum\limits_{I \text{ non-decreasing}} \hspace{-1.5em}c_I g_+(e_I)$.\retTwo\par}
+			
+			Then for any non-decreasing $J$ we must have that:
+			
+			{\centering$0 = e_J^*(0) = e_J^*(\hspace{-0.75em}\sum\limits_{I \text{ non-decreasing}} \hspace{-1.5em} c_I g_+(e_I)) = c_J \cdot N$\\ [6pt]\par}
+			
+			where $N$ is a positive integer. The only way this is possible is if $c_J = 0$. And since $J$ was arbitrary, we've proven that $c_I = 0$ for all $I$. $\blacksquare$\retTwo
+		\end{myIndent}
 
-		{\centering $\df f_g = \df (L^\prime \circ f \circ L)_g  = \df L^\prime_{e} \circ \df f_e \circ \df  L_g$. \retTwo\par}
+		As a corollary, $\dim(S^k V) = \binom{n + k - 1}{k}$.\retTwo
+	\end{itemize}
 
-		Since both $\df L^\prime_{e}$ and $\df  L_g$ are bijective linear maps, we can thus say that $\df f_g$ has the same rank as $\df f_e$. And since $g$ was arbitrary, we've proven that $f$ has constant rank equal to whatever the rank of $\df f_e$ is.\retTwo
-	\end{myIndent}
-
-	\item[(iv)] Suppose $X, Y$ are two $C^r$ manifolds both being acted on by a Lie group and $f:X \to Y$\\ is a $G$-equivariant $C^1$ map. If the action of $G$ on $X$ is transitive then $f$ has constant rank.
-	\begin{myIndent}\HexOne
+	\item Let $\iota: \prod_{i=1}^k V \to V^{\otimes k}$ be the map sending $(v_1, \ldots, v_k)$ to $v_1 \otimes \cdots \otimes v_k$. Then set $\theta = g_+ \circ \iota$. I claim that $S^k V$ along with the map $\theta$ satisfy the universal property of the $k$th symmetric power of $V$ (see \inLinkRap{Page 1076 reference}{page 1076}).
+	\begin{myIndent}\exThreeP
 		Proof:\\
-		Fix any $x_0 \in X$. Then consider any other $x_1 \in X$. Because $G$ acts on $X$ transitively, we know there exists $g \in G$ such that $gx_0 = x_1$. And now we let $\mu_g: X \to X$ and $\widetilde{\mu}_g{Y \to Y}$ respectively be the maps $x \mapsto gx$ and $y \mapsto gy$.\retTwo
-		
-		Because $\mu_g$ is a diffeomorphism, we can say that:
+		Let $\phi: \prod_{i=1}^k V \to W$ be a symmetric $k$-linear map to an $\mathbb{R}$-vector space $W$. By the universal property of the $k$th tensor power of $V$, we know there is a unique linear map $f: V^{\otimes k} \to W$ such that $f \circ \iota(v_1, \ldots, v_k) = \phi(v_1, \ldots, v_k)$.\retTwo
 
-		{\centering \begin{tabular}{l}
-			$\df f_{x_1} = \df f_{x_1} \circ \myId_{T_{x_1} X}= \df f_{x_1} \circ \df (\mu_g)_{x_0} \circ (\df (\mu_g)_{x_0})^{-1} = \df (f \circ \mu_g)_{x_0} \circ (\df (\mu_g)_{x_0})^{-1}$
-		\end{tabular}\retTwo\par}
+		Next, if $\alpha$ is a pure tensor then $\phi$ being symmetric and $f \circ \iota = \phi$ implies that\\ $f(\sigma \cdot \alpha) = \alpha$ for all $\sigma \in \Sigma_k$. In turn, we can further conclude $(f \circ g_+)(\alpha) = f(\alpha)$\\ for all pure tensors $\alpha \in V^{\otimes k}$. And since the pure tensors generate all of $V^{\otimes k}$, this\\ lets us conclude the following commuting diagram:
+		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXHByb2Rfe2k9MX1eayBWIl0sWzIsMSwiVyJdLFsyLDAsIlZee1xcb3RpbWVzIGt9Il0sWzQsMCwiU15rViJdLFswLDIsIlxcaW90YSJdLFsyLDEsIlxcZXhpc3RzISBmIiwyLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzMsMSwiZnxfe1Nea1Z9IiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzIsMywiZ18rIl0sWzAsMSwiXFxwaGkiLDJdXQ==
+		\[\begin{tikzcd}
+			{\prod_{i=1}^k V} && {V^{\otimes k}} && {S^kV} \\
+			&& W
+			\arrow["\iota", from=1-1, to=1-3]
+			\arrow["\phi"', from=1-1, to=2-3]
+			\arrow["{g_+}", from=1-3, to=1-5]
+			\arrow["{\exists! f}"', dashed, from=1-3, to=2-3]
+			\arrow["{f|_{S^kV}}", dashed, from=1-5, to=2-3]
+		\end{tikzcd}\]
 
-		Yet then because $f$ is $G$-equivariant, we know $f \circ \mu_g = \widetilde{\mu}_g \circ f$. In turn, we know that:
+		So, $h \coloneqq f|_{S^k V} : S^k V \to W$ satisfies that $h \circ \theta = \phi$.\retTwo
 
-		{\centering \begin{tabular}{l}
-			$\df (f \circ \mu_g)_{x_0} = \df (\widetilde{\mu}_g \circ f)_{x_0} = \df (\widetilde{\mu}_g)_{f(x_0)} \circ \df f_{x_0}$
-		\end{tabular}\retTwo\par}
+		As for proving that $h$ is unique, just note that if $\widetilde{h}$ also satisfied that $\widetilde{h} \circ \theta = \phi$ then we'd have to have that $h = \widetilde{h}$ on a generating set of $S^k V$. $\blacksquare$\retTwo
+	\end{myIndent}
 
-		So to summarize, $\df f_{x_1} = \df (\widetilde{\mu}_g)_{f(x_0)} \circ \df f_{x_0} \circ (\df (\mu_g)_{x_0})^{-1}$. Since $\df (\widetilde{\mu}_g)_{f(x_0)}$ and $(\df (\mu_g)_{x_0})^{-1}$ are both bijective linear maps, we can conclude that the rank of $\df f_{x_1}$ equals the rank of $\df f_{x_0}$. And since $x_1$ was arbitrary, we are done. $\blacksquare$\retTwo
+	By denoting $\theta(v_1, \ldots, v_k) = v_1 \& \cdots \& v_k$, we can further see that $g_+$ is the canonical\\ homomorphism from $V^{\otimes k}$ to $S^k V$ (i.e. the unique linear map from $V^{\otimes k}$ to $S^k V$\\ sending $v_1 \otimes \cdots \otimes v_k$ to $v_1 \& \cdots \& v_k$). So in particular, we know by theorem 1.8\\ on \inLinkRap{Theorem 1.8 page 1078}{page 1077} what the kernel of $g_+$ is.
+	\begin{myIndent}\myComment
+		As a side note, Oprea writes $v_1 \& v_2$ as opposed to $v_1 v_2$ like Northcott did.\retTwo
 	\end{myIndent}
 \end{itemize}
 
-\hTwo The next bit of stuff is a tangent I don't have time to do but I want to do anyways. My goal is just to illustrate that Lie groups have stronger topological properties than mere topological groups.\retTwo
-
-To start off, we have the following corollary to part (iii) of the prior problem.\retTwo
-
-\exTwo\ul{Corollary:} Suppose $f: G \to H$ is a Lie group homomorphism. Then $f$ is a Lie group isomorphism if and only if $f$ is a bijection.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	The forwards implication is trivial. As for the backwards implication, note by part (iii) of the prior problem that $f$ has constant rank. Therefore, if $f$ is also bijective then we know from the corollary on \inLinkRap{page 1066 corollary}{page 1066} that $f$ is a smooth diffeomorphism. And hence, $f$ is a Lie group isomorphism. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo Note though that we don't have an analogous result for topological groups. After all,\\ we can give two topological groups $G$ and $H$ as a well as a bijective topological group homomorphism $f: G \to H$ that is not a topological group isomorphism (i.e. a group\\ homomorphism as well as a homeomorphism).
-\begin{myIndent}\pracTwo
-	Let $\mathbb{R}_d$ denote the real numbers with the discrete topology and let $\mathbb{R}$ denote the real\\ numbers with the standard Euclidean topology. Both $\mathbb{R}$ and $\mathbb{R}_d$ are topological groups under addition.\retTwo
-
-	Consider the map $f: \mathbb{R}_d \to \mathbb{R}$ given by $f(x) = x$. This is a bijective group homomrphism. Furthermore, $f$ is trivially continuous. That said, $f^{-1}$ is not continuous.\retTwo
-\end{myIndent}
-
-Another interesting result concerns when we know a group equipped with a topology and perhaps a smooth structure is a topological group or Lie group. But first we need two smaller results.\retTwo
-
-\exTwo\ul{Lemma:} Suppose $G$ is a group equipped with a topology. Let $m: G \times G \to G$ and $i: G \to G$ denote the multiplication and inversion operations. Then $G$ is a topological group if and only if the map $s: G \times G \to G$ given by $s(g, h) = gh^{-1}$ is continuous. 
-\begin{myIndent}\exThreeP
-	Proof:\\
-	For $i = 1, 2$ we let $\pi_i: G \times G \to G$ be the projection $(g_1, g_2) \mapsto g_i$. Both of these are continuous maps by the definition of the product topology.\retTwo
-
-	$(\Longrightarrow)$\\
-	If $G$ is a topological group then $s = m \circ (\pi_1, i \circ \pi_2)$ is a composition of continuous\\ maps and is thus continuous.\retTwo
-
-	$(\Longleftarrow)$\\
-	To start off, note that the map $\iota_e: G \to G \times G$ given by $\iota_e(g) = (e, g)$ is continuous. Also, $i = s \circ \iota_e$. So, $i$ is a continuous map. Next, note that $m = s \circ (\pi_1, i \circ \pi_2)$ is a composition of two continuous functions and is thus continuous.\retTwo
-\end{myIndent}
-
-Furthermore, if $G$ is a smoth manifold then $G$ is a Lie group if and only if the map\\ $s: G \times G \to G$ given by $s(g, h) = gh^{-1}$ is smooth.
-\begin{myIndent}\exThreeP
-	The proof is literally identical to before. Just swap out the word "continuous" with the word "smooth". $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo The other result we need is an exercise from John Lee.\retTwo
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\Hstatement\blab{Problem 7-1:} Suppose $G$ is a group that is also a smooth manifold. Also suppose the group\\ map $m: G \times G \to G$ given by $m(g, h) = gh$ is smooth. Then $m$ is a submersion.
-\begin{myIndent}\HexOne
-	Proof:\\
-	To start off, we only need the smoothness of $m$ to prove that the map $R_g(h) = gh$ is a $C^\infty$ diffeo-automorphisms for all $g \in G$. And thus by identical reasoning as on \inLinkRap{Page 1233 Reference}{page 1233}, we can conclude that $G$ will have no boundary. This also in turn means that $G \times G$ has no boundary. And now in order to prove that $m$ is a submersion it is equivalent due the local section theorem on \inLinkRap{Local Section Theorem page 1106}{pages 1106-1107} to show that for any fixed $(g_1, g_2) \in G \times G$ there exists an open set $U \subseteq G$ containing $g_1g_2$ and a smooth map $\sigma: U \to G \times G$ such that $\sigma(g_1g_2) = (g_1, g_2)$.\newpage
-
-	This is easy though and the $\sigma$ we will construct is even a \textit{global} section. Just define\\ $\sigma: G \to G \times G$ by $\sigma(g) = (gg_2^{-1}, g_2)$ Then $\sigma$ is smooth, $\sigma(g_1g_2) = (g_1, g_2)$,\\ and $m \circ \sigma(g) = g$ for all $g \in G$. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo Now we're ready for the actual interesting result (which is also an exercise from John Lee).\retTwo
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\Hstatement\blab{Problem 7-3:} Suppose that $G$ is a group that is also a smooth manifold. Also, let $m: G \times G \to G$ and $s: G \times G \to G$ be the maps $m(g, h) = gh$ and $s(g, h) = gh^{-1}$. If $m$ is a smooth map then so is $s$. Then consequently by our prior lemma, we know $G$ is a Lie group. 
-\begin{myIndent}\HexOne
-	Proof:\\
-	Define $F: G \times G \to G \times G$ by $F(g, h) = (g, hg)$. Also for $i = 1, 2$ let $\pi_i: G \times G \to G$ be the map $(g_1, g_2) \mapsto g_i$.\retTwo
-	
-	My first obervation is that $F$ is a smooth map.
-	\begin{myIndent}\HexTwoP
-		After all, $F$ can be written as $F = (\pi_1,\phantom{a} m \circ (\pi_2, \pi_1))$.\retTwo
-	\end{myIndent}
-
-	Secondly, I claim that $F$ is a local diffeomorphism.
-	\begin{myIndent}\HexTwoP
-		Since $G$ and thus $G \times G$ has no boundary (see my proof of the last problem), it\\ suffices by the inverse function theorem to prove that $\df F_(g, h)$ has full rank at all\\ $(g, h) \in G \times G$. The easiest way to go about this is to prove that $\df F_{(g, h)}$ is injective for all $(g, h) \in G \times G$.\retTwo
-		
-		We start by making the standard identification $T_{(g, h)}(G \times G) \cong T_g G \oplus T_h G$.\\ Then note for any $(v, w) \in T_g G \oplus T_h G$ that:
-
-		{\centering\begin{tabular}{l}
-			$\df F_{(g, h)}(v, w) = (\df (\pi_1)_{(g, h)}(v, w), \phantom{a} \df (m \circ (\pi_2, \pi_1))_{(g, h)}(v, w))$\\ [4pt]
-			$\phantom{\df F_{(g, h)}(v, w)} = \left(v, \phantom{a} \df m_{(h, g)}\left(\df (\pi_2)_{(g, h)}(v, w),\phantom{.} \df (\pi_1)_{(g, h)}(v, w)\right)\right)$\\ [4pt]
-			$\phantom{\df F_{(g, h)}(v, w)} = \left(v, \phantom{a} \df m_{(h, g)}\left(w, v\right)\right)$.
-		\end{tabular}\retTwo\par}
-
-		It easily follows that $(v, w) \in \ker(\df m_{(g, h)})$ if and only if $v = 0$ and\\ $(w, 0) \in \ker(\df m_{(h, g)})$\retTwo
-
-		Next let $R_g: G \to G$ be the map $R_g(h) = hg$. We know that $R_g$ is a\\ diffeomorphism (see the prior problem). Also note that $R_g = m \circ (\myId_G, C_g)$\\ where $C_g: G \to G$ is the constant map sending everything to $g$. As a result,\\ for any $w \in T_h G$ we have that:
-
-		{\centering\begin{tabular}{l}
-			$\df (R_g)_h w = \df m_{(h, g)}(\df (\myId_G)_h w, \phantom{.} \df (C_g)_g w) = \df m_{(h, g)}(w, 0)$.
-		\end{tabular}\retTwo\par}
-
-		But because $R_g$ is a diffeomorphism, we know that $\df (R_g)_h w = 0$ if and only if\\ $w = 0$. So, $(w, 0) \in \ker(\df m_{(h, g)})$ implies that $w = 0$. And with that, we've finished proving that the kernel of $\df F_{(g, h)}$ is trivial.\retTwo
-	\end{myIndent}
-
-	Thirdly I observe that $F$ is a bijection whose inverse function is $F^{-1}(g, h) = (g, hg^{-1})$.\retTwo
-
-	The three prior facts combined let us conclude that $F$ is a smooth diffeomorphism from $G \times G$ to $G \times G$. In other words, we now know that $F^{-1}$ is a smooth function.\retTwo
-
-	Finally, we can now conclude that $s$ is smooth since:
-
-	{\centering $s = \pi_2 \circ F^{-1} \circ (\pi_2, \pi_1)$. $\blacksquare$ \retTwo\par}
-\end{myIndent}
-
-\hTwo There is not an analogous result when we are only working with topological groups.
-\begin{myIndent}\pracTwo
-	For example, let $\mathbb{R}_l$ be the set of real numbers equipped with the lower limit topology\newpage (i.e. the topology generated by the basis of all half intervals $[a, b)$). We can consider $\mathbb{R}_l$\\ a group under addition.\retTwo
-
-	I shall first show that the map $a: \mathbb{R}_l \times \mathbb{R}_l \to \mathbb{R}_l$ given by $a(x, y) \coloneqq x + y$ is continuous.
-	\begin{myIndent}\exPPP
-		It suffices to show for any $(x, y) \in \mathbb{R}_l \to \mathbb{R}_l$ and open set $U \subseteq \mathbb{R}_l$ cotaining $x + y$ we have that there is an open set $V \subseteq \mathbb{R}_l \times \mathbb{R}_l$ containing $(x, y)$ with $a(V) \subseteq U$.  Fortunately, by shrinking $U$ we can always without loss of generality assume\\ $U = [x + y, x + y + 2\varepsilon)$ for some $\varepsilon > 0$. And now we just set:
-		
-		{\centering$V = [x, x + \varepsilon) \times [y, y + \varepsilon)$.\retTwo\par}
-	\end{myIndent}
-
-	That said, also observe for any sequence $\{x_k\}_{k \in \mathbb{N}} \subseteq \mathbb{R}_l$ that $x_k \to x$ in $\mathbb{R}_l$ iff $x_k \to x$ in the standard Euclidean topology and there exists $K \in \mathbb{N}$ such that for all $k \geq K$ we have that $x_k \geq x$. Using this fact, we can easily show that the negation map $n: \mathbb{R}_l \to \mathbb{R}_l$ given by $n(x) = -x$ is \textit{not} continuous.
-	\begin{myIndent}\exPPP
-		To see why, note that $\frac{1}{k} \to 0$ in $\mathbb{R}_\ell$ by $n(\frac{1}{k}) = \frac{-1}{k} \not\to 0$ in $\mathbb{R}_\ell$.\retTwo
-	\end{myIndent}
-
-	Therefore, $\mathbb{R}_l$ is \textit{not} a topological group even though its addition operation is\\ continuous.
-\end{myIndent}
-
-\hTwo\mySepTwo
-
-\hypertarget{idk reference 9}{The} next notes finally return to what I was doing on \inLinkRap{Page 1157 reference}{page 1157}.\retTwo
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-My end goal before getting distracted by singular homology was to show that most $C^r$ manifolds we would care about can be embedded into Euclidean space if they weren't at first, and in fact if $M$ is $n$-dimensional then it can be embedded into $\mathbb{R}^{2n + 1}$. To accomplish this goal, it suffices to show that:
-\begin{enumerate}
-	\item[1.] We can embed $M$ into $\mathbb{R}^N$ for just some $N$.
-	\item[2.] Given an $n$ dimensional embedded submanifold $M \subseteq \mathbb{R}^N$ where $N > 2n + 1$, there is an embedding of $M$ into $\mathbb{R}^{N - 1}$.\retTwo
-\end{enumerate}
-
-Lemma 6.13 on \inLinkRap{Lemma 6.13 page 1156}{pages 1156-1157} takes a step towards addressing the second task, albeit the lemma only gives us an immersion and not an embedding of $M$. At least in the case though that $M$ is compact, then proposition 4.22 on \inLinkRap{Proposition 4.22 page 1104}{page 1104} tells us that our injective immersion is automatically an embedding. So for compact manifolds we are half done.\retTwo
-
-\exTwo\ul{Lemma:} Suppose $M$ is a compact $n$-dimensional $C^r$ manifold (where $r \geq 1$). Then there exists $N \in \mathbb{N}$ and a $C^r$ embedding $f: M \hookrightarrow \mathbb{R}^N$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	For every $p \in M$ we can pick a smooth chart $(U_p, \varphi_p)$ such that $p \in U_p$. And then we can pick two more open sets $W_p$ and $V_p$ such that $p \in W_p \subseteq \overline{W_p} \subseteq V_p \subseteq \overline{V_p} \subseteq U_p$. But now as $M$ is compact, we know  there are finitely many $p_1, \ldots, p_\ell$ such that $M \subseteq \bigcup_{i=1}^\ell W_{p_i}$.\retTwo
-
-	For each $i$ let $b_i: M \to [0, 1]$ be a $C^r$ bump function with $b_i \equiv 1$ on $\overline{W_{p_i}}$ and $b_i \equiv 0$\\ on $M - V_{p_i}$. Then by pasting lemma, we can guarentee that the product $b_i \varphi_{p_i}$ defines\\ a $C^r$ map from $M$ to $\mathbb{R}^n$ for each $i$ (where the product equals $0$ at all points outside the\newpage domain of the chart $(U_{p_i}, \varphi_{p_i})$). So, we now define the map $f: M \to \mathbb{R}^{(n + 1)\ell}$ by:
-
-	{\centering $f(p) \coloneqq \left(b_1(p), \ldots, b_\ell(p), (b_1\varphi_1)(p), \ldots, (b_\ell\varphi_\ell)(p)\right)$\retTwo\par}
-
-	Because $M$ is compact, in order to prove that $f$ is a $C^r$ embedding we just need to explain why $f$ is a $C^r$ injective immersion.\retTwo
-
-	Fortunately, because every component function of $f$ is a $C^r$ map, we automatically have that $f$ is a $C^r$ map as well.\retTwo
-	
-	Also suppose $f(p) = f(q)$. Since $M \subseteq \bigcup_{i=1}^\ell W_{p_i}$ we know that $p \in W_{p_i}$ for some $i$. In turn $b_i(p) = 1$, and since $f(p) = f(q)$ this also guarentees that $b_i(q) = 1$. So, both $p, q$ are covered by the chart $(U_{p_i}, \varphi_{p_i})$ and $\varphi_i(p) = (b_i \varphi_i)(p) = (b_i \varphi_i)(q) = \varphi_i(q)$. Finally, since $\varphi_{p_i}$ is injective on $U_{p_i}$ and $p, q \in U_{p_i}$, we can conclude that $p = q$. So, we have shown that $f$ is injective.\retTwo
-
-	Finally, to prove that $f$ is an immersion, consider any $p \in M$ and then pick $i$ with $p \in W_{p_i}$. Importantly, $b_i \equiv 1$ on a neighborhood of $p$. And now upon identifying:
-	
-	{\centering$T_{f(p)}\mathbb{R}^{(n + 1)\ell} \cong \left(\bigoplus_{i=1}^\ell T_{b_i(p)}\mathbb{R}\right) \oplus \left(\bigoplus_{i=1}^\ell T_{(b_i\varphi_i) (p)}\mathbb{R}^n\right)$\\ [4pt]\par}
-	
-	we have that:
-	
-	{\centering\begin{tabular}{l}
-		$\df f_p = (\df b_1, \ldots, \df b_\ell, \df (b_1 \varphi_{p_1})_p, \ldots, \df (b_{i-1} \varphi_{p_{i-1}})_p, \df (\varphi_i)_p, \df (b_{i+1} \varphi_{p_{i+1}})_p, \ldots, (b_\ell \varphi_{p_\ell})_p)$.
-	\end{tabular}\retTwo\par}
-
-	Yet $\df (\varphi_i)_p : T_p M \to T_{\varphi_i(p)}\mathbb{R}^n$ is a linear bijection (and thus has rank $n = \dim(M)$). It then follows that $\df (f)_p$ must also have rank at least $n = \dim(M)$. So, $\df f_p$ is full rank and thus injective. And since $p$ was arbitrary, we've finished proving that $f$ is an immersion. $\blacksquare$\retTwo
-\end{myIndent}
-
-\exTwo\ul{Corollary (Whitney embedding theorem for compact manifolds):} Suppose $M$ is a compact $n$-dimensional $C^r$ manifold (where $r \geq 1$). Then there exists $N \in \mathbb{N}$ and a $C^r$ embedding $f: M \hookrightarrow \mathbb{R}^N$. If in addition we assume $r \geq 2$, then we can specifically choose $N$ to be equal to $2n + 1$.\retTwo
-
-\hTwo\begin{myIndent}\mySepThree\end{myIndent}
-
-The case of noncompact $C^r$ manifolds is more delicate and in fact Oprea skips going over this case in lecture. I don't want to skip this though.\retTwo
-
-To start off, suppose $X$ is a topological space. We say a function $f: X \to \mathbb{R}$ is an\\ \udefine{exhaustion function} if for every $c \in \mathbb{R}$ the set $f^{-1}((-\infty, c])$ is compact.\retTwo
-
-\exTwo\ul{Theorem 2.28:} Suppose $M$ is a $C^r$ manifold (where $r \geq 1$). Then $M$ admits a postive $C^r$ exhaustion function $f: M \to (0, \infty)$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	If $M$ is already compact, then we can just pick $f$ to be a constant function. So without loss of generality we will now assume $M$ is not compact.\newpage
-
-	Using the fact that $M$ is second countable as well as an LCH space, we can find a sequence $\{U_k\}_{k \in \mathbb{N}}$ of precompact open sets on $M$ such that $M \subseteq \bigcup_{k=1}^\infty U_k$. Next, we can pick $C^r$ partition of unity $\{\phi_k\}_{k \in \mathbb{N}}$ subordinate to the sets $U_k$. In other words, $\phi_k$ is positive and $C^r$ for all $k$, $\supp(\phi_k) \subseteq U_k$ for all $k$, $\sum_{k=1}^\infty \phi_k = 1$, and every $p \in M$ has a neighborhood on which only finitely many $\phi_k$ are ever nonzero.\retTwo
-	
-	Finally, we define $f \coloneqq \sum_{k = 1}^\infty k \phi_k$. Note that $f$ is a $C^r$ map because locally around any $p \in M$ we have that $f$ is just a linear combination of finitely many of the $\phi_K$. Also note that $f(p) > 0$ for all $p \in M$. After all, $\phi_{k^\prime}(p) > 0$ for some $k^\prime$. And then since all the summands are nonnegative, we can conclude that $f(p) > k^\prime \phi_{k^\prime}(p) > 0$.\retTwo
-
-	As for showing that $f$ is an exhaustion function, consider any $c \in \mathbb{R}$. We can pick a positive integer $N > c$. And now if $p \notin \bigcup_{i=1}^N U_{p_i}$ we know that:
-	
-	{\centering$\phi_1(p) =  \phi_2(p) = \cdots = \phi_N(p) = 0$.\\ [4pt]\par}
-
-	As a result: $f(p) =\hspace{-0.3em} \sum\limits_{k = N + 1}^\infty\hspace{-0.1em} k\phi_k(p) > N\hspace{-0.1em} \sum\limits_{k = N + 1}^\infty\hspace{-0.1em} \phi_k(p) = N \cdot 1$.\retTwo
-	
-	This proves that $f^{-1}((-\infty, c]) \subseteq f^{-1}((-\infty, N]) \subseteq \bigcup_{i=1}^N U_{p_i} \subseteq \bigcup_{i=1}^N \overline{U_{p_i}}$. Since the right most set is a union of compact sets and thus compact itself, and also because $f^{-1}((-\infty, c])$ is a closed subset of $M$ due to $f$ being continuous, we can thus conclude that $f^{-1}((-\infty, c])$ is compact. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo Let $\lambda(k)$ denote the number of time continuously differentiable we need a function\\ $f: \mathbb{R}^{n + k} \to \mathbb{R}^n$ to be to prove that Sard's theorem holds for $f$.
-\begin{myIndent}\myComment
-	See \inLinkRap{Page 1154 reference}{page 1154} to recall what's up with $\lambda(k)$. (Namely, $\lambda(k) = k + 1$ for all $k \geq 0$. That said, the lower bound which \textit{I} managed to prove on $\lambda(k)$ is weaker.)\retTwo
-\end{myIndent}
-
-Recall from two pages ago the two tasks we need to accomplish. We'll accomplish the first task for a noncompact manifold by using a $C^r$ exhaustion function, Sard's theorem, and the Whitney embedding theorem for compact manifolds that we already proved.\retTwo
-
-\exTwo\ul{Theorem 6.15:} Suppose $M$ is a noncompact $n$-dimensional $C^r$ manifold and that\\ $r \geq \max(2, \lambda(n - 1))$ {\color{red}(which equals $\max(2, n)$)}. Then there is a $C^r$ embedding\\ $F: M \hookrightarrow \mathbb{R}^{4n + 3}$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Let $f: M \to (0, \infty)$ be a $C^r$ exhaustion function. Because $r \geq \lambda(n - 1)$, we know that the set of critical values of $f$ in $(0, \infty)$ has measure zero. Hence, for every nonnegative integer $i$ we can pick real numbers $i < a_i < b_i < i + 1$ such that $a_i$ and $b_i$ are regular values of $f$.\retTwo
-	
-	Now define:
+\blab{Facts about $g_-$ and $\Lambda^k V$:}\newpage
+\begin{itemize}
+	\item $\Lambda^k V$ is a vector subspace of $V^{\otimes k}$.
+	\item $g_-(\alpha) \in \Lambda^k V$ for all $\alpha \in V^{\otimes k}$ and $g_-(\alpha) = \alpha$ if $\alpha \in \Lambda^k V$. Thus, $g_-$ is a\\ projection onto $\Lambda^k V \subseteq V^{\otimes k}$.
+	\item Let $e_1, \ldots, e_n$ be any basis for $V$. Then for any $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$\\  define $e_I$ and $e_I^*$ as before.
 	\begin{itemize}
-		\item $D_0 \coloneqq f^{-1}((-\infty, 1])$ and $E_0 \coloneqq  f^{-1}((-\infty, a_1])$,
-		\item $D_i \coloneqq f^{-1}([i, i+1])$, and $E_i \coloneqq f^{-1}([b_{i-1}, a_{i+1}])$ for all $i \geq 1$.
+		\item[$\circ$] Suppose $e_I = \sigma \cdot e_J$ where $I, J \in \{1, \ldots, n\}^k$. Then $g_-(e_I) = \sgn(\sigma)g_-(e_J)$.
+		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ satisfies that $i_{\ell} = i_{s}$ for distinct $\ell, s \in \{1, \ldots, k\}$. Then $g_-(e_I) = 0$.
+		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ and $J = (j_1, \ldots, j_k)$ are strictly increasing. In other words, $i_1 < i_2 < \cdots < i_k$ and $j_1 < j_2 < \cdots < j_k$. Then:
+		
+		{\centering$e_J^*(g_-(e_I)) = 1$ if $I = J$ and $e_J^*(g_-(e_I)) = 0$ otherwise.\retTwo\par}
+
+		\item[$\circ$] Consequently, we have that the vectors $g_-(e_I)$ for every strictly increasing\\ $I \in \{1, \ldots, n\}^k$ form a basis for $\Lambda^k V$.\retTwo
+
+		As a corollary, $\dim(\Lambda^k V) = \binom{n}{k}$.\retTwo
 	\end{itemize}
 
-	By proposition 5.47 on \inLinkRap{Proposition 5.47 page 1127}{pages 1127-1128}, we can conclude that each $E_i$ is a compact\\ regular domain of $M$ for all $i \geq 0$. Furthermore, each $D_i$ will be a compact subset\\ of $M$ contained within the interior of each $E_i$.\newpage
-
-	For all $i \geq 0$ we let $\phi_i: M \to [0, 1]$ be a $C^r$ bump function such that $\phi_i \equiv 1$ on a neighborhood of $D_i$ and $\supp(\phi_i) \subseteq E_i^\circ$. Also, for all $i \geq 0$ we let $g_i: E_i \hookrightarrow \mathbb{R}^{2n + 1}$ be a $C^r$ embedding.
-	\begin{myIndent}\exPPP
-		We know such an embedding exists due to Whitney's embedding theorem for\\ compact manifolds as well as the fact that $r \geq 2$.\retTwo
+	\item Let $\iota: \prod_{i=1}^k V \to V^{\otimes k}$ be the map sending $(v_1, \ldots, v_k)$ to $v_1 \otimes \cdots \otimes v_k$. Then set $\eta = g_- \circ \iota$. I claim that $\Lambda^k V$ along with the map $\eta$ satisfy the universal property of the $k$th exterior power of $V$ (see \inLinkRap{Page 1074 reference}{page 1074}).
+	\begin{myIndent}\exThreeP
+		This can be shown via analogous reasoning to the proof done for $g_+$.\retTwo
 	\end{myIndent}
 
-	Importantly, the product $\phi_i g_i$ then defines a $C^r$ map on all of $M$ (where $(\phi_i g_i)(p) = 0$ if $p \notin E_i$.) Also observe that every point $p \in M$ has a neighborhood $U$ intersecting at most two of the $E_i$. In fact, we can even even say that $U$ intersects $E_i$ and $E_{i+1}$ for some $i$.
-	\begin{myIndent}\exPPP
-		To see, why note that $f^{-1}((-\infty, a_1))$ intersects only $E_0$ and $E_1$. Also, for any\\ $i \geq 0$ we have that $f^{-1}((a_i, a_{i+1}))$ and $f^{-1}((b_i, b_{i+1}))$ intersect only $E_i$ and $E_{i+1}$ on a neighborhood of $p$.\retTwo
-	\end{myIndent}
+	By denoting $\theta(v_1, \ldots, v_k) = v_1 \wedge \cdots \wedge v_k$, we can further see that $g_-$ is the canonical\\ homomorphism from $V^{\otimes k}$ to $\Lambda^k V$ (i.e. the unique linear map from $V^{\otimes k}$ to $\Lambda^k V$\\ sending $v_1 \otimes \cdots \otimes v_k$ to $v_1 \wedge \cdots \wedge v_k$). So in particular, we know by theorem 1.5\\ on \inLinkRap{Theorem 1.5 page 1075}{page 1075} what the kernel of $g_-$ is.
+\end{itemize}
+\hTwo
+\begin{myIndent}\mySepFour\end{myIndent}
 
-	Now we define $F: M \to \mathbb{R}^{4n + 3} \cong \mathbb{R}^{2n + 1} \times \mathbb{R}^{2n + 1} \times \mathbb{R}$ by:
-	
-	{\centering$F(p) \coloneqq \left(\sum\limits_{i \text{ even}}(\phi_i g_i)(p),\phantom{a} \sum\limits_{i \text{ odd}}(\phi_i g_i)(p), \phantom{a} f(p)\right)$\retTwo\par}
+By problem 1(b) on \inLinkRap{Homework 4 Problem 1b Math 250a}{page 1260} we can conclude that $S^k E$ and $\Lambda^k E$ are $C^r$ subbundles of $T^k E$. We call $T^k E$, $S^k E$, and $\Lambda^k E$ the \udefine{$k$th tensor / symmetric / exterior power of $E$}\\ respectively.\retTwo
 
-	Note that $F$ is a $C^r$ map because every $p \in M$ has a neighborhood on which only one\\ summand from each of the sums in the definition of $F$ is nonzero. In a similar vein, to see that $F$ is an immersion, note for any $p \in M$ that there exists $i$ with $p \in D_i$. In turn, $(\phi_i g_i) = g_i$ on a neighborhood of $p$. Then combining the fact that $\df (g_i)_p$ is injective with the observation of what the formula for $F$ locally looks like will prove $\df F_p$ is injective.\retTwo
+\mySepTwo
 
-	As for showing that $F$ is injective, note that if $F(p) = F(q)$ then we know that\\ $f(p) = f(q)$. In particular, this means that if $p \in D_i$ then $q \in D_i$ also. So,\\ $\phi_i(p) = 1 = \phi_i(q)$. Next note that $F(p) = F(q)$ implies that:
+\dispDate{11/7/2026}
 
-	{\centering $g_i(p) = (\phi_i g_i)(p) = (\phi_i g_i)(q) = g_i(q)$.\retTwo\par}
-
-	Yet $p, q \in D_i$ implies that $p, q \in E_i$ as well. And since $g_i$ is injective on $E_i$, we can\\ conclude that $p = q$.\retTwo
-
-	Finally, I claim that $F$ is a proper map. To see why, suppose $K \subseteq \mathbb{R}^{4n + 3}$ is any compact set. Then in particular, there must exist $A, B \in \mathbb{R}$ such that $K \subseteq \mathbb{R}^{2n + 2} \times [A, B]$. Hence, $F^{-1}(K) \subseteq f^{-1}([A, B])$. Yet now note that $F^{-1}(K)$ is a closed set. Meanwhile, $f$ being an exhaustion function means that $f^{-1}([A, B])$ is a compact set. It follows that $F^{-1}(K)$ is compact.\retTwo
-
-	By proposition 4.22 on \inLinkRap{Proposition 4.22 page 1104}{page 1104}, we can conclude that $F$ is a $C^r$ embedding. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo As for accomplishing the second task we first define for any $1$-dimensional linear subspace $S \subseteq \mathbb{R}^N$ and any $R > 0$ the \udefine{tube with axis $S$ and radius $R$} given by:
-
-{\centering$T_R(S) \coloneqq \{x \in \mathbb{R}^N : |x - y| < R \text{ for some } y \in S\}$.\retTwo\par}
-
-\begin{myIndent}\pracTwo
-	Note that if $S = \mSpan(v)$ then $\min\limits_{y \in S} |x - y| = \left|x - \frac{x\cdot v}{|v|^2}v\right|$.\retTwo
-	
-	Importantly, the map $x \mapsto \left|x - \frac{x\cdot v}{|v|^2}v\right|$ is a continuous function and so we can conclude that $T_R(S)$ is an open set.\newpage
-\end{myIndent}
+To adequately discuss a bunch of stuff coming up in 250a, it would be good to have\\ establish some facts from multilinear algebra. So, I'm going to briefly return to looking at Northcott's book \textit{Multilinear Algebra}. Although, I'm going to continue opting for Oprea's notation.\newpage
 
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Let $R$ denote a (nontrivial) unital commutative ring and let $M$ be an $R$-module. We already\\ defined the tensor algebra $T(M)$ along with its structural embedding $\phi: M \to T(M)$.\\ Also, recall that $T(M)$ is graded by $\{T^0 M \coloneqq R\} \cup \{T^m M \coloneqq M^{\otimes k}\}_{k \in \mathbb{Z}_{\geq 1}}$ and\\ $\phi(M) = T^1 M$ via the obvious identification. (This was all done on \inLinkRap{Page 1083 Theorem 4.1}{pages 1083-1085}.)\retTwo
+
+My first task today is to construct the exterior algebra of $M$ and go over a few of its\\ properties. This will require a bunch of theory about graded algebras covered on \inLinkRap{page 1070 reference}{pages\\ 1070-1072}.\retTwo
+
+To motivate the universal property of the exterior algebra recall that the kernel of the canonical homomorphism $T^2 M \to \Lambda^2 M$ is generated as an $R$-module by the elements $m \otimes m$ for all $m \in M$. In other words, $m \wedge m = 0$ for all $m \in M$. Based on this, we now modify the universal question of the tensor algebra as follows:\\ [-6pt]
+\begin{myIndent}\hThree
+	Does there exist a unital $R$-algebra $A$ and an $R$-module $\eta: M \to A$ with $(\eta(m))^2 = 0$\\ for all $m \in M$ such that for any unital $R$-algebra $B$ and $R$-module homomorphism\\ $f: M \to B$ such that $(f(m))^2 = 0$ for all $m$, we have a \textit{unique} unital $R$-algebra\\ homomorphism $h: A \to B$ with $h \circ \phi = f$?\retTwo
+
+	If such an $A$ and $\eta$ exist then we say $A$ and $\eta$ form the \udefine{exterior algebra of $M$}. Also, it is easy to see that if $(A_1, \eta_1)$ and $(A_2, \eta_2)$ both solve the above problem, then there will  exist inverse $R$-algebra isomorphisms $f: A_1 \to A_2$ and $g: A_2 \to A_1$ such that $f \circ \eta_1 = \eta_2$ and $g \circ \eta_2 = \eta_1$. So, assuming a model of the exterior algebra of $M$ exists, it is unique up to isomorphism.\retTwo
+\end{myIndent}
+
+\exTwo\ul{Theorem 5.1:} The above universal problem possesses a solution. Also if $(A, \eta)$ is any\\ solution then:
+\begin{enumerate}
+	\item[(a)] $\eta: M \to A$ is an injection.
+	\item[(b)] $A$ is generated as an $R$-algebra by $\eta(M)$.
+	\item[(c)] There is a grading $\{A_n\}_{n \in \mathbb{Z}}$ on $A$ such that $A_1 = \eta(M)$.
+	\item[(d)] The grading $\{A_n\}_{n \in \mathbb{Z}}$ is nonnegative and $A_0 = R1_A$.
+	\item[(e)] For $k \geq 1$, $A_k$ is isomorphic to $\Lambda^k M$ via the unique $R$-module homomorphism\\ matching $m_1 \wedge \cdots \wedge m_k$ to $\eta(m_1)\cdots \eta(m_k)$.
+\end{enumerate}
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $T(M) = \bigoplus_{k=0}^\infty T^k M$ be the tensor algebra of $M$ and let $\phi: M \to T(M)$ be the structural embedding.\retTwo
+
+	Note that for every $m \in M$ the element $m \otimes m$  is homogeneous. Therefore, the two sided ideal $J(M)$ generated by the set $\{m \otimes m : m \in M\}$ is a homogeneous ideal. Furthermore, we set $J^k M = T^k M \cap J(M)$. Then we can see that $J^0 M = \{0\}$ and $J^1 M = \{0\}$ since the generaters of $J(M)$ all have degree $2$.\retTwo
+
+	Set $A = \frac{T(M)}{J(M)}$, set $A_k = \frac{T^k M + J(M)}{J(M)}$, let $\pi: T(M) \to A$ be the quotient map, and let $\eta \coloneqq \pi \circ \phi$. Recall that the $A_k$ form a grading on $A$. I shall show this grading satisfies claims (a) through (e).\newpage
+
+	\begin{myIndent}\exPPP
+		Note that because $\ker(\pi) \cap T^1 M  = J(M) \cap T^1 M = \{0\}$ and $\phi$ is an injection whose image is in $T^1 M$, we can conclude that $\ker(\eta) = \{0\}$ as well. Thus $\eta$ is injective.\retTwo
+
+		Furthermore, because $T(M)$ is generated as an $R$-algebra by $T^1 M$, $\pi$ is\\ surjective, and $\pi(T^1 M) = A_1$, we know that $A$ is generated as an $R$-algebra\\ by $A_1 = \pi(T^1 M) = \eta(M)$.\retTwo
+
+		It's also obvious that the grading on $A$ is nonnegative since the grading on $T(M)$ is nonnegative. Also note that as $\ker(\pi) \cap T^0 M = J(M) \cap R1_{T(M)} = \{0\}$, we can conclude that $\pi$ bijectively maps $T^0 M$ to $A_0$. So, $\pi$ is an $R$-algebra isomorphism from $T^0 M = R1_{T(M)}$ to $A_0$, we can conclude that $A_0 = R 1_A$.\retTwo
+
+		Finally, note that $A_k \cong \frac{T^k M}{J^k M}$ as $R$-modules via an $R$-module isomorphism sending $\eta(m_1)\cdots \eta(m_k) = m_1 \otimes \cdots \otimes m_k + J(M)$ to $m_1 \otimes \cdots \otimes m_k + J^k M$. Yet also note that $J^k M$ is generated by pure tensors of the form $m_1^\prime \otimes \cdots \otimes m_k^\prime$ where $m_i^\prime = m_{i+1}^\prime$ for some $1 \leq i < k$. Therefore, $\frac{T^k M}{J^k M}$ is actually a model of the $k$th exterior power of $M$ and $m_1 \otimes \cdots \otimes m_k + J^k M = m_1 \wedge \cdots \wedge m_k$.\retTwo
+
+		With that, we've shown there does exist an $R$-module isomorphism $\Lambda^k M$ to $A_k$\\ sending $m_1 \wedge \cdots \wedge m_k$ to $\eta(m_1)\cdots \eta(m_k)$. This isomorphism is unique because $\Lambda^k M$ is generated as an $R$-module by the elements $m_1 \wedge \cdots \wedge m_k$.\retTwo
+	\end{myIndent}
+
+	Now it's also clear by the definition of $J(M)$ that $(\eta(m))^2 = 0$ for all $m \in M$. Hence, I shall now show that $A$ and $\eta$ satisfy the universal property of the exterior algebra of $M$.
+	\begin{myIndent}\exPPP
+		Suppose $B$ is a unital $R$-algeba and $f: M \to B$ is an $R$-module homomorphism, such that $(f(m))^2 = 0$ for all $m \in M$. By the universal property of $T(M)$, we know there is a unique unital $R$-algebra homomorphism $g: T(M) \to B$ such that $g \circ \phi = f$. Yet also note that $(f(m))^2 = 0$ for all $m \in M$ implies that $(\phi(m))^2 = m \otimes m \in \ker(g)$ for all $m \in M$. So, $J(M) \subseteq \ker(g)$. Hence, we can take a quotient to get a unique linear map $h: A \to B$ such that $h \circ \pi = g$. In other words, we have the following commuting diagram:
+		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJNIl0sWzIsMCwiVChNKSJdLFs0LDAsIkEiXSxbMiwxLCJCIl0sWzAsMywiZiIsMl0sWzEsMywiZyJdLFsyLDMsImgiXSxbMSwyLCJcXHBpIl0sWzAsMSwiXFxwaGkiXV0=
+		\[\begin{tikzcd}
+			M && {T(M)} && A \\
+			&& B
+			\arrow["\phi", from=1-1, to=1-3]
+			\arrow["f"', from=1-1, to=2-3]
+			\arrow["\pi", from=1-3, to=1-5]
+			\arrow["g", from=1-3, to=2-3]
+			\arrow["h", from=1-5, to=2-3]
+		\end{tikzcd}\]
+
+		In other words, $h \circ \eta = f$.\retTwo
+
+		Also note that as $\eta(M)$ generates $A$, we know that $h$ is uniquely determined.\retTwo
+	\end{myIndent}
+
+	\mySepThree 
+
+	One more note I'd like to make is that if $(A^\prime, \eta^\prime)$ is another model of the tensor algebra $M$, then properties (a) through (e) will still hold for $A^\prime$ and $\eta^\prime$.\newpage
+	\begin{myIndent}\exPPP
+		After all, we know there is a unique unital $R$-algebra isomorphism $f: A \to A^\prime$ such that $f \circ \eta = \eta^\prime$. And now $\eta(M)$ generating $A$ plus $f$ being surjective implies that $f \circ \eta(M) = \eta^\prime(M)$ generates $A^\prime$. Furthermore, $f$ and $\eta$ both being injective implies that $f \circ \eta = \eta^\prime$ is injective.\retTwo
+		
+		As for the grading properties, just set $A_n^\prime = f(A_n)$ for all $n \in \mathbb{Z}$. Then hopefully (c), (d), and (e) are obvious. \exThreeP $\blacksquare$\retTwo
+	\end{myIndent}
+\end{myIndent}
+
+\hTwo The exterior algebra of $M$ is denote $\bigwedge M$. Also, for hopefully obvious reasons we denote multiplication in $\bigwedge M$ using the symbol $\wedge$.
+
+\pracOne\mySepTwo
+The exterior algebra is notable for being an "anticommutative" algebra. I'll briefly explain what that means.\retTwo
+
+Let $A$ be an $R$-algebra equipped with the grading $\{A_n\}_{n \in \mathbb{Z}}$. We say $A$ is \udefine{anticommutative} if the following two properties holds:
+\begin{itemize}
+	\item[(i)] $a_n a_m = (-1)^{nm} a_m a_n$ whenever $a_n \in A_n$ and $a_m \in A_M$ for some integers $n, m \in \mathbb{Z}$.
+	\item[(ii)] $a_n^2 = 0$ whenever $a_n$ is homogeneous of degree $n$ and $n$ is an odd integer.\retTwo
+\end{itemize}
+
+\ul{Lemma 3.3:} Suppose the unital graded $R$-algebra $A = \bigoplus_{n \in \mathbb{Z}}A_n$ is generated as an $R$-algebra by $A_1$. If $a_1^2 = 0$ for every $a_1 \in A$ then $A$ is anticommutative.
+\begin{myIndent}\pracTwo
+	The fact that $A = \langle A_1\rangle$ means that $A_n = \{0\}$ if $n < 0$ and that $A_0$ is contained in the center of $A$. (See lemma 3.1 on \inLinkRap{Lemma 3.1 page 1071}{page 1071}.) As a result, we can now assume without loss of generality that $n \geq 1$ and $m \geq 1$.\retTwo
+
+	Next, suppose $u = x_1 x_2 \cdots x_n$ and $v = y_1 y_2 \cdots y_m$ where each $x_i$ and $y_i$ is in $A_1$.\retTwo
+
+	Yet note that since $A_1$ an $R$-module, we know that $x, y \in A_1 \implies x + y \in A_1$. Furthermore, by our assumption, $x, y, x + y \in A_1 \implies x^2 = y^2 = (x + y)^2 = 0$. So, we can conclude that $xy = -yx$ for all $x, y \in A_1$. In turn, we have that:
+
+	{\centering $u v = x_1 x_2 \cdots x_n y_1 y_2 \cdots y_m = (-1)^{nm} y_1 y_2 \cdots y_m x_1 x_2 \cdots x_n = (-1)^{nm} v u$. \retTwo\par}
+
+	But now note that such $u$ generate $A_n$ as an $R$-module. Similarly, such $v$ generate $A_m$ as an $R$-module. So, if we write $a_n = \sum_{\ell} u_\ell$ and $a_m = \sum_{r} v_r$ then:
+	
+	{\centering$a_n a_m = \sum_{\ell, r} u_\ell v_r = (-1)^{nm} \sum_{r, \ell} v_r u_\ell = (-1)^{nm} a_m a_n$.\retTwo\par}
+
+	Finally, suppose $n$ is an odd positive integer and $a_n = u_1 + \ldots + u_k$ where each $u_i$ is a product of $n$ many elements of $A_1$. Then $a_n^2 = \sum_{i = 1}^n u_i^2 + \sum_{i = 1}^{n-1} \sum_{j = i + 1}^n (u_i u_j + u_j u_i)$. Yet $u_j u_i = (-1)^{n^2} u_i u_j = - u_i u_j$. So, the latter double sum cancels and we have that $a_n^2 = \sum_{i=1}^n u_i^2$. Also note that $u_i^2 = 0$ for every $i$. After all, write $u_i = x_1 \cdots x_n$ where each $x_\ell \in A_1$. Then:
+	
+	{\centering\begin{tabular}{l}
+		$u_i^2 = x_1 \cdots x_n x_1 \cdots x_n = (-1)^n x_1 x_1 x_2 \cdots x_n x_2 \cdots x_n$\\ [4pt]
+		$\phantom{u_i^2 = x_1 \cdots x_n x_1 \cdots x_n} = (-1)^n0x_2 \cdots x_n x_2 \cdots x_n = 0$.
+	\end{tabular}\retTwo\par}
+
+	As a result, $a_n^2 = 0$. $\blacksquare$\newpage 
+\end{myIndent}
+
+It follows as an immediate corollary that the exterior algebra of $M$ is anticommutative.\retTwo
+
+\mySepTwo
+
+\hTwo It will be helpful though if we can view the structure of $\bigwedge M$ as a blackbox and purely rely on universal properties. To start off, the inclusion map $\eta: M \to \bigwedge M$ can be used to identify $M$ with a submodule of $\bigwedge M$. Next, let us define the \udefine{canonical homomorphism from $T(M)$ to $\bigwedge M$}.
+\begin{myIndent}\pracTwo
+	Let $(\bigwedge M, \eta)$ and $(T(M), \phi)$ be the exterior algebra and tensor algebra of $M$ respectively. Then by the univesal property of the tensor algebra of $M$, we know that there exists a unique unital $R$-algebra homomorphism $f: T(M) \to \bigwedge M$ such that the following diagram commutes:
+	% https://q.uiver.app/#q=WzAsMyxbMCwxLCJNIl0sWzEsMSwiXFxiaWd3ZWRnZSBNIl0sWzEsMCwiVChNKSJdLFswLDIsIlxccGhpIl0sWzAsMSwiXFxldGEiLDJdLFsyLDEsIlxcZXhpc3RzISBmIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+	\[\begin{tikzcd}
+		& {T(M)} \\
+		M & {\bigwedge M}
+		\arrow["{\exists! f}", dashed, from=1-2, to=2-2]
+		\arrow["\phi", from=2-1, to=1-2]
+		\arrow["\eta"', from=2-1, to=2-2]
+	\end{tikzcd}\]
+
+	Next, consider the gradings $\{\Lambda^k M\}_{k \geq 0}$ on $\bigwedge M$ and $\{T^k M\}_{k \geq 0}$ on $T(M)$. Since $\eta$ and $\phi$ both fix $M$ and $M$ generates $\bigwedge M$, we can conclude that $f$ is surjective and maps\\ homogeneous elements of degree $1$ to homogeneous elements of degree $1$.\retTwo
+
+	Also, note that products of $k$ many homogeneous elements of degree $1$ generate $T^k M$. Since $a \in T^1 M \implies f(a) \in \Lambda^1 M$ and $f$ preserves products, we can thus conclude that $f$ maps a generating set for $T^k M$ as an $R$-module into the $R$-submodule $\Lambda^k M$ of $\bigwedge M$ for all $k \geq 1$. The only way this is possible is if $f(T^k M) \subseteq \Lambda^k M$ for all $k \geq 1$. Meanwhile, it's trivial that $f(T^0 M) = f(R \cdot 1_{T(M)}) = R \cdot 1_{\bigwedge M} = \Lambda^0 M$. And with that, we can conclude that $f$ is a homomorphism of graded $R$-algebras.\retTwo
+
+	By a lemma on \inLinkRap{Lemma page 1071}{page 1071}, we can conclude that $f$ surjectively maps $T^k M$ onto $\Lambda^k M$ for every $k$.\retTwo
+
+	\mySepFour 
+
+	One other remark I'd make is that since $f$ preserves multiplication, we can see that $f$ maps $m_1 \otimes \cdots \otimes m_k$ to $m_1 \wedge \cdots \wedge m_k$ for all $m_1, \ldots, m_k \in M$. It follows that upon restricting the domain of $f$ to $T^k M$ and the codomain of $f$ to $\Lambda^k M$, then $f$ becomes the canonical homomorphism from $T^k M$ to $\Lambda^k M$.\retTwo
+\end{myIndent}
+
+\hTwo Now I was originally planning on also covering the symmetric algebra of a module $M$ today. However, I don't have time and symmetric tensors aren't the most relevant to me yet. Once I start talking about Riemannian metrics and other inner products, they will be more relevant. However, the theory of differential forms only involves alternating tensors. So, I'm going to put off defining the symmetric algebra until \inLinkRap{idk reference 11}{page \_\_\_\_}.\retTwo
+
+\mySepTwo\newpage
+
+The second task I'm actually going to do today is that I want to introduce derivations and antiderivations on graded algebras. So, let $R$ denote a (nontrivial) commutative ring with unity and let $A$ be an $R$-algebra equipped with the grading $\{A_n\}_{n \in \mathbb{Z}}$.\retTwo
+
+We say a map $h: A \to A$ is of \udefine{degree $k$} (where $k \in \mathbb{Z}$) if $h(a_n) \in A_{n + k}$ for all $a_n \in A_n$.\retTwo
+
+A \udefine{derivation on $A$} is an $R$-module homomorphism $D: A \to A$ of degree $-1$ satisfying\\
+ that $D(\alpha \beta) = D(\alpha) \beta + \alpha D(\beta)$ for all $\alpha, \beta \in A$.\retTwo
+
+An \udefine{antiderivation on $A$} is an $R$-module homomorphism $\Delta: A \to A$ of degree $-1$\\ satisfying for all $m \in \mathbb{Z}$ that $\Delta(\alpha \beta) = \Delta(\alpha)\beta + (-1)^{m}\alpha \Delta(\beta)$ whenever $\alpha \in A_m$\\ and $\beta \in A$.\retTwo
+
+\exTwo\ul{Observation:} Suppose $c_1, c_2 \in R$, and $D_1, D_2: A \to A$ are derivations on $A$. Then $c_1 D_1 + c_2 D_2$ is also a derivation on $A$.
+\begin{myIndent}\exThreeP
+	It's obvious that $c_1 D_1 + c_2 D_2$ will still be an $R$-module homomorphism of degree $-1$. Also note for any $\alpha, \beta \in A$ that:
+
+	{\centering\begin{tabular}{l}
+		$(c_1 D_1 + c_2 D_2)(\alpha \beta) = c_1 D_1(\alpha \beta) + c_2 D_2(\alpha \beta)$\\ [4pt]
+		$\phantom{(c_1 D_1 + c_2 D_2)(\alpha \beta)} = c_1 D_1(\alpha) \beta + c_1 \alpha D_1(\beta) + c_2 D_2(\alpha) \beta + c_2 \alpha D_2(\beta)$\\ [4pt]
+		$\phantom{(c_1 D_1 + c_2 D_2)(\alpha \beta)} =(c_1 D_1 + c_2 D_2)(\alpha)\beta + \alpha(C_1 D_1 + c_2 D_2)(\beta)$.
+	\end{tabular}\retTwo\par}
+\end{myIndent}
+
+In a similar vein, if $\Delta_1, \Delta_2: A \to A$ are antiderivations on $A$ then $c_1 \Delta_1 + c_2 \Delta_2$ is an antiderivation on $A$.
+\begin{myIndent}\exThreeP
+	The proof is essentially identical as the one for derivations.\retTwo
+\end{myIndent}
+
+Thus, the set of derivations on $A$ is an $R$-module and similarly the set of antiderivations on $A$ is an $R$-module.\retTwo
+
+\hTwo Both derivations and antiderivations have neat algebraic properties which will be relevant later on. So, I want to go over them.\retTwo
+
+\exTwo\ul{Lemma 3.4:} Suppose $A$ is generated as a unital $R$-algebra by its homogeneous elements\\ of degree $1$ and let $D, D^\prime: A \to A$ be derivations. Then $D^\prime \circ D = D \circ D^\prime$. Also if\\ $D|_{A_1} = D^\prime|_{A_1}$ then $D = D^\prime$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Suppose $u = x_1 \cdots x_n$ where each $x_i \in A_1$. Then:
+	
+	{\centering$D(u) = \sum\limits_{i=1}^n x_1 \cdots x_{i-1} D(x_i) x_{i+1} \cdots x_n$ and $D^\prime(u) = \sum\limits_{i=1}^n x_1 \cdots x_{i-1} D^\prime(x_i) x_{i+1} \cdots x_n$.\retTwo\par}
+
+	Yet note that $A$ being generated by $A_1$ implies that $A_0 = R \cdot 1_A$ is in the center of $A$. Also, $D$ and $D^\prime$ having degree $-1$ guarentees that $D(x_i)$ and $D^\prime(x_i)$ have degree $0$ for each $i$. Hence, we have that:
+
+	{\centering $\sum\limits_{i=1}^n x_1 \cdots x_{i-1} D(x_i) x_{i+1} \cdots x_n = \sum\limits_{i=1}^n D(x_i)x_1 \cdots x_{i-1} x_{i+1} \cdots x_n$.\\ [4pt]\par}
+
+	And similarly:
+
+	{\centering $\sum\limits_{i=1}^n x_1 \cdots x_{i-1} D^\prime(x_i) x_{i+1} \cdots x_n = \sum\limits_{i=1}^n D^\prime(x_i)x_1 \cdots x_{i-1} x_{i+1} \cdots x_n$.\\ [4pt]\par}
+
+	Next, $D^\prime(D(x_i)) = D(D^\prime(x_i)) = 0$ for each $i$ because $A_{-1} = \{0\}$. And using the fact that $D^\prime(x_j)$ is in the center of $A$ for each $j \neq i$, we can conclude that:
+
+	{\centering $D^\prime(D(x_i)x_1 \cdots \widehat{x_i} \cdots x_n) = \sum\limits_{\substack{j = 1 \\ j \neq i}}^n D(x_i)D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\retTwo\par}
+
+	In other words: $D^\prime(D(u)) = \sum\limits_{\substack{i, j = 1 \\ i \neq j}}^n D(x_i) D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.\retTwo
+
+	Yet identical reasoning shows that $D(D^\prime(u)) = \sum\limits_{\substack{i, j = 1 \\ i \neq j}}^n D(x_i) D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.\retTwo
+	
+	So, $D(D^\prime(u)) = D^\prime(D(u))$ whenever $u$ is a product of homogeneous elements of degree $1$. Also we trivially have that $D(D^\prime(1_A)) = 0 = D^\prime(D(1_A))$. Since all of these elements generate $A$ as an $R$-module, and also as $D \circ D^\prime$ and $D^\prime \circ D$ are $R$-module homomorphisms, we can conclude that $D \circ D^\prime = D^\prime \circ D$.\retTwo
+
+	As for the other assertion of the lemma, note that if $D$ and $D^\prime$ agree on $A_1$ Then we know that $D$ and $D^\prime$ agree on all products of of homogeneous elements of degree $1$. And again, since those generate $A$ as an $R$-module, we can conclude that $D = D^\prime$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\ul{Lemma 3.5:} Suppose $\Delta$ is an antiderivation on $A$ and $x_1 \cdots x_n$ are homogeneous of degree $1$. Then:
+
+{\centering $\Delta(x_1 \cdots x_n) = \sum\limits_{i=1}^n (-1)^{i + 1} x_1 \cdots x_{i-1}\Delta(x_i)x_{i+1} \cdots x_n$ \retTwo\par}
+
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Note that $\Delta(x_1 \cdots x_n) = \Delta(x_1 \cdots x_{n-1})x_n + (-1)^{n-1} x_1 \cdots x_{n-1}\Delta(x_n)$. But\\ now $(-1)^{n-1} = (-1)^{n+1}$. Meanwhile, we can apply an inductive hypothesis to\\ $\Delta(x_1 \cdots x_{n-1})$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\ul{Lemma 3.6:} Suppose $A$ is generated as a unital $R$-algebra by its homogeneous elements\\ of degree $1$, and let $\Delta, \Delta^\prime: A \to A$ be antiderivations. Then $\Delta \circ \Delta = 0$ and\\ $\Delta \circ \Delta^\prime = -\Delta^\prime \circ \Delta$. Also, if $\Delta|_{A_1} = \Delta^\prime|_{A_1}$ then $\Delta = \Delta^\prime$ on $A$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Suppose $u = x_1 \cdots x_n$ where each $x_i \in A_1$. Like in the proof of lemma 3.4, we\\ know that $\Delta(x_i)$ and $\Delta^\prime(x_i)$ are in the center of $A$ for each $i$. Also, we know that\\ $\Delta^\prime(\Delta(x_i)) = \Delta(\Delta^\prime(x_i)) = \Delta(\Delta(x_i)) = 0$ for each $i$.\retTwo
+
+	Now $\Delta(u) = \sum\limits_{i=1}^n (-1)^{i + 1}\Delta(x_i) x_1 \cdots \widehat{x_i} \cdots x_n$. In turn:
+
+	{\centering\begin{tabular}{l}
+		$\Delta(\Delta(u)) = \sum\limits_{i=1}^n (-1)^{i+1}(0 + (-1)^0 \Delta(x_i)\Delta(x_1 \cdots \widehat{x_i} \cdots x_n))$\\ [12pt]
+		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
+		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$
+	\end{tabular}\newpage\par}
+
+	Yet now by changing the order of summation we get that:
+	
+	{\centering\begin{tabular}{l}
+		$\sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
+		$\phantom{aaaaaaaaaaa} = \sum\limits_{j=1}^{n-1}\sum\limits_{i = j + 1}^n \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$.
+	\end{tabular}\retTwo\par}
+
+	Hence:
+	
+	{\centering\begin{tabular}{l}
+		$\Delta(\Delta(u)) = \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \left((-1)^{j + i + 1} + (-1)^{j + i}\right) \cdot \Delta(x_i)\Delta(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n = 0$.
+	\end{tabular}\retTwo\par}
+
+	Also we know $\Delta(\Delta(1_A)) \in A_{-2} = \{0\}$. Therefore, we can conclude that $\Delta \circ \Delta$ maps a set generating $A$ as an $R$-module to $0$. As a result, $\Delta \circ \Delta = 0$ on all of $A$.\retTwo
+
+	Next note by similar reasoning as before that:
+
+	{\centering\begin{tabular}{l}
+		$\Delta^\prime(\Delta(u)) = \sum\limits_{i=1}^n (-1)^{i+1}(0 + (-1)^0 \Delta(x_i)\Delta^\prime(x_1 \cdots \widehat{x_i} \cdots x_n))$\\ [12pt]
+		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
+		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\ [12pt]
+		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=1}^{n-1} \sum\limits_{j=i+1}^{n} \Delta^\prime(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\
+		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.
+	\end{tabular}\retTwo\par}
+
+	Meanwhile we can swap $\Delta$ and $\Delta^\prime$ in the above equation in order to get that:
+
+	{\centering\begin{tabular}{l}
+		$\Delta(\Delta^\prime(u)) = \sum\limits_{i=1}^{n-1} \sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\
+		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta^\prime(x_i)\Delta(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.
+	\end{tabular}\retTwo\par}
+
+	And thus it's clear that $\Delta^\prime(\Delta(u)) = \Delta(\Delta^\prime(u))$. Also note that $\Delta^\prime(\Delta(1_A)) = \Delta(\Delta^\prime(1_A))$. Thus, we've shown that $\Delta^\prime \circ \Delta = \Delta \circ \Delta^\prime$ on a set generating $A$ as an $R$-module. As a result, $\Delta^\prime \circ \Delta = \Delta \circ \Delta^\prime$ on all of $A$.\retTwo
+
+	Finally, note that trivially $\Delta(1_A) = 0 = \Delta^\prime(1_A)$. Also if $\Delta|_{A_1} = \Delta^\prime|_{A_1}$ then we can conclude $\Delta(u) = \Delta^\prime(u)$ whenever $u$ is a product of homogeneous elements of degree $1$. Yet now we've shown that $\Delta = \Delta^\prime$ on a set generating $A$ as an $R$-module. So, $\Delta = \Delta^\prime$ on all of $A$. $\blacksquare$\retTwo 
+\end{myIndent}
+
+\hTwo Derivations will be more important in the theory of symmetric algebras. So, I will\\ undoubtedly talk about them again some time in the future. As for right now, I'm\\ going to go more into depth on antiderivations on the exterior algebra of an $R$-module.\newpage
+
+To start off, suppose $M$ is any $R$-module and let $\End_R(M)$ denote the set of $R$-module homomorphisms from $M$ to $M$. This is easily checked to be an $R$-module when we define scalar multiplication and addition of homomorphisms by:
+
+{\centering $(cf)(m) \coloneqq f(cm)$ and $(f + g)(m) \coloneqq f(m) + g(m)$.\retTwo\par}
+
+More abstractly though, we can also define multiplication in $\End_R(M)$ via homomorphism composition. And this then turns $\End_R(M)$ into an $R$-algebra which is also unital with the multiplicative identity $\myId_M$.\retTwo
+
+Clearly the set $\mathcal{A}$ of antiderivations on $\bigwedge M$ is an $R$-submodule of $\End_R(\bigwedge M)$. But also note that after identifying $\Lambda^0 M$ with $R$ and $\Lambda^1 M$ with $M$ in the standard ways, then we can say for any $\Delta \in \mathcal{A}$ that it having degree $-1$ means that $\Delta|_{\Lambda^1 M} \in M^*$
+\begin{myIndent}\myComment
+	Here $M^*$ denotes the dual space of $M$ (i.e. the set of all $R$-module homomorphisms from $M$ to $R$). This is also an $R$-module homomorphism when equipped with pointwise addition and scalar multiplication.\retTwo
+\end{myIndent}
+
+Thus, we have an $R$-module homomorphism $\mathcal{A} \to M^*$ such that $\Delta \mapsto \Delta|_{\Lambda^1 M}$.\retTwo
+
+\exTwo\ul{Theorem 5.10:} The priorly described homomorphism is a bijection.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	To start off, lemma 3.6 plus the fact that $\bigwedge M$ is generated as a unital $R$-algebra by $\Lambda^1 M$ guarentees that the priorly defined homomorphism is an injection. So, we only need to prove surjectivity now. In other words, given any $R$-module homomorphism $f: M \to R$ we need to provide an antiderivation $\Delta \in \mathcal{A}$ such that $\Delta|_{\Lambda^1 M} = f$.\retTwo
+
+	For all $k \geq 1$ let us consider the map $g_k : \prod_{i=1}^k M \to \Lambda^{k-1} M$ given by:
+
+	{\centering $g_k(m_1, \ldots, m_k) = \sum\limits_{i=1}^k (-1)^{i + 1} f(m_i) m_1 \wedge \cdots \wedge \widehat{m_i} \wedge \cdots \wedge m_k$ \retTwo\par}
+
+	\begin{myIndent}\exPPP
+		The fact that $g_k$ is multilinear is hopefully obvious from the fact that it is a sum of multilinear maps. What's less obvious though is that $g_k$ is alternating. To prove that, it suffices to show for any $1 \leq i < k$ that if $m_i = m_{i+1}$ then $g_k(m_1, \ldots, m_k) = 0$. Fortunately, this is easy.\retTwo
+
+		Since $m_i \wedge m_i = 0$ in $\bigwedge M$, we can automatically see that:
+		
+		{\centering$(-1)^{j+1} f(m_j) m_1 \wedge \cdots \wedge \widehat{m_j} \wedge \cdots \wedge m_k = 0$ if $j \neq i$ or $j \neq i + 1$.\retTwo\par}
+
+		In turn, we have that:
+		
+		{\centering\begin{tabular}{l}$g_k(m_1, \ldots, m_k) = \left((-1)^{i+1} + (-1)^{i + 2}\right) \cdot f(m_i)m_1 \wedge \cdots \wedge m_i \wedge m_{i+2} \wedge \cdots \wedge m_k$.\end{tabular}\retTwo\par}
+		
+		And since $(-1)^{i+1} + (-1)^{i + 2} = 0$, we are done.\retTwo
+	\end{myIndent}
+
+	By the universal property of the $k$th exterior power of $M$, we can thus conclude that there is a unique $R$-module homomorphism $\Delta_k: \Lambda^{k} M \to \Lambda^{k-1} M \subseteq \bigwedge M$ such that:
+
+	{\centering $\Delta_k(m_1 \wedge \cdots \wedge m_k) = \sum\limits_{i=1}^k (-1)^{i + 1} f(m_i) m_1 \wedge \cdots \wedge \widehat{m_i} \wedge \cdots \wedge m_k$.\retTwo\par}
+
+	Note that $\Delta_1 = f$. Also we set $\Delta_k : \Lambda^k M \to \Lambda^{k-1} M \subseteq \bigwedge M$ to be the zero map whenever $k \leq 0$. Then by the universal property of direct sums of $R$-modules, we can\newpage conclude that there is a unique $R$-module homomorphism $\Delta: \bigwedge M \to \bigwedge M$ such that $\Delta|_{\Lambda^k M} = \Delta_k$ for all $k \in \mathbb{Z}$. And clearly $\Delta$ is of degree $-1$.\retTwo
+
+	All we need to show now is that if $\alpha \in \Lambda^k M$ and $\beta \in \bigwedge M$ then:
+	
+	{\centering$\Delta(\alpha \wedge \beta) = \Delta(\alpha) \wedge \beta + (-1)^k \alpha \wedge \Delta(\beta)$.\retTwo\par}
+
+	Fortunately, we can write $\beta = \sum_{m=0}^\infty \beta_m$ where each $\beta_m \in \Lambda^m M$. Then as $\Delta$ is linear and by invoking the distributive property of algebras, we get that:
+	\begin{itemize}
+		\item $\Delta(\alpha \wedge\beta) = \sum_{m = 0}^\infty \Delta(\alpha \wedge \beta_m)$,
+		\item $\Delta(\alpha) \wedge \beta + (-1)^k \alpha \wedge \Delta(\beta) = \sum_{m = 0}^\infty \Delta(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta(\beta_m)$.\retTwo
+	\end{itemize}
+
+	So, it suffices to prove that $\Delta_{k + m}(\alpha 
+	\wedge \beta_m) = \Delta_k(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta_m(\beta_m)$ where $\alpha \in \Lambda^k M$ and $\beta \in \Lambda^m M$\retTwo
+
+	By using another two linearity and distributive property arguments, we can further assume\\ without loss of generality that $\alpha = x_1 \wedge \cdots \wedge x_k$ and $\beta_m = y_1 \wedge \cdots \wedge y_m$ where each\\ $x_i$ and $y_j$ is homogeneous of degree $1$. But then:
+	
+	{\centering\begin{tabular}{l}
+		$\Delta_{k + m}(\alpha \wedge \beta_m) = \sum_{i=1}^k (-1)^{i + 1}f(x_i) x_1 \wedge \cdots \wedge \widehat{x_i} \wedge \cdots \wedge x_k \wedge y_1 \wedge \cdots \wedge y_m$.\\ [4pt]
+		$\phantom{\Delta_{k + m}(\alpha \wedge \beta_m) aaaaaaa} + \sum_{j=1}^m (-1)^{k + j + 1}f(y_j) x_1 \wedge \cdots \wedge x_k \wedge y_1 \wedge \cdots  \widehat{y_j} \wedge \cdots \wedge y_m$\\ [8pt]
+		$\phantom{\Delta_{k + m}(\alpha \wedge \beta_m)} = \Delta_k(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta_m(\beta_m)$. $\blacksquare$
+	\end{tabular}\retTwo\par}
+\end{myIndent}
+
+\hTwo Interpreting the prior result another way, we have a well-defined $R$-module\\ homomorphism $M^* \to \End_R(\bigwedge M)$ sending each $R$-module homomorphism\\ $f: M \to R$ to the unique antiderivation $\Delta_f$ on $\bigwedge M$ extending $f$.\retTwo
+
+Because $\Delta_f \circ \Delta_f = 0$ in $\End_R(\bigwedge M)$ for all $f \in M^*$, there exists a unique unital  $R$-algebra homomorphism $\Gamma: \bigwedge M^* \to \End_R(\bigwedge M)$ such that $\Gamma(f) = \Delta_f$ for all $f \in M^*$. In particular, we have that $\Gamma(f_1 \wedge f_2 \wedge \cdots \wedge f_k) = \Delta_{f_1} \circ \Delta_{f_2} \circ \cdots \circ \Delta_{f_k}$.\retTwo 
+
+\mySepTwo
+
+\dispDate{11/8/2026}
+
+Today I shall start going over ways of constructing alternating (covariant) tensor fields.\\ So let $M$ be a $C^r$ manifold (where $r \geq 0$) and let $E \to M$ be a $C^r$ vector bundle.\retTwo
+
+Given any integer $k \geq 1$ we let $\Sigma_k$ be the $k$th symmetric group and we consider the\\ unique group action $\Sigma_k \curvearrowright T^k E^*$ via vector bundle isomorphisms satisfying for every\\ $f_1, \ldots, f_k \in E_p^*$ and $\sigma \in \Sigma_k$ that $\sigma \cdot (f_1 \otimes \cdots \otimes f_k) = f_{\sigma^{-1}(1)} \otimes \cdots \otimes f_{\sigma^{-1}(k)}$. Then\\ we define the surjective vector bundle homomorphism $g_-: T^k E^* \to \Lambda^k E^* \subseteq T^k E^*$ by:
+
+{\centering$g_-(\alpha) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k}\sgn(\sigma) \sigma \cdot \alpha$.\retTwo\par}
+
+\begin{myIndent}\myComment
+	(All of this was covered on \inLinkRap{Page 1270 reference}{pages 1270-1274}. Also, I won't rename $g_-$ even for different values of $k$.)\newpage
+\end{myIndent}
+
+Given any open set $U$ we shall let:
+\begin{itemize}
+	\item $\mathcal{T}_E^k(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $T^k E^*$,
+	\item $\Omega^k_E(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $\Lambda^k E^*$,
+	\item $\mathcalli{X}_E(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $E$.\retTwo
+\end{itemize}
+
+\mySepThree
+
+\blab{Definition 1:} Suppose $A \in \mathcal{T}^{k_1}_E(U)$ and $B \in \mathcal{T}^{k_2}_E(U)$. Then we define their \udefine{tensor product} $A \otimes B: U \to T^{k_1 + k_2} E^*$ by:
+
+{\centering $(A \otimes B)(p)(v_1, \ldots, v_{k_1}, u_1, \ldots, u_{k_2}) = (A(p))(v_1, \ldots, v_{k_1}) \cdot (B(p))(u_1, \ldots, u_{k_2})$.\retTwo\par}
+
+\begin{myIndent}\pracTwo
+	Note that upon viewing $(E_p^*)^{\otimes k_1}$ and $(E_p^*)^{\otimes k_2}$ as vector subspaces of the tensor algebra $T(E_p^*)$, then we can see that the definition of $A \otimes B$ is equivalent to just pointwise taking the products of $A(p)$ and $B(p)$ in $T(E_p^*)$. (See the lemma on \inLinkRap{page 1265 reference}{page 1265}.)\retTwo
+\end{myIndent}
+
+\exTwo\ul{Lemma:} If $A \in \mathcal{T}^{k_1}_E(U)$ and $B \in \mathcal{T}^{k_2}_E(U)$ then $A \otimes B \in \mathcal{T}^{k_1 + k_2}_E(U)$.
+\begin{myIndent}\exThreeP
+	The only nontrivial part is showing that $A \otimes B$ is a $C^r$ map. Fortunately, because of\\ proposition 12.19 on \inLinkRap{Proposition 12.19 page 1266}{pages 1266-1267}, we have an easy way to show that $A \otimes B$ is\\ a $C^r$ map.\retTwo
+
+	Let $\sigma_1, \ldots, \sigma_{k_1}, \eta_1, \ldots, \eta_{k_2}$ be any sections in $\mathcalli{X}_E(U)$. Then we have that:
+
+	{\centering $(A \otimes B)(\sigma_1, \ldots, \sigma_{k_1}, \eta_1, \ldots, \eta_{k_2})(p) = A(\sigma_1, \ldots, \sigma_{k_1})(p) \cdot B(\eta_1, \ldots, \eta_{k_2})(p)$ \retTwo\par}
+
+	Since both $A$ and $B$ are $C^r$ maps though, we know that $A(\sigma_1, \ldots, \sigma_{k_1})$ is a $C^r$ map and $B(\eta_1, \ldots, \eta_{k_2})$ is a $C^r$ map. Also, products of $C^r$ maps into $\mathbb{R}$ are still $C^r$ maps. Hence, we are done. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo Also note that for any $A, B, C \in \mathcal{T}^{k_1}_E(U)$ as well as any $f, g \in C^r(U, \mathbb{R})$, we have that:
+\begin{itemize}
+	\item $(A \otimes B) \otimes C = A \otimes (B \otimes C)$,
+	\item $A \otimes (B + C) = (A \otimes B) + (A \otimes C)$,
+	\item $(A + B) \otimes C = (A \otimes C) + (B \otimes C)$,
+	\item $f(A \otimes B) = (fA) \otimes B = A \otimes (fB)$.
+	
+	\begin{myIndent}\pracTwo
+		We can prove these facts by just looking pointwise and using the fact that all of our operations are within some larger unital $\mathbb{R}$-algebra. Alternatively, we can observe that these clearly holds pointwise when viewing $A(p)$, $B(p)$, and $C(p)$ as multilinear maps.
+	\end{myIndent}
+\end{itemize}
+
+\mySepThree
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Next, to motivate the definition of the wedge product of two tensor fields, recall that $g_- : T^k E_p^* \to \Lambda^k E_p^*$ is the canonical homomorphism from the $k$th tensor power of $E_p$ to the $k$th exterior power of $E_p$. As a result, if $f_1, \ldots, f_k \in E^*$ then we should have that $g_-(f_1 \otimes \cdots \otimes f_k) = f_1 \wedge \cdots \wedge f_k$.
 
 
 
 
+
+
+
+% Let $\Sigma_k$ denote the symmetric group on $\{1, \ldots, k\}$. Also suppose $V$ is a finite dimensional $F$-vector space. We know that there exists a unique left group action $\Sigma_k \curvearrowright (V^*)^{\otimes k}$ by linear maps such that $\sigma \cdot (f_1 \otimes \cdots \otimes f_k) = f_{\sigma^{-1}(1)} \otimes \cdots \otimes f_{\sigma^{-1}(k)}$ for all $\sigma \in \Sigma_k$ and $f_1, \ldots, f_k \in V^*$. In turn, we can define the linear map $g_-: (V^*)^{\otimes k} \to (V^*)^{\otimes k}$ by:
+
+% {\centering$g_-(\alpha) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k} \sgn(\sigma) \sigma \cdot \alpha$.\retTwo\par}
+
+% At the same time, recall that we have a unique linear isomorphism $\Phi: (V^*)^{\otimes k} \to L^k(V, F)$ sending any pure tensor $f_1 \otimes \cdots \otimes f_k$ to the multilinear map $h \in L^k(V, F)$ given by:
+
+% {\centering$h(v_1, \ldots, v_k) = f_1(v_1) \cdots f_k(v_k)$.\newpage\par}
+
+% \exTwo\ul{Lemma:} There exists a unique linear isomorphism $\Psi: \Lambda^k V^* \to (\Lambda^k V)^*$ such that:
+
+% {\centering$\left(\Psi(f_1 \wedge \cdots \wedge f_k)\right)(v_1 \wedge \cdots \wedge v_k) = \left((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k)\right)(v_1, \cdots, v_k)$.\retTwo\par}
+
+% \begin{myIndent}\exThreeP
+% 	Proof:\\
+% 	Let us define $\psi: \prod_{i=1}^k V \to F$ by:
+	
+% 	{\centering$(\psi(f_1, \ldots, f_k))(v_1, \ldots, v_k) \coloneqq ((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k))(v_1, \ldots, v_k)$.\retTwo\par}
+
+% 	By my work on \inLinkRap{placeholder}{pages 104 and 105} we know that $\psi(f_1, \ldots, f_k)$ is an alternating\\ $k$-tensor. As a result, there exists a unique linear map $\widetilde{\psi}(f_1, \ldots, f_k) : \Lambda^k V \to F$\\ [2pt] such that:
+
+% 	{\center$(\widetilde{\psi}(f_1, \ldots, f_k))(v_1 \otimes \cdots \otimes v_k) \coloneqq ((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k))(v_1, \ldots, v_k)$\\ [4pt]\par}
+
+% 	for all pure tensors $v_1 \otimes \cdots \otimes v_k \in V^{\otimes k}$.\retTwo
+
+% 	Next, note that $\widetilde{\psi}$ is a map from $\prod_{i=1}^k V^*$ to $(\Lambda^k V)^*$. Yet fortunately, note that the map $(f_1, \ldots, f_k) \mapsto g_-(f_1 \otimes \cdots \otimes f_k)$ is $k$-linear and alternating.
+% \end{myIndent}
+
+
+
+% \exTwo\ul{Lemma:} Let $V$ be an $n$-dimensional $F$-vector space (where $F$ is a field). Also let $g_-\retTwo
+
+% Recall that $(V^*)^{\otimes k} \cong (V^{\otimes k})^*$ via an isomorphism sending $f_1 \otimes \cdots \otimes f_k$ to the unique linear map $h: V^{\otimes k} \to F$ such that $h(v_1 \otimes \cdots \otimes v_k) \coloneqq f(v_1)\cdots f(v_k)$.
+
+
+
+% So let $M$ be a $C^r$ manifold (where $r \geq 0$) and let $E \to M$ be a $C^r$ vector bundle of rank $n$. Then the vector bundles we will be considering today are $T^k E^*$ and its $C^r$ subbundles $\Lambda^k E^*$ and $S^k E^*$ for all $k \geq 1$. Also, we let both $T^0 E^*$ and $\Lambda^0 E^*$ denote the trivial bundles $M \times \mathbb{R}$.\retTwo
+
+% For every $k \geq 1$ we define the $C^r$ vector bundle homomorphism $g_- : T^k E^* \to \Lambda^k E^*$ as on \inLinkRap{definition of symmetrization and alternation}{page 1271}. Also, we let $g_-: T^0 E^* \to \Lambda^0 E^*$ just be the identity map.
+
+
+
+
+
+% We say a section (i.e. \udefine{(contravariant) tensor field}) $\alpha: U \to T^k E$ is \udefine{symmetric} if\\ $\sigma \cdot \alpha(p) = \alpha(p)$ for all $p \in U$. Similarly a section $\beta: U \to T^k E$ is \udefine{alternating} if\\ $\sigma \cdot \beta(p) = \sgn(\sigma)\beta(p)$ for all $p \in U$.
+
+
+
+
+% That said, unfortunately I think the most advantageous way to go about showing each of the $\mu_{\sigma}$ are $C^r$ maps is to first give an equivalent characterization of $C^r$ vector bundle homomorphisms (similarly to how I treated vector fields and covariant tensor fields).\newpage
+
+% \pracOne\mySepTwo
+% Let $X$ be a $C^r$ manifold and let $\pi_E: E \to X$ and $\pi_F: F \to X$ be $C^r$ vector bundles (where $r \geq 0$). We shall denote by $\Gamma_E(X)$ and $\Gamma_F(X)$ the $C^r(X, \mathbb{R})$-modules of $C^r$ sections of $E$ and $F$ respectively over $X$.\retTwo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Now given a $C^r$ manifold $M$ (where $r \geq 1$), let us define the \udefine{(covariant) $k$-tensor bundle} on $M$ to be the $C^{r-1}$ vector bundle $T^k T^*M \coloneqq (T^*M)^{\otimes k}$. A section of $T^k T^*M$ is called a \udefine{(covariant) $k$-tensor field}.\retTwo
+
+% For some notation, suppose $(U, \varphi)$ is a smooth chart on $M$ and $\varphi = (x_1, \ldots, x_n)$. Given any $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$ we let $\df x_I \coloneqq \df x_{i_1} \otimes \cdots \otimes \df x_{i_k}$. Note that by the definition of the covariant $k$-tensor bundle, we know that the $\df x_I$ form a $C^{r-1}$ frame for $T^K T^* M$ over $U$.
 
 
 
@@ -1928,5 +1462,4 @@ Recall from two pages ago the two tasks we need to accomplish. We'll accomplish 
 			Note: I'm trying to use notation from \inLinkRap{Convolutions of distributions}{pages 965-970}.\retTwo
 		\end{myIndent}
 
-		But now by lemma 9.4 on \inLinkRap{Lemma 9.4 page 969}{page 969} we know that $\phi * \widetilde{\eta_t} \to \phi$ in $C_c^\infty(\mathbb{R}^n)$ as $t \to 0$. Hence by the continuity of $F$, we know that $(F, \phi * \widetilde{\eta_t}) \to (F, \phi)$ as $t \to 0$. And since $\phi$ was arbitrary, we've proven that $F * \eta_t \to F$ in $\mathcal{D}^\prime$ as $t \to 0$.
-	\end{myIndent}
+		But now by lemma 9.4 on \inLinkRap{Lemma 9.4 page 969}{page 969} we know that $\phi * \widetilde{\eta_t} \to \phi$ in $C_c^\infty(\mathbb{R}^n)$ as $t \to 0$. Hence by the continuity of $F$, we know that $(F, \phi * \widetilde{\eta_t}) \to (F, \phi)$ as $t \to 0$. And since $\phi$ was arbitrary, we've proven that $F * \eta_t \to F$ in $\mathcal{D}^\prime$ as $t \to
