@@ -335,6 +335,7 @@
 \newcommand{\genus}{\mathrm{genus}}
 \newcommand{\Ass}{\mathrm{Ass}}
 \newcommand{\Sin}{\mathrm{Sin}}
+\newcommand{\intprod}{\mathop{\lrcorner}\phantom{.}}
 
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\Log}{Log}
@@ -401,630 +402,1257 @@
 \setul{0.14em}{0.07em}
 \calibri
 
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+\hTwo Another useful lemma is as follows.\retTwo
 
-\hTwo The next reasoning will be reminiscent of \inLinkRap{placeholder}{pages 99-116 and 151-153} when I was\\ studying Guillemin's \textit{Differential Forms}, as well as \inLinkRap{page 1070 reference}{pages 1070-1089} when I was\\ studying Northcott's \textit{Multilinear Algebra}. That said, professor Oprea has some differing\\ choices of notation which I will make clear as the need arises.\retTwo
-
-Our next goal is to construct vector bundles of alternating or symmetric (covariant)\\ $k$-tensors for a $C^r$ vector bundle $E \to M$. The easiest way can go about accomplishing\\ this while guarenteeing regularity is by just constructing these bundles as subbundles of $T^k E^*$.\retTwo
-
-To start off, here's an algebra lemma:\retTwo
-
-\exTwo\ul{Lemma:} Let $\Sigma_k$ denote the symmetric group on $\{1, \ldots, k\}$. Also suppose $R$ is a\\ commutative ring and $N$ is an $R$-module. Then there is a unique left group action\\ $\Sigma_k \curvearrowright N^{\otimes k}$ by $R$-linear maps such that $\sigma \cdot (n_1 \otimes \cdots \otimes n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$\\ for all $\sigma \in \Sigma_k$ and $n_1, \ldots, n_k \in N$.
+\exTwo\ul{Lemma 9.4} Let $X$ be a $C^{r-1}$ vector field on a $C^r$ manifold $M$ without a boundary and suppose $\gamma: J \to M$ is an integral curve (where $0$ isn't in $J$ necessarily). For any $b \in \mathbb{R}$ the curve $\widehat{\gamma} : J + (-b) \to M$ given by $\widehat{\gamma}(t) = \gamma(t + b)$ is also an integral curve.
 \begin{myIndent}\exThreeP
 	Proof:\\
-	Given any $\sigma \in \Sigma_k$ let $f_\sigma(n_1, \ldots, n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$. This is a $k$-linear map. So, there exists a unique linear map $\mu_\sigma: N^{\otimes k} \to N^{\otimes k}$ such that:
-	
-	{\centering$\mu_\sigma(n_1, \ldots, n_k) = n_{\sigma^{-1}(1)} \otimes \cdots \otimes n_{\sigma^{-1}(k)}$ for all $n_1, \ldots, n_k \in N$\retTwo\par}
-
-	Already, this finishes proving the uniqueness part of the lemma. However, we still need to justify that the $\mu_\sigma$ define a left group action.\retTwo
-
-	Fortunately, by looking at where pure tensors are sent and invoking the universal property of $N^{\otimes k}$, we can easily see that $\mu_{1_{\Sigma_k}} = \myId_{N^{\otimes k}}$ and $\mu_{\sigma_2 \circ \sigma_1} = \mu_{\sigma_2} \circ \mu_{\sigma_1}$.
-	\begin{myIndent}\exPPP 
-		To show the second claim, let $m_i = n_{\sigma_1^{-1}(i)}$ for each $i$. Then: 
-		
-		{\centering\begin{tabular}{l}
-			$\mu_{\sigma_2}(\mu_{\sigma_1}(n_1 \otimes \cdots \otimes n_k)) = \mu_{\sigma_2}(m_1 \otimes \cdots \otimes m_k)$\\
-			$\phantom{\mu_{\sigma_2}(\mu_{\sigma_1}(n_1 \otimes \cdots \otimes n_k))} = m_{\sigma_2^{-1}(1)} \otimes \cdots \otimes m_{\sigma_2^{-1}} = n_{\sigma_1^{-1} \circ \sigma_2^{-1}(1)} \otimes \cdots \otimes n_{\sigma_1^{-1} \circ \sigma_2^{-1}(k)}$. {\exThreeP$\blacksquare$}
-		\end{tabular}\retTwo\par}
-	\end{myIndent}
+	Write $s: \mathbb{R} \to \mathbb{R}$ given by $s(t) = t + b$. Then $\df \widehat{\gamma}_{t_0}(\left.\frac{\df}{\df t}\right|_{t_0}) = (\df \gamma_{t_0 + b} \circ \df s_{t_0})(\left.\frac{\df}{\df t}\right|_{t_0})$. Next, we can easily calculate that $\df s_{t_0}(\left.\frac{\df}{\df t}\right|_{t_0}) = \left.\frac{\df}{\df t}\right|_{t_0 + b}$. So, $(\df \gamma_{t_0 + b} \circ \df s_{t_0})(\left.\frac{\df}{\df t}\right|_{t_0}) = \df \gamma_{t_0 + b}(\left.\frac{\df}{\df t}\right|_{t_0 + b}) = X_{\gamma(t_0 + b)}$. And this proves $\widehat{\gamma}^\prime(t_0) = X_{\widehat{\gamma}(t_0)}$ for all $t_0 \in J + (-b)$. $\blacksquare$\retTwo
 \end{myIndent}
 
-\hTwo Now stepping a bit further out, let $M$ be a $C^r$ manifold and $E \to M$ be a $C^r$ vector bundle of rank $n$ (where $r \geq 0$). For the time being I don't want to keep track of dual bundles and what not. So I'm going to consider the \udefine{(contravariant) $C^r$ tensor bundle} $T^k E \coloneqq \bigotimes_{i=1}^k E$.\retTwo
-
-By the prior lemma, there exists a unique left group action $\Sigma_k \curvearrowright T^k E$ such that:\\ [-20pt]
-\begin{itemize}
-	\item for any $v_1, \ldots, v_k \in E_p$ for some $p$ we have that:
-
-	{\centering $\sigma \cdot (v_1 \otimes \cdots \otimes v_k) = v_{\sigma^{-1}(1)} \otimes \cdots \otimes v_{\sigma^{-1}(k)}$,\\ [4pt]\par}
-
-	\item for every $p \in M$ and $\sigma \in \Sigma_k$ we have that $\mu_{\sigma}() \coloneqq \sigma \cdot ()$ restricted to $(T_k E)_p = E_p^{\otimes k}$ is a linear automorphism.\retTwo
-\end{itemize}
-
-\exTwo\ul{Lemma:} $\Sigma_k \curvearrowright T^k E$ by $C^r$ vector bundle isomorphisms.
+\ul{Corollary:} Let $X$ be a $C^{r-1}$ vector field on a $C^r$ manifold $M$ without a boundary and\\ suppose $\gamma: J_1 \to M$ and $\widetilde{\gamma} : J_2 \to M$ are integral curves (where $0$ isn't in $J_1 \cap J_2$ necessarily). Also suppose $\gamma(t_0) = \widetilde{\gamma}(t_0)$ for some $t_0 \in J_1 \cap J_2$. Then $\gamma|_{J_1 \cap J_2} = \widetilde{\gamma}_{J_1 \cap J_2}$.
 \begin{myIndent}\exThreeP
 	Proof:\\
-	Each of the $\mu_{\sigma}$ satisfy all the algebraic properties needed to be $C^r$ vector bundle\\ homomorphisms from $T^k E$ to $T^k E$. And since $\mu_{\sigma}^{-1} = \mu_{\sigma^{-1}}$, once we prove that each\\ of the $\mu_{\sigma}$ are in fact $C^r$ maps then we will be able to conclude that the group action\\ $\Sigma_k \curvearrowright T^k E$ acts by $C^r$ vector bundle isomorphisms.\newpage
-
-	Fortunately, given any $p \in M$ we can choose an open set $V \subseteq M$ containing $p$\\ that admits a $C^r$ frame $(\eta_1, \ldots, \eta_n)$ for $E$ over $M$. And now, given any $k$-tuple\\ $(i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$ we let $\eta_I: V \to T^k E$ be the $C^r$ section given by:
-	
-	{\centering$\eta_I(p) \coloneqq \eta_{i_1}(p) \otimes \cdots \otimes \eta_{i_k}(p)$.\retTwo\par}
-
-	The set of all $\eta_I: V \to T^k E$ form a $C^r$ frame for $T^k E$ over $V$. Finally, let\\ $\Phi: (T^k E)|_V \to V \times \mathbb{R}^{n^k}$ be a $C^r$ local trivialization associated to that $C^r$ frame.\\ Then $\Phi \circ \mu_\sigma|_{(T^k E)|_V} \circ \Phi^{-1}(q, v) = (q, Pv)$ for every $q \in V$ and $v \in \mathbb{R}^{n^k}$ where\\ $P$ is some coordinate permutation matrix. So, we know that $\Phi \circ \mu_\sigma|_{(T^k E)|_V} \circ \Phi^{-1}$\\ is a $C^r$ map. And since each $\Phi$ is a diffeomorphism, this equivalently says that\\ $\mu_\sigma|_{(T^k E)|_V}$ is a $C^r$ map.\retTwo
-
-	Since $\mu_\sigma$ is a $C^r$ map on a collection of open sets covering $T^kE$, we can finally\\ conclude $\mu_{\sigma}$ is globally a $C^r$ map. $\blacksquare$\retTwo
+	I already showed this if $t_0 = 0$. Also by the prior lemma we can translate the domains of both $\gamma$ and $\widetilde{\gamma}$ in order to force $t_0 = 0$. Then we can apply what we showed on the last page before translating the domains back. $\blacksquare$\retTwo
 \end{myIndent}
 
-\hTwo One other hopefully obvious observation is as follows:\retTwo
+\hTwo\begin{myIndent}\mySepThree\end{myIndent}
 
-\exTwo\ul{Lemma:} Suppose $X, Y$ are $C^r$ manifolds (where $r \geq 0$), $\pi_E: E \to X$ and $\pi_F: F \to Y$ are $C^r$ vector bundles, $f, g : E \to F$ are $C^r$ vector bundle homomorphisms covering a common function $a: X \to Y$, and $\phi_1, \phi_2 \in C^r(X, \mathbb{R})$. Then $\phi_1 f + \phi_2 g$ given by $(\phi_1 f + \phi_2 g)(v \in E_p) \coloneqq \phi_1(p)f(v) + \phi_2(p)g(v) \in F_{a(p)}$ is another $C^r$ vector bundle homomorphism covering $a$.
+With all the prior reasoning established, we now are ready to talk about the\\ correspondance between flows and vector fields.\retTwo
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Given an $n$-dimensional $C^r$ manifold (where $n, r \geq 1$), recall from \inLinkRap{Page 1336 reference}{page 1336} what a flow domain $\mathcalli{D} \subseteq \mathbb{R} \times M$ and local flow $\theta: \mathcalli{D} \to M$ (based at $t = 0$) are.\retTwo
+
+Now suppose we have such a local flow $\theta: \mathcalli{D} \to M$, and furthermore suppose $\theta$ is a $C^k$ map where $1 \leq k \leq r$. We define a rough vector vector field $V: M \to TM$ by $V_p \coloneqq (\theta^{(p)})^\prime(0) = \df \theta^{(p)}_0(\left.\frac{\df}{\df t}\right|_0)$. We call $V$ the \udefine{infinitesimal generator of $\theta$}.\retTwo
+
+\exTwo\ul{Theorem 9.11:} $V$ defined as above is a $C^{k-1}$ vector field. Furthermore, every map\\ $\theta^{(p)}: \mathcalli{D}^p \to M$ is an integral curve for $V$.
 \begin{myIndent}\exThreeP
 	Proof:\\
-	As was true for the prior lemma, the algebraic properties $\phi_1 f + \phi_2 g$ must satisfy are\\ obvious. Hence, it suffices to just prove that $\phi_1 f + \phi_2 g$ is a $C^r$ map.\retTwo
+	By proposition 8.14 on \inLinkRap{Page 1203 reference}{pages 1203-1204}, it suffices to prove that $V(f)$ is a $C^{k-1}$ map for every $f \in C^r(M, \mathbb{R})$. Fortunately, we know for all $p \in M$ that:
 
-	Fortunately, let $(\eta_1, \ldots, \eta_n)$ be a $C^r$ frame for $F$ over an open set $V_1 \subseteq Y$ containing $a(p)$. Also let $(V_2, \psi)$ be a $C^r$ chart on $Y$ containing $a(p)$. And then set $V = V_1 \cap V_2$. Next note that since $a$ is a $C^r$ map, we know that $a^{-1}(V)$ is an open subset of $X$ containing $p$. So, let $(\sigma_1, \ldots, \sigma_m)$ be a $C^r$ frame over an open set $U_1 \subseteq X$ containing $p$. Also let $(U_2, \varphi)$ be a $C^r$ chart on $X$ containing $p$. And finally, set $U = a^{-1}(V) \cap U_1 \cap U_2$.\retTwo
+	{\centering $V(f)(p) = V_p(f) = (\theta^{(p)})^\prime(f) = \left.\frac{\df}{\df t}\right|_{t = 0} (f \circ \theta^{(p)})$. \retTwo\par}
 
-	By corollary 10.21 on \inLinkRap{Corollary 10.21 page 1202}{page 1202}, we know that $\widetilde{\varphi}(\sum_{i=1}^m v_i \sigma_i(p)) = (\varphi(p), (v_1, \ldots, v_m))$ and $\widetilde{\psi}(\sum_{j=1}^n v_j \eta_j(p)) = (\psi(p), (v_1, \ldots, v_n))$ both satisfy that $(E|_U, \widetilde{\varphi})$ and $(F|_V, \widetilde{\psi})$ are smooth charts on $E$ and $F$ respectively.\retTwo
-
-	Now to finish off, $p \in U$ and $(\phi_1 f + \phi_2 g)(E|_U) \subseteq F|_V$. Also, by identical reasoning\\ as in homework 4 problem 1 on \inLinkRap{Homework 4 Problem 1 math 250a}{pages 1258-1260}, we know that there are $C^r$ maps\\ $A, B: U \to M_{n \times m}(\mathbb{R})$ such that $\widetilde{\psi} \circ f \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), A(\widehat{p})v)$ and\\ $\widetilde{\psi} \circ g \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), B(\widehat{p})v)$. In turn, we also have that:
-
-	{\center $\widetilde{\psi} \circ (\phi_1 f + \phi_2 g) \circ \widetilde{\varphi}^{-1}(\widehat{p}, v) = (\psi \circ a \circ \varphi^{-1}(\widehat{p}), \phi_1(\widehat{p})A(\widehat{p})v + \phi_2(\widehat{p})B(\widehat{p})v)$ \retTwo\par}
-
-	This is a $C^r$ map. $\blacksquare$\retTwo
-\end{myIndent}
-
-\hTwo Based on the prior two lemmas, we can now define $C^r$ vector bundle homomorphisms $g_+: T^k E \to T^k E$ and $g_-: T^k E \to T^k E$ by:
-
-{\centering $g_+(A) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k} \sigma \cdot A$ and $g_-(A) \coloneqq \frac{1}{k!} \sum_{\sigma \in \Sigma_k} \sgn(\sigma) \sigma \cdot A$ \newpage\par}
-
-\begin{myIndent}\myComment
-	Note that $g_+$ and $g_-$ are just normalized symmetrization and alternation operations on\\ each fiber $(T^k E)_p$ (see \inLinkRap{placeholder}{pages 103-108} and \inLinkRap{placeholder}{pages 110-111}). As a result, I already know\\ from past studying about how these maps ought to behave.\retTwo
-\end{myIndent}
-
-\hTwo For any $\alpha \in T^k E$ we say that:
-\begin{itemize}
-	\item $\alpha$ is \udefine{symmetric} if $\sigma \cdot \alpha = \alpha$ for all $\sigma \in \Sigma_k$,
-	\item $\alpha$ is \udefine{alternating} if $\sigma \cdot \alpha = \sgn(\sigma)\alpha$ for all $\sigma \in \Sigma_k$.\retTwo
-\end{itemize}
-
-Also, we let:
-
-{\centering$S^k E \coloneqq \{\alpha \in T^k E : \alpha \text{ is symmetric}\}$ and $\Lambda^k E \coloneqq \{\alpha \in T^k E : \alpha \text{ is alternating}\}$.\\ [-8pt]\par}
-
-\begin{myIndent}\mySepFour\end{myIndent}
-
-At least briefly, it will be notationally more convenient to focus on a single fiber $V = E_p$ for some fixed $p \in M$, and then look at the restriction of $g_+$ and $g_-$ to just that fiber. Also, I will define $S^k V \coloneqq S^k E \cap V$ and $\Lambda^k V \coloneqq \Lambda^k E \cap V$. The majority of these facts can be proven via mostly identical calculations as on \inLinkRap{placeholder}{pages 103-108} and \inLinkRap{placeholder}{pages 110-111}.\retTwo
-
-\exTwo\blab{Facts about $g_+$ and $S^k V$:}
-\begin{itemize}
-	\item $S^k V$ is a vector subspace of $V^{\otimes k}$.
-	\item $g_+(\alpha) \in S^k V$ for all $\alpha \in V^{\otimes k}$ and $g_+(\alpha) = \alpha$ if $\alpha \in S^k V$. Thus, $g_+$ is a projection onto $S^k V \subseteq V^{\otimes k}$.
-	\item 
+	Now suppose $(U, \varphi)$ is a smooth chart on $M$ containing a particular point $p$. We need\\ to show that $V(f) \circ \varphi^{-1}$ is a $C^{k-1}$ map on $\varphi(U)$. Yet note that there exists some\\ $\varepsilon > 0$ and some open set $U_0 \subseteq U$ containing $p$ such that $(-\varepsilon, \varepsilon) \times U_0 \subseteq \mathcalli{D}$. And now $((-\varepsilon, \varepsilon) \times U_0, \widetilde{\varphi})$ is a smooth chart on $\mathcalli{D}$ containing $(0, p)$ (where $\widetilde{\varphi}(t, q) \coloneqq (t, \varphi(q))$). Also, because $f \circ \theta \in C^k(\mathcalli{D}, \mathbb{R})$, we know that $(f \circ \theta \circ \widetilde{\varphi}^{-1})(t, \widehat{p}) = f(\theta(t, \varphi^{-1}(\widehat{p})))$ is a $C^{k}$ map on the set $(-\varepsilon, \varepsilon) \times U_0$.\retTwo
 	
-	Let $e_1, \ldots, e_n$ be any basis for $V$. Then consider any $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$ and set $e_I = e_{i_1} \otimes \cdots \otimes e_{i_k}$. Recall that the set of vectors $e_I$ form a basis for $V^{\otimes k}$. Hence, we can consider the corresponding dual basis vectors $e_I^*$ for $(V^{\otimes k})^*$.
-	\begin{itemize}
-		\item[$\circ$] Suppose $e_I = \sigma \cdot e_J$ where $I, J \in \{1, \ldots, n\}^k$. Then $g_+(e_I) = g_+(e_J)$.
-		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ and $J = (j_1, \ldots, j_k)$ are non-decreasing. In other words, $i_1 \leq i_2 \leq \cdots \leq i_k$ and $j_1 \leq j_2 \leq \cdots \leq j_k$. Then:
-		
-		{\centering$e_J^*(g_+(e_I)) = \#\{\sigma \in \Sigma_k : i_{\sigma(k)} = j_{k} \text{ for every }k\}$.\\ [4pt]\par}
+	Yet also note that $V(f) \circ \varphi^{-1}(\widehat{p}) = \left.\frac{\df}{\df t}\right|_{t = 0} (f \circ \theta^{(\varphi^{-1}(\widehat{p}))}) = \left.\frac{\partial}{\partial t}\right|_{(0, \widehat{p})}(f \circ \theta \circ \widetilde{\varphi}^{-1})$. The latter function is a $C^{k-1}$ map on $\varphi(U)$ like we wanted.\newpage
 
-		In particular, this means:
-		
-		{\centering$e_J^*(g_+(e_I)) = 0$ if $I \neq J$ and $e_J^*(g_+(e_I)) \in \mathbb{Z}_{> 0}$ if $I = J$.\retTwo\par}
+	Next, I claim that every map $\theta^{(p)}: \mathcalli{D}^p \to M$ is an integral curve for $V$. To see this, let $t_0 \in \mathcalli{D}^p$. Then set $q = \theta^{(p)}(t_0)$. It suffices to prove that $(\theta^{(p)})^\prime(t_0) = V_q$. Then we know for all $t \in \mathcalli{D}^q \cap (\mathcalli{D}^p + (-t_0))$ (which is an open interval containing $0$) that:
 
-		\item[$\circ$] Consequently, we have that the vectors $g_+(e_I)$ for every non-decreasing\\ $I \in \{1, \ldots, n\}^k$ form a basis for $S^k V$.
-		\begin{myIndent}\exThreeP
-			Why?\\
-			We know that the set of vectors $g_+(e_I)$ for all $I \in \{1, \ldots, n\}^k$ span $S^k V$ since $g_+$ has all of $S^k V$ as its range. That said, we can focus on specifically the $I$ that are non-decreasing because if $J$ is not non-decreasing then we know there is a permutation that can be applied to make $J$ non-decreasing. Hence, we know that the $g_+(e_I)$ where $e_I$ is non-decreasing span $S^k V$.\newpage
+	{\centering $\theta^{(q)}(t) = \theta(t, \theta(t_0, p)) = \theta(t + t_0, p) = \theta^{(p)}(t + t_0)$ \retTwo\par}
 
-			As for showing that the vectors $g_+(e_I)$ are linearly independent, suppose:
-			
-			{\centering$0 =\hspace{-1.5em} \sum\limits_{I \text{ non-decreasing}} \hspace{-1.5em}c_I g_+(e_I)$.\retTwo\par}
-			
-			Then for any non-decreasing $J$ we must have that:
-			
-			{\centering$0 = e_J^*(0) = e_J^*(\hspace{-0.75em}\sum\limits_{I \text{ non-decreasing}} \hspace{-1.5em} c_I g_+(e_I)) = c_J \cdot N$\\ [6pt]\par}
-			
-			where $N$ is a positive integer. The only way this is possible is if $c_J = 0$. And since $J$ was arbitrary, we've proven that $c_I = 0$ for all $I$. $\blacksquare$\retTwo
-		\end{myIndent}
-
-		As a corollary, $\dim(S^k V) = \binom{n + k - 1}{k}$.\retTwo
-	\end{itemize}
-
-	\item Let $\iota: \prod_{i=1}^k V \to V^{\otimes k}$ be the map sending $(v_1, \ldots, v_k)$ to $v_1 \otimes \cdots \otimes v_k$. Then set $\theta = g_+ \circ \iota$. I claim that $S^k V$ along with the map $\theta$ satisfy the universal property of the $k$th symmetric power of $V$ (see \inLinkRap{Page 1076 reference}{page 1076}).
-	\begin{myIndent}\exThreeP
-		Proof:\\
-		Let $\phi: \prod_{i=1}^k V \to W$ be a symmetric $k$-linear map to an $\mathbb{R}$-vector space $W$. By the universal property of the $k$th tensor power of $V$, we know there is a unique linear map $f: V^{\otimes k} \to W$ such that $f \circ \iota(v_1, \ldots, v_k) = \phi(v_1, \ldots, v_k)$.\retTwo
-
-		Next, if $\alpha$ is a pure tensor then $\phi$ being symmetric and $f \circ \iota = \phi$ implies that\\ $f(\sigma \cdot \alpha) = \alpha$ for all $\sigma \in \Sigma_k$. In turn, we can further conclude $(f \circ g_+)(\alpha) = f(\alpha)$\\ for all pure tensors $\alpha \in V^{\otimes k}$. And since the pure tensors generate all of $V^{\otimes k}$, this\\ lets us conclude the following commuting diagram:
-		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXHByb2Rfe2k9MX1eayBWIl0sWzIsMSwiVyJdLFsyLDAsIlZee1xcb3RpbWVzIGt9Il0sWzQsMCwiU15rViJdLFswLDIsIlxcaW90YSJdLFsyLDEsIlxcZXhpc3RzISBmIiwyLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzMsMSwiZnxfe1Nea1Z9IiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzIsMywiZ18rIl0sWzAsMSwiXFxwaGkiLDJdXQ==
-		\[\begin{tikzcd}
-			{\prod_{i=1}^k V} && {V^{\otimes k}} && {S^kV} \\
-			&& W
-			\arrow["\iota", from=1-1, to=1-3]
-			\arrow["\phi"', from=1-1, to=2-3]
-			\arrow["{g_+}", from=1-3, to=1-5]
-			\arrow["{\exists! f}"', dashed, from=1-3, to=2-3]
-			\arrow["{f|_{S^kV}}", dashed, from=1-5, to=2-3]
-		\end{tikzcd}\]
-
-		So, $h \coloneqq f|_{S^k V} : S^k V \to W$ satisfies that $h \circ \theta = \phi$.\retTwo
-
-		As for proving that $h$ is unique, just note that if $\widetilde{h}$ also satisfied that $\widetilde{h} \circ \theta = \phi$ then we'd have to have that $h = \widetilde{h}$ on a generating set of $S^k V$. $\blacksquare$\retTwo
-	\end{myIndent}
-
-	By denoting $\theta(v_1, \ldots, v_k) = v_1 \& \cdots \& v_k$, we can further see that $g_+$ is the canonical\\ homomorphism from $V^{\otimes k}$ to $S^k V$ (i.e. the unique linear map from $V^{\otimes k}$ to $S^k V$\\ sending $v_1 \otimes \cdots \otimes v_k$ to $v_1 \& \cdots \& v_k$). So in particular, we know by theorem 1.8\\ on \inLinkRap{Theorem 1.8 page 1078}{page 1077} what the kernel of $g_+$ is.
-	\begin{myIndent}\myComment
-		As a side note, Oprea writes $v_1 \& v_2$ as opposed to $v_1 v_2$ like Northcott did.\retTwo
-	\end{myIndent}
-\end{itemize}
-
-\blab{Facts about $g_-$ and $\Lambda^k V$:}\newpage
-\begin{itemize}
-	\item $\Lambda^k V$ is a vector subspace of $V^{\otimes k}$.
-	\item $g_-(\alpha) \in \Lambda^k V$ for all $\alpha \in V^{\otimes k}$ and $g_-(\alpha) = \alpha$ if $\alpha \in \Lambda^k V$. Thus, $g_-$ is a\\ projection onto $\Lambda^k V \subseteq V^{\otimes k}$.
-	\item Let $e_1, \ldots, e_n$ be any basis for $V$. Then for any $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$\\  define $e_I$ and $e_I^*$ as before.
-	\begin{itemize}
-		\item[$\circ$] Suppose $e_I = \sigma \cdot e_J$ where $I, J \in \{1, \ldots, n\}^k$. Then $g_-(e_I) = \sgn(\sigma)g_-(e_J)$.
-		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ satisfies that $i_{\ell} = i_{s}$ for distinct $\ell, s \in \{1, \ldots, k\}$. Then $g_-(e_I) = 0$.
-		\item[$\circ$] Suppose $I = (i_1, \ldots, i_k)$ and $J = (j_1, \ldots, j_k)$ are strictly increasing. In other words, $i_1 < i_2 < \cdots < i_k$ and $j_1 < j_2 < \cdots < j_k$. Then:
-		
-		{\centering$e_J^*(g_-(e_I)) = 1$ if $I = J$ and $e_J^*(g_-(e_I)) = 0$ otherwise.\retTwo\par}
-
-		\item[$\circ$] Consequently, we have that the vectors $g_-(e_I)$ for every strictly increasing\\ $I \in \{1, \ldots, n\}^k$ form a basis for $\Lambda^k V$.\retTwo
-
-		As a corollary, $\dim(\Lambda^k V) = \binom{n}{k}$.\retTwo
-	\end{itemize}
-
-	\item Let $\iota: \prod_{i=1}^k V \to V^{\otimes k}$ be the map sending $(v_1, \ldots, v_k)$ to $v_1 \otimes \cdots \otimes v_k$. Then set $\eta = g_- \circ \iota$. I claim that $\Lambda^k V$ along with the map $\eta$ satisfy the universal property of the $k$th exterior power of $V$ (see \inLinkRap{Page 1074 reference}{page 1074}).
-	\begin{myIndent}\exThreeP
-		This can be shown via analogous reasoning to the proof done for $g_+$.\retTwo
-	\end{myIndent}
-
-	By denoting $\theta(v_1, \ldots, v_k) = v_1 \wedge \cdots \wedge v_k$, we can further see that $g_-$ is the canonical\\ homomorphism from $V^{\otimes k}$ to $\Lambda^k V$ (i.e. the unique linear map from $V^{\otimes k}$ to $\Lambda^k V$\\ sending $v_1 \otimes \cdots \otimes v_k$ to $v_1 \wedge \cdots \wedge v_k$). So in particular, we know by theorem 1.5\\ on \inLinkRap{Theorem 1.5 page 1075}{page 1075} what the kernel of $g_-$ is.
-\end{itemize}
-\hTwo
-\begin{myIndent}\mySepFour\end{myIndent}
-
-By problem 1(b) on \inLinkRap{Homework 4 Problem 1b Math 250a}{page 1260} we can conclude that $S^k E$ and $\Lambda^k E$ are $C^r$ subbundles of $T^k E$. We call $T^k E$, $S^k E$, and $\Lambda^k E$ the \udefine{$k$th tensor / symmetric / exterior power of $E$}\\ respectively.\retTwo
-
-\mySepTwo
-
-\dispDate{11/7/2026}
-
-To adequately discuss a bunch of stuff coming up in 250a, it would be good to have\\ establish some facts from multilinear algebra. So, I'm going to briefly return to looking at Northcott's book \textit{Multilinear Algebra}. Although, I'm going to continue opting for Oprea's notation.\newpage
-
-% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Let $R$ denote a (nontrivial) unital commutative ring and let $M$ be an $R$-module. We already\\ defined the tensor algebra $T(M)$ along with its structural embedding $\phi: M \to T(M)$.\\ Also, recall that $T(M)$ is graded by $\{T^0 M \coloneqq R\} \cup \{T^m M \coloneqq M^{\otimes k}\}_{k \in \mathbb{Z}_{\geq 1}}$ and\\ $\phi(M) = T^1 M$ via the obvious identification. (This was all done on \inLinkRap{Page 1083 Theorem 4.1}{pages 1083-1085}.)\retTwo
-
-My first task today is to construct the exterior algebra of $M$ and go over a few of its\\ properties. This will require a bunch of theory about graded algebras covered on \inLinkRap{page 1070 reference}{pages\\ 1070-1072}.\retTwo
-
-To motivate the universal property of the exterior algebra recall that the kernel of the canonical homomorphism $T^2 M \to \Lambda^2 M$ is generated as an $R$-module by the elements $m \otimes m$ for all $m \in M$. In other words, $m \wedge m = 0$ for all $m \in M$. Based on this, we now modify the universal question of the tensor algebra as follows:\\ [-6pt]
-\begin{myIndent}\hThree
-	Does there exist a unital $R$-algebra $A$ and an $R$-module $\eta: M \to A$ with $(\eta(m))^2 = 0$\\ for all $m \in M$ such that for any unital $R$-algebra $B$ and $R$-module homomorphism\\ $f: M \to B$ such that $(f(m))^2 = 0$ for all $m$, we have a \textit{unique} unital $R$-algebra\\ homomorphism $h: A \to B$ with $h \circ \phi = f$?\retTwo
-
-	If such an $A$ and $\eta$ exist then we say $A$ and $\eta$ form the \udefine{exterior algebra of $M$}. Also, it is easy to see that if $(A_1, \eta_1)$ and $(A_2, \eta_2)$ both solve the above problem, then there will  exist inverse $R$-algebra isomorphisms $f: A_1 \to A_2$ and $g: A_2 \to A_1$ such that $f \circ \eta_1 = \eta_2$ and $g \circ \eta_2 = \eta_1$. So, assuming a model of the exterior algebra of $M$ exists, it is unique up to isomorphism.\retTwo
-\end{myIndent}
-
-\exTwo\ul{Theorem 5.1:} The above universal problem possesses a solution. Also if $(A, \eta)$ is any\\ solution then:
-\begin{enumerate}
-	\item[(a)] $\eta: M \to A$ is an injection.
-	\item[(b)] $A$ is generated as an $R$-algebra by $\eta(M)$.
-	\item[(c)] There is a grading $\{A_n\}_{n \in \mathbb{Z}}$ on $A$ such that $A_1 = \eta(M)$.
-	\item[(d)] The grading $\{A_n\}_{n \in \mathbb{Z}}$ is nonnegative and $A_0 = R1_A$.
-	\item[(e)] For $k \geq 1$, $A_k$ is isomorphic to $\Lambda^k M$ via the unique $R$-module homomorphism\\ matching $m_1 \wedge \cdots \wedge m_k$ to $\eta(m_1)\cdots \eta(m_k)$.
-\end{enumerate}
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Let $T(M) = \bigoplus_{k=0}^\infty T^k M$ be the tensor algebra of $M$ and let $\phi: M \to T(M)$ be the structural embedding.\retTwo
-
-	Note that for every $m \in M$ the element $m \otimes m$  is homogeneous. Therefore, the two sided ideal $J(M)$ generated by the set $\{m \otimes m : m \in M\}$ is a homogeneous ideal. Furthermore, we set $J^k M = T^k M \cap J(M)$. Then we can see that $J^0 M = \{0\}$ and $J^1 M = \{0\}$ since the generaters of $J(M)$ all have degree $2$.\retTwo
-
-	Set $A = \frac{T(M)}{J(M)}$, set $A_k = \frac{T^k M + J(M)}{J(M)}$, let $\pi: T(M) \to A$ be the quotient map, and let $\eta \coloneqq \pi \circ \phi$. Recall that the $A_k$ form a grading on $A$. I shall show this grading satisfies claims (a) through (e).\newpage
-
-	\begin{myIndent}\exPPP
-		Note that because $\ker(\pi) \cap T^1 M  = J(M) \cap T^1 M = \{0\}$ and $\phi$ is an injection whose image is in $T^1 M$, we can conclude that $\ker(\eta) = \{0\}$ as well. Thus $\eta$ is injective.\retTwo
-
-		Furthermore, because $T(M)$ is generated as an $R$-algebra by $T^1 M$, $\pi$ is\\ surjective, and $\pi(T^1 M) = A_1$, we know that $A$ is generated as an $R$-algebra\\ by $A_1 = \pi(T^1 M) = \eta(M)$.\retTwo
-
-		It's also obvious that the grading on $A$ is nonnegative since the grading on $T(M)$ is nonnegative. Also note that as $\ker(\pi) \cap T^0 M = J(M) \cap R1_{T(M)} = \{0\}$, we can conclude that $\pi$ bijectively maps $T^0 M$ to $A_0$. So, $\pi$ is an $R$-algebra isomorphism from $T^0 M = R1_{T(M)}$ to $A_0$, we can conclude that $A_0 = R 1_A$.\retTwo
-
-		Finally, note that $A_k \cong \frac{T^k M}{J^k M}$ as $R$-modules via an $R$-module isomorphism sending $\eta(m_1)\cdots \eta(m_k) = m_1 \otimes \cdots \otimes m_k + J(M)$ to $m_1 \otimes \cdots \otimes m_k + J^k M$. Yet also note that $J^k M$ is generated by pure tensors of the form $m_1^\prime \otimes \cdots \otimes m_k^\prime$ where $m_i^\prime = m_{i+1}^\prime$ for some $1 \leq i < k$. Therefore, $\frac{T^k M}{J^k M}$ is actually a model of the $k$th exterior power of $M$ and $m_1 \otimes \cdots \otimes m_k + J^k M = m_1 \wedge \cdots \wedge m_k$.\retTwo
-
-		With that, we've shown there does exist an $R$-module isomorphism $\Lambda^k M$ to $A_k$\\ sending $m_1 \wedge \cdots \wedge m_k$ to $\eta(m_1)\cdots \eta(m_k)$. This isomorphism is unique because $\Lambda^k M$ is generated as an $R$-module by the elements $m_1 \wedge \cdots \wedge m_k$.\retTwo
-	\end{myIndent}
-
-	Now it's also clear by the definition of $J(M)$ that $(\eta(m))^2 = 0$ for all $m \in M$. Hence, I shall now show that $A$ and $\eta$ satisfy the universal property of the exterior algebra of $M$.
-	\begin{myIndent}\exPPP
-		Suppose $B$ is a unital $R$-algeba and $f: M \to B$ is an $R$-module homomorphism, such that $(f(m))^2 = 0$ for all $m \in M$. By the universal property of $T(M)$, we know there is a unique unital $R$-algebra homomorphism $g: T(M) \to B$ such that $g \circ \phi = f$. Yet also note that $(f(m))^2 = 0$ for all $m \in M$ implies that $(\phi(m))^2 = m \otimes m \in \ker(g)$ for all $m \in M$. So, $J(M) \subseteq \ker(g)$. Hence, we can take a quotient to get a unique linear map $h: A \to B$ such that $h \circ \pi = g$. In other words, we have the following commuting diagram:
-		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJNIl0sWzIsMCwiVChNKSJdLFs0LDAsIkEiXSxbMiwxLCJCIl0sWzAsMywiZiIsMl0sWzEsMywiZyJdLFsyLDMsImgiXSxbMSwyLCJcXHBpIl0sWzAsMSwiXFxwaGkiXV0=
-		\[\begin{tikzcd}
-			M && {T(M)} && A \\
-			&& B
-			\arrow["\phi", from=1-1, to=1-3]
-			\arrow["f"', from=1-1, to=2-3]
-			\arrow["\pi", from=1-3, to=1-5]
-			\arrow["g", from=1-3, to=2-3]
-			\arrow["h", from=1-5, to=2-3]
-		\end{tikzcd}\]
-
-		In other words, $h \circ \eta = f$.\retTwo
-
-		Also note that as $\eta(M)$ generates $A$, we know that $h$ is uniquely determined.\retTwo
-	\end{myIndent}
-
-	\mySepThree 
-
-	One more note I'd like to make is that if $(A^\prime, \eta^\prime)$ is another model of the tensor algebra $M$, then properties (a) through (e) will still hold for $A^\prime$ and $\eta^\prime$.\newpage
-	\begin{myIndent}\exPPP
-		After all, we know there is a unique unital $R$-algebra isomorphism $f: A \to A^\prime$ such that $f \circ \eta = \eta^\prime$. And now $\eta(M)$ generating $A$ plus $f$ being surjective implies that $f \circ \eta(M) = \eta^\prime(M)$ generates $A^\prime$. Furthermore, $f$ and $\eta$ both being injective implies that $f \circ \eta = \eta^\prime$ is injective.\retTwo
-		
-		As for the grading properties, just set $A_n^\prime = f(A_n)$ for all $n \in \mathbb{Z}$. Then hopefully (c), (d), and (e) are obvious. \exThreeP $\blacksquare$\retTwo
-	\end{myIndent}
-\end{myIndent}
-
-\hTwo The exterior algebra of $M$ is denote $\bigwedge M$. Also, for hopefully obvious reasons we denote multiplication in $\bigwedge M$ using the symbol $\wedge$.
-
-\pracOne\mySepTwo
-The exterior algebra is notable for being an "anticommutative" algebra. I'll briefly explain what that means.\retTwo
-
-Let $A$ be an $R$-algebra equipped with the grading $\{A_n\}_{n \in \mathbb{Z}}$. We say $A$ is \udefine{anticommutative} if the following two properties holds:
-\begin{itemize}
-	\item[(i)] $a_n a_m = (-1)^{nm} a_m a_n$ whenever $a_n \in A_n$ and $a_m \in A_M$ for some integers $n, m \in \mathbb{Z}$.
-	\item[(ii)] $a_n^2 = 0$ whenever $a_n$ is homogeneous of degree $n$ and $n$ is an odd integer.\retTwo
-\end{itemize}
-
-\ul{Lemma 3.3:} Suppose the unital graded $R$-algebra $A = \bigoplus_{n \in \mathbb{Z}}A_n$ is generated as an $R$-algebra by $A_1$. If $a_1^2 = 0$ for every $a_1 \in A$ then $A$ is anticommutative.
-\begin{myIndent}\pracTwo
-	The fact that $A = \langle A_1\rangle$ means that $A_n = \{0\}$ if $n < 0$ and that $A_0$ is contained in the center of $A$. (See lemma 3.1 on \inLinkRap{Lemma 3.1 page 1071}{page 1071}.) As a result, we can now assume without loss of generality that $n \geq 1$ and $m \geq 1$.\retTwo
-
-	Next, suppose $u = x_1 x_2 \cdots x_n$ and $v = y_1 y_2 \cdots y_m$ where each $x_i$ and $y_i$ is in $A_1$.\retTwo
-
-	Yet note that since $A_1$ an $R$-module, we know that $x, y \in A_1 \implies x + y \in A_1$. Furthermore, by our assumption, $x, y, x + y \in A_1 \implies x^2 = y^2 = (x + y)^2 = 0$. So, we can conclude that $xy = -yx$ for all $x, y \in A_1$. In turn, we have that:
-
-	{\centering $u v = x_1 x_2 \cdots x_n y_1 y_2 \cdots y_m = (-1)^{nm} y_1 y_2 \cdots y_m x_1 x_2 \cdots x_n = (-1)^{nm} v u$. \retTwo\par}
-
-	But now note that such $u$ generate $A_n$ as an $R$-module. Similarly, such $v$ generate $A_m$ as an $R$-module. So, if we write $a_n = \sum_{\ell} u_\ell$ and $a_m = \sum_{r} v_r$ then:
-	
-	{\centering$a_n a_m = \sum_{\ell, r} u_\ell v_r = (-1)^{nm} \sum_{r, \ell} v_r u_\ell = (-1)^{nm} a_m a_n$.\retTwo\par}
-
-	Finally, suppose $n$ is an odd positive integer and $a_n = u_1 + \ldots + u_k$ where each $u_i$ is a product of $n$ many elements of $A_1$. Then $a_n^2 = \sum_{i = 1}^n u_i^2 + \sum_{i = 1}^{n-1} \sum_{j = i + 1}^n (u_i u_j + u_j u_i)$. Yet $u_j u_i = (-1)^{n^2} u_i u_j = - u_i u_j$. So, the latter double sum cancels and we have that $a_n^2 = \sum_{i=1}^n u_i^2$. Also note that $u_i^2 = 0$ for every $i$. After all, write $u_i = x_1 \cdots x_n$ where each $x_\ell \in A_1$. Then:
+	In other words, if $f \in C^1(M, \mathbb{R})$, then:
 	
 	{\centering\begin{tabular}{l}
-		$u_i^2 = x_1 \cdots x_n x_1 \cdots x_n = (-1)^n x_1 x_1 x_2 \cdots x_n x_2 \cdots x_n$\\ [4pt]
-		$\phantom{u_i^2 = x_1 \cdots x_n x_1 \cdots x_n} = (-1)^n0x_2 \cdots x_n x_2 \cdots x_n = 0$.
+		$V_q(f) = (\theta^{(q)})^\prime(0)f = \left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta^{(q)})(t)$\\ [4pt]
+		$\phantom{V_q(f) = (\theta^{(q)})^\prime(0)f} = \left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta^{(p)})(t + t_0) = \left.\frac{\df}{\df t}\right|_{t = t_0}(f \circ \theta^{(p)})(t) = (\theta^{(p)})^\prime(t_0) f$.
 	\end{tabular}\retTwo\par}
 
-	As a result, $a_n^2 = 0$. $\blacksquare$\newpage 
+	$\blacksquare$
+	\begin{myIndent}\myComment
+		Remark: I realize when I was proving this thoerem that I never needed $M$ to have a boundary. I don't know how helpful of a fact this is though since most of the other theorems about flows require us to assume $M$ doesn't have a boundary.\retTwo
+	\end{myIndent}
 \end{myIndent}
 
-It follows as an immediate corollary that the exterior algebra of $M$ is anticommutative.\retTwo
+\hTwo We can also go backwards. Namely:\retTwo
+
+\exTwo\ul{Theorem 9.12:} Let $V$ be a $C^1$ vector field on an $n$-dimensional $C^r$ manifold without\\ a boundary (where $n \geq 1$, $r \geq 2$, and $1 \leq k \leq r - 1$). Then there is a unique flow\\ domain $\mathcalli{D} \subseteq \mathbb{R} \times M$ and $C^1$ local flow $\theta: \mathcalli{D} \to M$ (both based at $t = 0$) satisfying that:
+\begin{enumerate}
+	\item[(a)] $V$ is the infinitesimal generator of $\theta$;
+	\item[(b)] For each $p \in M$, $\theta^{(p)}: \mathcalli{D}^p \to M$ is the unique maximal integral curve with starting point $p$;
+	\item[(c)] For all $p \in M$ and $s \in \mathcalli{D}^p$ we have that $\mathcalli{D}^{\theta(s, p)} = \mathcalli{D}^p - s$;
+	\item[(d)] $\theta_s$ is a $C^{k}$-diffeomorphism from $M_s$ to $M_{-s}$.   
+\end{enumerate}
+
+Also if $V$ is a $C^k$ vector field then $\theta$ is a $C^k$ map.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	We can use mostly the exact same strategy as on the proof of theorem D.5 on \inLinkRap{Theorem D.5 (Part 2) page 1336}{pages\\ 1336-1339}. The one difference is that we let $W$ be the subset of $\mathcalli{D}$ consisting of all\\ $(t_0, x_0) \in \mathcalli{D}$ such that $\theta$ is well-defined and $C^k$ on an open subset of the form\\ $J_0 \times U_0 \subseteq \mathcalli{D}$ (where $J_0 \subseteq \mathbb{R}$ is an open interval containing $0$ and $t_0$, and $U_0 \subseteq M$\\ is an open neighborhood of $x_0$). $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo We say the flow $\theta: \mathcalli{D} \to M$ defined by this theorem is the \udefine{flow generated by $V$}, or more succinctly just the \udefine{flow of $V$}.\retTwo
+
+Note in particular that if $r = k = \infty$ and $M$ is a $C^\infty$ manifold without a boundary, then the prior two theorems give us a bijection between smooth flows defined on maximal flow domains (based at $t = 0$) and smooth vector fields.
+
+\hTwo\mySepTwo
+
+If $M$ is a $C^r$ manifold and $\theta: \mathcalli{D} \to M$ is a $C^k$ flow (based at $t = 0$), we say $\theta$ is a \udefine{global}\\ flow if $\mathcalli{D} = \mathbb{R} \times M$.
+\begin{myIndent}\myComment
+	We also call $\theta$ a \udefine{($C^k$) one parameter group} because $\theta$ defines a group action on $M$ via $C^k$-diffeomorphisms. After all, we know $\theta_0 = \myId_M$. Also, $\theta_t \circ \theta_s = \theta_{t + s}$ as functions on $M$ for all $t, s \in \mathbb{R}$.\newpage
+\end{myIndent}
+
+If $V$ is a $C^k$ vector field on $M$ and the flow of $V$ is a global flow, we say $V$ is a \udefine{complete} vector field. Knowing if a vector field is complete can be helpful. So, I think it's worth briefly going over three results.\retTwo 
+
+\Hstatement\blab{Homework 6 Problem 1:} Let $M$ be an $n$-dimensional $C^r$ manifold without a boundary where $n \geq 1$ and $r \geq 2$. Then suppose $V$ is a $C^k$ vector field on $M$ where $1 \leq k \leq r - 1$, and let $\theta: \mathcalli{D} \to M$ be the flow of $V$.
+\begin{enumerate}
+	\item[(a)] \ul{Uniform Time Lemma:} Suppose there exists $\varepsilon > 0$ such that $(-\varepsilon, \varepsilon) \subseteq \mathcalli{D}^p$ for all $p \in M$. Then $\mathcalli{D} = \mathbb{R} \times M$.
+	\begin{myIndent}\HexOne
+		Proof:\\
+		Suppose for the sake of contradiction that $\mathcalli{D}^p \neq \mathbb{R}$ for some $p \in M$. Then let us write $\mathcalli{D}^p = (a, b)$. Since analogous reasoning works if $a \neq -\infty$, I'll now assume $b \neq +\infty$. Also note that $b \geq \varepsilon$ and $a \leq -\varepsilon$. \retTwo
+
+		Now set $q = \theta(b - \frac{\varepsilon}{2}, p)$. Then by our assumption, we know that $\theta(s, q)$ exists for all $s \in (-\varepsilon, \varepsilon)$. Yet we also know that $\mathcalli{D}^q = \mathcalli{D}^p - b + \frac{\varepsilon}{2}$. So, $(-\varepsilon, \varepsilon) + b - \frac{\varepsilon}{2} = (b - \frac{3\varepsilon}{2}, b + \frac{\varepsilon}{2}) \subseteq \mathcalli{D}^p$. This contradicts that the right end point of $\mathcalli{D}^p$ was $b$.\retTwo
+	\end{myIndent}
+
+	\item[(b)] If $M$ is compact then $V$ is automatically complete.
+	\begin{myIndent}\HexOne
+		Proof:\\
+		Since $\mathcalli{D}$ is an open subset of $\mathbb{R} \times M$ containing $(0, p)$ for all $p \in M$, we know for all $p \in M$ that there is some open set $U_p \subseteq M$ containing $p$ and some $\varepsilon_p > 0$ such that $(-\varepsilon_p, \varepsilon_p) \times U_p \subseteq \mathcalli{D}$. But now as $M$ is compact, we can pick finitely many $p_1, \ldots, p_m$ such that $M \subseteq \bigcup_{i=1}^m p_i$. And now if we set $\varepsilon = \min(\varepsilon_{p_1}, \ldots, \varepsilon_{p_m})$, we have that $(-\varepsilon, \varepsilon) \times M \subseteq \mathcalli{D}$. So, we can apply part (a) to finish our proof. $\blacksquare$\retTwo
+	\end{myIndent}
+\end{enumerate}
+
+\exTwo\ul{Lemma 9.19 (Escape Lemma):} Suppose $M$, $V$, and $\theta$ are as in the prior homework problem. Then suppose for some $p \in M$ that $\mathcalli{D}^p = (a, b)$ where $b \neq \infty$. Then for any $t_0 \in \mathcalli{D}^p$ we have that $\theta^{(p)}([t_0, b))$ is not contained in any compact subset of $M$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Suppose for the sake of contradiction that there is a compact set $K \subseteq M$ containing $\theta^{(p)}([t_0, b))$. Then suppose $\{t_k\}_{k \in \mathbb{N}}$ is an increasing sequence of times in $[t_0, b)$ such that $t_k \to b$ as $k \to \infty$. By passing to a subsequence, we can by the compactness of $K$ assume that $\theta^{(p)}(t_k) \to q$ for some $q \in M$.\retTwo
+
+	Next, we can find some $\varepsilon > 0$ and some open set $U_0 \subseteq M$ containing $q$ such that\\ $(-\varepsilon, \varepsilon) \times U_0 \subseteq \mathcalli{D}$. Then, we can pick $k$ large enough so that $\theta^{(p)}(t_k) > b - \varepsilon$ and\\ $\theta^{(p)}(t_k) \in U_0$. Yet now we in particular must that $(-\varepsilon, \varepsilon) \subseteq \mathcalli{D}^{\theta^{(p)}(t_k)} \subseteq \mathcalli{D}^p + (-t_k)$.\\ In other words, $(t_k - \varepsilon, t_k + \varepsilon) \subseteq \mathcalli{D}^p$. And now this is a contradiction because $t_k + \varepsilon > b$. $\blacksquare$\retTwo
+\end{myIndent}
+
+Similar reasoning holds to show that if $a \neq \infty$ then $\theta^{(p)}((a, t_0])$ is not contained in any compact subset of $M$.
+\begin{myIndent}\myComment
+	The intuition behind this result is that a vector field will only fail to be complete if one of its integral curve goes off what would be the "boundary" of the manifold or towards a point at infinity in a finite amount of time.\newpage
+\end{myIndent}
+
+\hTwo\mySepTwo
+
+Now to get to the central motivating reason to talk about flows. Suppose that $V$ is a\\ finite dimensional real vector space equipped with the standard smooth structure\\ (see \inLinkRap{page 1042 reference}{page 1042}). Then we've already asked about how to define "directional derivatives" on functions. Namely, we showed on \inLinkRap{Proposition 3.13 page 1043}{pages 1043-1044} that there is a bijective\\ correspondance between derivations in $T_p V$ and operators $\Df_v|_p f \coloneqq \left.\frac{\df}{\df t}\right|_{t = 0}f(p + tv)$.\retTwo
+
+\exTwo\ul{Lemma:} We have a smooth vector bundle isomorphism from $TV \to V \times V$ given by $\Df_w|_v \mapsto (v, w)$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $u_1, \ldots, u_n$ be a basis for $V$. Then I first claim that the $\Df_{u_i}$ form a smooth global frame for $TV$. After all, let $S: V \to \mathbb{R}^n$ be the unique linear isomorphism sending $u_i$ to $e_i$ for every $i$ (where $e_1, \ldots, e_n$ are the standard basis for $\mathbb{R}^n$).\retTwo
+
+	Then $S$ defines smooth global coordinates on $V$ and in particular $\left.\frac{\partial}{\partial x_i}\right|_v = \Df_{u_i}|_v$ for all $v \in V$ and $1 \leq i \leq n$. Therefore, $(\Df_{u_1}, \ldots, \Df_{u_n})$ is a smooth global frame for $V$. With that, we now have a $C^\infty$ diffeomorphism $TV \to V \times \mathbb{R}^n$ by:
+	
+	{\centering $(v, \Df_{c_1u_1 + \ldots + c_n u_n}|_v) = (v, (c_1, \ldots, c_n))$.\retTwo\par}
+	
+	And then we compose that with the $C^\infty$ diffeomorphism $\myId_{V} \times S^{-1}: V \times \mathbb{R}^n \to V \times V$ to finish off. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo What about directional derivatives of vector fields though?\retTwo
+
+If we apply the above standard identification of $T_p V$ with $V$ for all $p \in V$, then it is well-defined to consider the expression $\frac{Y_{p + tv} - Y_p}{t}$ (where $Y \in \mathcalli{X}(V)$). So, we could define $(\Df_v Y)_p = \lim\limits_{t \to 0}\frac{Y_{p + tv} - Y_p}{t}$ (where this limit is being evaluated in the topology on $V$).
+\begin{myIndent}\pracTwo
+	Note that if $u_1, \ldots, u_n$ is a basis for $V$, then we can write $Y(p) = \sum_{i=1}^n Y_i(p) u_i$\\ where each $Y_i: V \to \mathbb{R}$ is a smooth function. And then it is straightforward to\\ see that $(\Df_v Y)_p = \sum_{i=1}^n(\Df_v|_p Y_i)u_i$ for all $p$.\retTwo
+\end{myIndent}
+
+For a general $C^r$ manifold $M$ though, we firstly run into the issue of defining what we even mean when we talk about a global direction $v$. To address this, we will instead consider a directional derivative with respect to a vector field $X \in \mathcalli{X}(M)$. Note that we still have precedent for this since we already defined what it means to take the function $X(f)$ where $f \in C^r(M, \mathbb{R})$.\retTwo
+
+Secondly, we run into the issue of defining what it even means to take the difference of vectors $v \in T_p M$ and $w \in T_q M$. We need some way of putting both of our tangent vectors into the same vector space. Our method for doing this is to use the flow of $X$ to pullback one of the tangent vectors.\retTwo
+
+So, suppose $M$ is a $C^r$ manifold without a boundary (where $r \geq 3$) and that $X$ is a $C^{r-1}$ vector field. We let $\theta: \mathcalli{D} \to M$ be the flow of $X$. Then given any $C^k$-vector field $Y$ where $1 \leq k \leq r - 1$, we define:\newpage
+
+{\centering $(L_X(Y))_p = \lim\limits_{t \to 0}\frac{\df (\theta_{-t})_{\theta_t(p)} (Y_{\theta_t(p)}) - Y_{p}}{t}$ for all $p \in M$.\retTwo\par}
+
+\begin{myIndent}\myComment
+	As a side note, for any fixed $p$, we have for small enough $t$ (so that $t \in \mathcalli{D}^p$) that the expression in our limit is well-defined. So, it makes sense to consider the pointwise limit above.\retTwo
+\end{myIndent}
+
+\exTwo\ul{Lemma 9.36:} Let $M, X, Y$ be as stated prior. Then $(L_X(Y))_p$ exists for all $p \in M$. Also, $L_X(Y)$ is a $C^{\ell}$ vector field (where $\ell = \min(r - 3, k - 1)$).
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Consider an arbitrary $p \in M$ and let $(U, \varphi = (x_1, \ldots, x_n))$ be a smooth chart on $M$ containing $p$. As $\theta$ is continuous and $(0, p) \in \theta^{-1}(U)$, we know there exists $\varepsilon > 0$ and an open set $U_0 \subseteq U$ containing $p$ such that $(-\varepsilon, \varepsilon) \times U_0 \subseteq \mathcalli{D}$ and $\theta((-\varepsilon, \varepsilon) \times U_0) \subseteq U$.\\ From now on we can assume $|t| < \varepsilon$.\retTwo
+
+	In local coordinates we can now write $\theta(t, x) = (\theta_1(t, x), \ldots, \theta_n(t, x))$ for all\\ $(t, x) \in (-\varepsilon, \varepsilon) \times U_0$. And then the matrix for the linear map $\df(\theta_{-t})_{\theta_t(x)}$ with respect\\ to the bases $\left.\frac{\partial}{\partial x_i}\right|_{\theta_t(x)}$ and $\left.\frac{\partial}{\partial x_i}\right|_x$ is:
+
+	{\centering$\begin{bmatrix} \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) \end{bmatrix}_{\substack{1 \leq i \leq n \\ 1 \leq j \leq n}}$\retTwo\par}
+
+	Therefore, if we write $Y = \sum_{i=1}^n Y^i \frac{\partial}{\partial x_i}$ on $U$, we have for all $x \in U_0$ that:
+
+	{\centering $\df (\theta_{-t})_{\theta_t(x)} (Y_{\theta_t(x)}) = \sum\limits_{i=1}^n\left(\sum\limits_{j=1}^n \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x)) \right)\left.\frac{\partial}{\partial x_i}\right|_x$ \retTwo\par}
+
+	Now $L_X(Y)$ is specifically gotten on $U_0$ by differentiating the above coordinate\\ representation with respect to $t$ and then evaluating at $t = 0$. Since $Y^j$ is a $C^k$ map, $\frac{\partial \theta_i}{\partial x_j}$ is a $C^{r-2}$ map, and $\theta$ is a $C^{r-1}$ map, we thus have that differentiating gives us a well-defined $C^{\ell}$ map on $U_0$ where $\ell = \min(r - 3, k - 1)$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo Now this definition of $L_X(Y)$ is not that useful computationally because usually calculating a formula for the flow is not easily doable. So, we'd like a formula for $L_X(Y)$ that bipasses the need for adknowledging the flow.\retTwo
+
+From here on out I'll assume for the sake of convenience that $r = k = \infty$.\retTwo
+
+\exTwo\ul{Theorem 9.38:} If $M$ is a smooth manifold without a boundary and $X, Y \in \mathcalli{X}(M)$, then $L_X(Y) = [X, Y] = \mathscr{L}_X(Y)$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $\theta: \mathcalli{D} \to M$ be the flow of $X$. Then consider any $p \in M$ and pick a smooth chart $(U, \varphi = (x_1, \ldots, x_n))$ on $M$ containing $p$. Also identically as in the prior lemma, pick $\varepsilon > 0$ and an open set $U_0 \subseteq U$ containing $p$.\retTwo
+
+	Let us write $X = \sum_{i=1}^n X^i\frac{\partial}{\partial x_i}$ and $Y = \sum_{i=1}^n Y^i\frac{\partial}{\partial x_i}$ on $U$. Also write $\theta = (\theta_1, \ldots, \theta_n)$\\ in local coordinates. It suffices to show that $L_X(Y)$ and $[X, Y]$ have the same local\\ coordinate representations on $U_0$.\newpage
+
+	On \inLinkRap{Problem 4(i) page 1305}{page 1305}, I showed that $[X, Y] = \sum\limits_{i=1}^n \sum\limits_{j=1}^n(X^j \frac{\partial Y^i}{\partial x_j} - Y^j \frac{\partial X^i}{\partial x_j})\frac{\partial}{\partial x_i}$ on $U$.\retTwo
+
+	Meanwhile, as mentioned in the prior lemma we have for all $x \in U_0$ that:
+
+	{\centering $L_X(Y) = \sum\limits_{i=1}^n\left(\left.\frac{\partial}{\partial t}\right|_{(0, x)}\sum\limits_{j=1}^n  \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x)) \right)\left.\frac{\partial}{\partial x_i}\right|_x$ \retTwo\par}
+
+	So, we need to show for all $j$ that
+
+	{\centering $\left.\frac{\partial}{\partial t}\right|_{(0, x)}\sum\limits_{j=1}^n  \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x)) = \sum\limits_{j=1}^n \left(X^j(x) \frac{\partial Y^i}{\partial x_j}(x) - Y^j(x) \frac{\partial X^i}{\partial x_j}(x)\right)$ \retTwo\par}
+
+	Fortunately, we know for all $(t, x) \in (-\varepsilon, \varepsilon) \times U_0$ that $\frac{\partial \theta_i}{\partial t}(t, x) = X^i(\theta(t, x))$. Also,\\ we know from \inLinkRap{Page 1339 D.5 Part 3}{page 1339} that for all $(t, x) \in (-\varepsilon, \varepsilon) \times U_0$:
+	
+	{\centering$\frac{\partial \theta_i}{\partial x_j}(0, x) = \delta_{i,j}$ and $\frac{\partial^2 \theta_i}{\partial t \partial x_j}(t, x) = \sum\limits_{k=1}^n \frac{\partial X^i}{\partial x_k}(\theta(t, x)) \frac{\partial \theta_k}{\partial x_j}(t, x)$\\ [4pt]\par}
+
+	Consequently, we also know that $\frac{\partial^2 \theta_i}{\partial x_k \partial x_j}(0, x) = 0$ and $\frac{\partial \theta_i}{\partial t}(0, x) = X^i(x)$ for all\\ [-2pt] $1 \leq i, j, k \leq n$ and $x \in U_0$.\retTwo
+
+	Next note that:
+
+	{\centering\fontsize{11}{13}\selectfont\begin{tabular}{l}
+		$\frac{\partial}{\partial t}\left(\frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x))\right)$\\ [4pt]
+		$\phantom{aaaaaaaa} = Y^j(\theta(t, x))\left(-\frac{\partial^2 \theta_i}{\partial t \partial x_j}(-t, \theta(t, x)) + \sum\limits_{k=1}^n \frac{\partial^2 \theta_i}{\partial x_k \partial x_j}(-t, \theta(t, x))\frac{\partial \theta_k}{\partial t}(t, x)\right)$\\ [4pt]
+		$\phantom{aaaaaaaaaaaaaaaaaaa} + \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x))\sum\limits_{k=1}^n \frac{\partial Y^j}{\partial x_k}(\theta(t, x)) \frac{\partial \theta_k}{\partial t}(t, x)$\\ [16pt]
+		$\phantom{aaaaaaaa} = Y^j(\theta(t, x))\left(-\sum\limits_{k=1}^n \frac{\partial X^i}{\partial x_k}(\theta(-t, \theta(t, x))) \frac{\partial \theta_k}{\partial x_j}(-t, \theta(t, x)) + \sum\limits_{k=1}^n \frac{\partial^2 \theta_i}{\partial x_k \partial x_j}(-t, \theta(t, x))\frac{\partial \theta_k}{\partial t}(t, x)\right)$\\ [4pt]
+		$\phantom{aaaaaaaaaaaaaaaaaaa} + \frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x))\sum\limits_{k=1}^n \frac{\partial Y^j}{\partial x_k}(\theta(t, x)) \frac{\partial \theta_k}{\partial t}(t, x)$
+	\end{tabular}\retTwo\par}
+
+	We then plug in $t = 0$ to get that:
+
+	{\centering\fontsize{11}{13}\selectfont\begin{tabular}{l}
+		$\left.\frac{\partial}{\partial t}\right|_{(0, x)}\left(\frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x))\right)$\\ [4pt]
+		$\phantom{aaaaaaaa} = Y^j(x)\left(-\sum\limits_{k=1}^n \frac{\partial X^i}{\partial x_k}(x) \frac{\partial \theta_k}{\partial x_j}(0, x) + \sum\limits_{k=1}^n \frac{\partial^2 \theta_i}{\partial x_k \partial x_j}(0, x)\frac{\partial \theta_k}{\partial t}(0, x)\right)+ \frac{\partial \theta_i}{\partial x_j}(0, x)\sum\limits_{k=1}^n \frac{\partial Y^j}{\partial x_k}(x) \frac{\partial \theta_k}{\partial t}(0, x)$\\ [16pt]
+		$\phantom{aaaaaaaa} = -Y^j(x)\frac{\partial X^i}{\partial x_j}(x) + \delta_{i,j} \sum\limits_{k=1}^n \frac{\partial Y^j}{\partial x_k}(x) X^k(x)$.
+	\end{tabular}\retTwo\par}
+
+	And summing up over all $j$, we get that:
+
+	{\centering\fontsize{11}{13}\selectfont\begin{tabular}{l}
+		$\left.\frac{\partial}{\partial t}\right|_{(0, x)}\sum\limits_{j=1}^n\frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x)) = -\sum\limits_{j=1}^n Y^j(x)\frac{\partial X^i}{\partial x_j}(x) + \sum\limits_{k=1}^n \frac{\partial Y^i}{\partial x_k}(x)X^k(x)$\\ [16pt]
+		$\phantom{\left.\frac{\partial}{\partial t}\right|_{(0, x)}\sum\limits_{j=1}^n\frac{\partial \theta_i}{\partial x_j}(-t, \theta(t, x)) Y^j(\theta(t, x))} = \sum\limits_{j=1}^n \left(\frac{\partial Y^i}{\partial x_j}(x)X^j(x) - Y^j(x)\frac{\partial X^i}{\partial x_j}(x)\right)$. $\blacksquare$
+	\end{tabular}\retTwo\par}
+\end{myIndent}
+
+\hTwo With that, we have now given a geometric interpretation to the Lie derivative of a vector field with respect to $X \in \mathcalli{X}(M)$.\newpage
+
+We can similarly capture the idea of a directional derivative of a differential form. Suppose $M$ is a smooth manifold without a boundary and $X \in \mathcalli{X}(M)$. Then let $\theta: \mathcalli{D} \to M$ be the flow of $X$.\retTwo
+
+Given any $\omega \in \Omega^k(M)$ (where $k \geq 1$) we define for all $p$: $(L_X \omega)_p \coloneqq \lim\limits_{t \to 0}\frac{(\theta_t^* (\omega|_{M_{-t}}))_p - \omega_p}{t}$.\retTwo
+
+Note for any fixed $p$ that if $|t|$ is small enough then we know $p \in M_{t} = \theta_{t}^{-1}(M_{-t})$ and hence $(\theta_t^* (\omega|_{M_{-t}}))_p$ is well-defined.\retTwo
+
+\exTwo\ul{Lemma 12.30:} The above limit exists for all $p \in M$. Also $L_X \omega$ is a smooth $k$-form.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Consider any $p \in M$ and let $(U, \varphi = (x_1, \ldots, x_n))$ be a smooth chart on $M$ containing $p$. Then once again we can find some $\varepsilon > 0$ and some open set $U_0 \subseteq U$ containing $p$ such that $(-\varepsilon, \varepsilon) \times U_0 \subseteq \mathcalli{D}$ and $\theta((-\varepsilon, \varepsilon) \times U_0) \subseteq U$. From now on we'll assume $|t| < \varepsilon$.\retTwo
+
+	Now we can write $\omega = \sum\limits_{I = (i_1, \ldots, i_k)} \omega^I \df x^I$ and $\theta = (\theta^1, \ldots, \theta^n)$ on $U$. Also I'll write\\ [-9pt] $\theta^i_t = \theta^i(t, \cdot)$.\retTwo 
+	
+	Then in turn, on $U_0 \subseteq M_{t} \cap \theta_t^{-1}(U)$ we have that:
+
+	{\centering\begin{tabular}{l}
+		$(\theta_t^*(\omega|_{M_{-t} \cap U})) = \sum\limits_{I = (i_1, \ldots, i_k)}(\omega^I \circ \theta_t)\df \theta_t^{i_1} \wedge \cdots \wedge \df \theta_t^{i_k}$\\ [6pt]
+		$\phantom{(\theta_t^*(\omega|_{M_{-t} \cap U}))} = \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{J = (j_1, \ldots, j_k)}(\omega^I \circ \theta_t) \cdot \left(\prod\limits_{\ell = 1}^k \frac{\partial \theta_t^{i_\ell}}{\partial x_{j_\ell}} \right)\df x^{j_1} \wedge \cdots \wedge \df x^{j_k}$\\ [16pt]
+		$\phantom{(\theta_t^*(\omega|_{M_{-t} \cap U}))} = \sum\limits_{J = (j_1, \ldots, j_k)}\left(\sum\limits_{I = (i_1, \ldots, i_k)} (\omega^I \circ \theta_t) \cdot \left(\prod\limits_{\ell = 1}^k \frac{\partial \theta_t^{i_\ell}}{\partial x_{j_\ell}} \right)\right)\df x^J$.
+	\end{tabular}\retTwo\par}
+
+	Now for every $J$ we have that:
+	
+	{\centering$\sum\limits_{I = (i_1, \ldots, i_k)} (\omega^I \circ \theta_t) \cdot \left(\prod\limits_{\ell = 1}^k \frac{\partial \theta_t^{i_\ell}}{\partial x_{j_\ell}} \right) = \sum\limits_{I = (i_1, \ldots, i_k)} \omega^I(\theta(t, x)) \cdot \left(\prod\limits_{\ell = 1}^k \frac{\partial \theta^{i_\ell}}{\partial x_{j_\ell}}(t, x) \right)$\\ [4pt]\par}
+	
+	is a smooth function. So, we can differentiate with respect to $t$, evaluate at $t = 0$, and get that $L_X \omega$ is well-defined and smooth on $U_0$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo I think something that would help to mention is that if $\{\alpha^{(m)}: M \to T^k(T^*M)\}_{m \in \mathbb{N}}$\\ is a collection of rough tensor fields converging pointwise to a rough tensor field\\ $\alpha: M \to T^k(T^*M)$, then for all $v_1, \ldots, v_k \in T_p M$ we have that:
+
+{\centering $\alpha^{(m)}_p(v_1, \ldots, v_k) \to \alpha_p(v_1, \ldots, v_k)$ in $\mathbb{R}$ as $m \to \infty$. \retTwo\par}
+
+\begin{myIndent}\pracTwo
+	To see this, just let $(U, \varphi = (x_1, \ldots, x_n))$ be a smooth chart on $M$. Then on $U$ we can write:
+
+	{\centering\begin{tabular}{l}$\alpha_p^{(m)} = \sum\limits_{I = (i_1, \ldots, i_k)}\alpha^{(m)}_{i_1, \ldots, i_k} \df x_{i_1} \otimes \cdots \otimes \df x_{i_k}$ and $\alpha_p = \sum\limits_{I = (i_1, \ldots, i_k)}\alpha_{i_1, \ldots, i_k} \df x_{i_1} \otimes \cdots \otimes \df x_{i_k}$.\end{tabular}\retTwo\par}
+
+	Yet convergence of $\alpha^{(m)}$ to $\alpha$ pointwise means that $\alpha^{(m)}_{i_1, \ldots, i_k} \to \alpha_{i_1, \ldots, i_k}$ pointwise on $U$.\retTwo
+
+	So, $\sum\limits_{I = (i_1, \ldots, i_k)}\alpha^{(m)}_{i_1, \ldots, i_k}(p) \prod\limits_{j=1}^k\df x_{i_j}(v_j) \to \sum\limits_{I = (i_1, \ldots, i_k)}\alpha_{i_1, \ldots, i_k}(p) \prod\limits_{j=1}^k\df x_{i_j}(v_j)$ as $m \to \infty$.\newpage
+\end{myIndent}
+
+One advantage of this is that we can now conclude for any $p \in M$ and $v_1, \ldots, v_k \in T_p M$ that:
+
+{\centering \begin{tabular}{l}
+	$(L_X \omega)_p(v_1, \ldots, v_k) = \left.\frac{\df}{\df t}\right|_{t = 0}\left(\theta_t^*(\omega|_{M_{-t}})_p(v_1, \ldots, v_k)\right)$\\ [6pt]
+	$\phantom{(L_X \omega)_p(v_1, \ldots, v_k)} = \left.\frac{\df}{\df t}\right|_{t = 0}\left(\omega_{\theta_t(p)}(\df (\theta_t)_p v_1, \ldots, \df (\theta_t)_p v_k)\right)$
+\end{tabular} \retTwo\par}
+
+Note that this latter expression is clearly $\mathbb{R}$-linear with respect to $\omega$. So, we can conclude that $L_X: \Omega^k(M) \to \Omega^k(M)$ is $\mathbb{R}$-linear. We can also define $L_X f = X(f)$ for all $f \in C^\infty(M, \mathbb{R})$. And then by the universal\ property of direct sums, all of our $L_X$ combine to define a unique $\mathbb{R}$-linear map from $\Omega(M)$ to $\Omega(M)$.\retTwo
+
+\exTwo\ul{Theorem:} Let $M$ be a smooth manifold without a boundary and let $X \in \mathcalli{X}(M)$. Also\\ let $\theta: \mathcalli{D} \to M$ be the flow of $X$. Then $L_X(\omega) = \mathscr{L}_X(\omega)$ for all $\omega \in \Omega(M)$.
+\begin{myIndent}\exThreeP
+	We already know that $L_X$ is an $\mathbb{R}$-linear map such that $L_X(f) = X(f)$ for all\\ $f \in C^\infty(M, \mathbb{R})$. Also, we know $L_X$ has degree $0$. So, by the uniqueness result\\ proven on \inLinkRap{Theorem page 1327}{pages 1327-1328}, it thus suffices to prove that $L_X \circ d = d \circ L_X$ and that\\ $L_X$ is a derivation in order to prove that $L_X = \mathscr{L}_X$.\retTwo
+
+	\ul{Part 1 (Showing that $L_X$ is a derivation):}\\
+	We need to show that $L_X(\alpha \wedge \beta) = L_X(\alpha) \wedge \beta + \alpha \wedge L_X(\beta)$ for all $\alpha, \beta \in \Omega(M)$. By the multi-linearity of both sides with respect to $\alpha$ and $\beta$ it suffices to assume $\alpha$ and $\beta$ are homogeneous.\retTwo
+
+	Let the degrees of $\alpha$ and $\beta$ be denoted $|\alpha|$ and $|\beta|$ respectively.\retTwo
+
+	If $\alpha = f \in C^\infty(M, \mathbb{R})$ and $\beta = g \in C^\infty(M, \mathbb{R})$, then the fact that\\ $X(fg) = X(f)g + fX(g)$ means we are already done.\retTwo
+
+	Next suppose $\alpha = f \in C^\infty(M, \mathbb{R})$ and $|\beta| \geq 1$. Then for any $p \in M$ and $v_1, \ldots, v_{|\beta|}$ we have that:
+
+	{\centering\begin{tabular}{l}
+		$(L_X (f \omega))_p(v_1, \ldots, v_k) = \left.\frac{\df}{\df t}\right|_{t = 0}\left((f \circ \theta_t)(p)\omega_{\theta_t(p)}(\df (\theta_t)_p v_1, \ldots, \df (\theta_t)_p v_k)\right)$\\ [8pt]
+		$\phantom{(L_X (f \omega))_p(v_1, \ldots, v_k)} = \left(\left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta_t)(p)\right)\omega_{\theta_0(p)}(\df (\theta_0)_p v_1, \ldots, \df (\theta_0)_p v_k)$\\
+		$\phantom{aaaaaaaaaaaaaaaaaaaaaaaa} + (f \circ \theta_0)(p)\left.\frac{\df}{\df t}\right|_{t = 0}\left(\omega_{\theta_t(p)}(\df (\theta_t)_p v_1, \ldots, \df (\theta_t)_p v_k)\right)$\\ [8pt]
+		$\phantom{(L_X (f \omega))_p(v_1, \ldots, v_k)} = \left(\left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta_t)(p)\right)\omega_{p}(v_1, \ldots, v_k) + f(p)(L_X(\omega))_p(v_1, \ldots, v_k)$\\ [8pt]
+	\end{tabular}\retTwo\par}
+
+	\ul{Lemma:} $\left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta_t)(p) = (X(f))(p)$.
+	\begin{myIndent}\exPPP
+		Why?\\
+		To start off, $(f \circ \theta_t)(p) = (f \circ \theta^{(p)})(t)$. And then:
+		
+		{\centering$\left.\frac{\df}{\df t}\right|_{t = 0}(f \circ \theta^{(p)}) = \df(\theta^{(p)})_0 \left(\left. \frac{\df}{\df t}\right|_{t = 0}\right)f = (\theta^{(p)})^\prime(0) f = X_p f = (X(f))(p)$.\retTwo\par}
+	\end{myIndent}
+
+	And this finishes showing the case when $|\alpha| = 0$ and $|\beta| \geq 1$. Similar reasoning holds when $|\alpha| \geq 1$ and $|\beta| = 0$.\retTwo
+
+	Finally suppose $k = |\alpha| \geq 1$ and $\ell = |\beta| \geq 1$. Note that because our definition of $L_X$ is local and because the derivation equality is a pointwise statement, it suffices for any arbitrary $p \in M$ to show on a neighborhood of $p$ that:
+	
+	{\centering$L_X(\alpha \wedge \beta) = L_X(\alpha) \wedge \beta + \alpha \wedge L_X(\beta)$.\newpage\par}
+
+	So, let us pick $U$, $\varphi = (x_1, \ldots, x_n)$, $\varepsilon$, and $U_0$ like in the proof lemma 12.30. Then recall from the proof of that lemma that there are smooth functions $A^I, B^J: (-\varepsilon, \varepsilon) \times U_0 \to \mathbb{R}$ such that for all $|t| < \varepsilon$ and $x \in U_0$:
+
+	{\centering $(\theta_t^*(\alpha|_{M_{-t}}))_x = \sum\limits_I A^I(t, x) \df x^I$ and $(\theta_t^*(\beta|_{M_{-t}}))_x = \sum\limits_I B^J(t, x) \df x^J$ \retTwo\par}
+
+	Yet now note that:
+	
+	{\centering\begin{tabular}{l}
+		$\theta_t^*((\alpha \wedge \beta)|_{M_{-t}}) = \theta_t^*(\alpha |_{M_{-t}}) \wedge \theta_t^{*}(\beta|_{M_{-t}})$\\ [4pt]
+		$\phantom{\theta_t^*((\alpha \wedge \beta)|_{M_{-t}})} = \sum\limits_{I}\sum\limits_{J} A^I(t, \cdot)B^J(t, \cdot) \df x^I \wedge \df x^J = \sum\limits_{I}\sum\limits_{J} A^I(t, \cdot)B^J(t, \cdot) \df x^{IJ}$
+	\end{tabular}\retTwo\par}
+
+	And now to finish off just note that:
+	
+	{\centering$\left.\frac{\df}{\df t}\right|_{t = 0}\left(A^I(t, \cdot)B^J(t, \cdot)\right) = \left(\left.\frac{\df}{\df t}\right|_{t = 0} A^I(t, \cdot)\right)B^J(t, \cdot) + A^I(t, \cdot)\left(\left.\frac{\df}{\df t}\right|_{t = 0} B^J(t, \cdot)\right)$\retTwo\par}
+
+	So, we can expand back out $\sum\limits_{I}\sum\limits_{J} \left.\frac{\df}{\df t}\right|_{t = 0}\left(A^I(t, \cdot)B^J(t, \cdot)\right) \df x^{I} \wedge \df x^J$ in order to finish\\ [-6pt] the proof of this part.\retTwo
+
+	\ul{Part 2 (Showing that $L_X \circ \df = \df \circ L_X$):}\\
+	Once again, it suffices to prove this fact on a neighborhood of any $p$. The reason we\\ note this is because in the proof of lemma 12.30 we found an open set $U \subseteq M$ containing\\ $p$ such that $(-\varepsilon, \varepsilon) \times U \subseteq \mathcalli{D}$, $U$ has smooth coordinates $x_1, \ldots, x_n$, and for\\ any $\omega \in \Omega^k(M)$ there were smooth functions $A^I: (-\varepsilon, \varepsilon) \times U \to \mathbb{R}$ such that:
+
+	{\centering $(\theta_t^*(\omega|_{M_{-t}}))_x = \sum\limits_I A^I(t, x)\df x^I$.\retTwo\par}
+
+	And now $L_X \omega = \sum\limits_I \frac{\partial A^I}{\partial t}(0, x)\df x^I$ and in turn $(\df \circ L_X)\omega = \sum\limits_{I} \sum\limits_{k=1}^n \frac{\partial^2 A^I}{\partial x_k \partial t}(0, x)\df x_k \wedge \df x^I$.\retTwo
+
+	Meanwhile:
+	
+	{\centering$\theta_t^* (\df \omega|_{M_{-t}}) = \df (\theta_t^*(\omega|_{M_{-t}})) = \df\left(\sum\limits_I A^I(t, x) \df x^I\right) = \sum\limits_I \sum\limits_{k=1}^n \frac{\partial A^I}{\partial x_k}(t, x)\df x_k \wedge \df x^I$.\retTwo\par}
+
+	And thus $(L_X \circ \df)\omega  = \sum\limits_I \sum\limits_{k=1}^n \frac{\partial^2 A^I}{\partial t \partial x_k}(0, x)\df x_k \wedge \df x^I$.\retTwo
+
+	Since we can commute partial derivatives, we are done. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo Hopefully now it has become fully clear why both of the Lie derivatives we defined priorly are called the same title.\retTwo
 
 \mySepTwo
 
-\hTwo It will be helpful though if we can view the structure of $\bigwedge M$ as a blackbox and purely rely on universal properties. To start off, the inclusion map $\eta: M \to \bigwedge M$ can be used to identify $M$ with a submodule of $\bigwedge M$. Next, let us define the \udefine{canonical homomorphism from $T(M)$ to $\bigwedge M$}.
-\begin{myIndent}\pracTwo
-	Let $(\bigwedge M, \eta)$ and $(T(M), \phi)$ be the exterior algebra and tensor algebra of $M$ respectively. Then by the univesal property of the tensor algebra of $M$, we know that there exists a unique unital $R$-algebra homomorphism $f: T(M) \to \bigwedge M$ such that the following diagram commutes:
-	% https://q.uiver.app/#q=WzAsMyxbMCwxLCJNIl0sWzEsMSwiXFxiaWd3ZWRnZSBNIl0sWzEsMCwiVChNKSJdLFswLDIsIlxccGhpIl0sWzAsMSwiXFxldGEiLDJdLFsyLDEsIlxcZXhpc3RzISBmIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+\dispDate{12/2/2026}
+
+AUUUGHHH I'm so far behind in my classes. Anyways I thought I'd take a short break from what I was working on before and instead cover some homological algebra which is used in 250a.\newpage
+
+Suppose $R$ is a nontrivial commutative unital ring. We shall denote a complex of $R$-modules by:
+
+{\centering $A^* = \{\begin{tikzcd}
+	\cdots & {A_{-1} } & {A_0} & {A_1} & {A_2} & \cdots
+	\arrow["\df", from=1-1, to=1-2]
+	\arrow["\df", from=1-2, to=1-3]
+	\arrow["\df", from=1-3, to=1-4]
+	\arrow["\df", from=1-4, to=1-5]
+	\arrow["\df", from=1-5, to=1-6]
+\end{tikzcd}\}$ \retTwo\par}
+
+\begin{myIndent}\myComment
+	Remark: Don't worry about whether the arrows are going in ascending order or\\ descending order. It doesn't make a difference to the underlying theory and we just choose the convention of most convenience.\retTwo
+\end{myIndent}
+
+Given homomorphisms of graded $R$-modules $f_\sharp: A^* \to B^*$ and $g_\sharp: B^* \to C^*$, we say:
+% https://q.uiver.app/#q=WzAsNSxbMCwwLCJcXHswXFx9Il0sWzEsMCwiQV4qIl0sWzIsMCwiQl4qIl0sWzMsMCwiQ14qIl0sWzQsMCwiXFx7MFxcfSJdLFswLDFdLFsxLDIsImZfXFxzaGFycCJdLFsyLDMsImdfXFxzaGFycCJdLFszLDRdXQ==
+\[\begin{tikzcd}
+	{\{0\}} & {A^*} & {B^*} & {C^*} & {\{0\}}
+	\arrow[from=1-1, to=1-2]
+	\arrow["{f_\sharp}", from=1-2, to=1-3]
+	\arrow["{g_\sharp}", from=1-3, to=1-4]
+	\arrow[from=1-4, to=1-5]
+\end{tikzcd}\]
+is a short exact sequence if for all $n \in \mathbb{Z}$ we have that % https://q.uiver.app/#q=WzAsNSxbMCwwLCJcXHswXFx9Il0sWzEsMCwiQV5uIl0sWzIsMCwiQl5uIl0sWzMsMCwiQ15uIl0sWzQsMCwiXFx7MFxcfSJdLFswLDFdLFsxLDIsImZfbiJdLFsyLDMsImdfbiJdLFszLDRdXQ==
+\[\begin{tikzcd}
+	{\{0\}} & {A^n} & {B^n} & {C^n} & {\{0\}}
+	\arrow[from=1-1, to=1-2]
+	\arrow["{f_n}", from=1-2, to=1-3]
+	\arrow["{g_n}", from=1-3, to=1-4]
+	\arrow[from=1-4, to=1-5]
+\end{tikzcd}\]
+is a short exact sequence of $R$-modules.\retTwo
+
+Now let $H^k(A^*) = \frac{\ker(\df: A^{k} \to A^{k+1})}{\myIm(\df : A^{k-1} \to A^k)}$ for all $k \in \mathbb{Z}$. Similarly define $H^k(B^*)$ and $H^k(C^*)$ for all $k \in \mathbb{Z}$. We let $[\cdot]$ denote a coset in $H^k(A^*)$.\retTwo
+
+\exTwo\ul{The Zigzag lemma:} Suppose % https://q.uiver.app/#q=WzAsNSxbMCwwLCJcXHswXFx9Il0sWzEsMCwiQV4qIl0sWzIsMCwiQl4qIl0sWzMsMCwiQ14qIl0sWzQsMCwiXFx7MFxcfSJdLFswLDFdLFsxLDIsImZfXFxzaGFycCJdLFsyLDMsImdfXFxzaGFycCJdLFszLDRdXQ==
+$\begin{tikzcd}
+	{\{0\}} & {A^*} & {B^*} & {C^*} & {\{0\}}
+	\arrow[from=1-1, to=1-2]
+	\arrow["{f_\sharp}", from=1-2, to=1-3]
+	\arrow["{g_\sharp}", from=1-3, to=1-4]
+	\arrow[from=1-4, to=1-5]
+\end{tikzcd}$ is a short\\ [-2pt] exact sequence of $R$-modules. Then we have a \udefine{(long) exact sequence} where $\delta([c]) = [a]$ (where $f_{n+1}(a) = d(b)$ and $g_n(b) = c$).
+% https://q.uiver.app/#q=WzAsOCxbMCwxLCJIXm4oQV4qKSJdLFsyLDEsIkhebihCXiopIl0sWzQsMSwiSF5uKENeKikiXSxbNCwwLCJcXGRkb3RzIl0sWzAsMiwiSF57bisxfShBXiopIl0sWzIsMiwiSF57bisxfShCXiopIl0sWzQsMiwiSF57bisxfShDXiopIl0sWzAsMywiXFxkZG90cyJdLFswLDEsImZfbiIsMl0sWzEsMiwiZ19uIl0sWzMsMCwiXFxkZWx0YSJdLFs0LDUsImZfe24rMX0iLDJdLFsyLDQsIlxcZGVsdGEiXSxbNiw3LCJcXGRlbHRhIl0sWzUsNiwiZ197bisxfSJdXQ==
+\[\begin{tikzcd}
+	&&&& \ddots \\
+	{H^n(A^*)} && {H^n(B^*)} && {H^n(C^*)} \\
+	{H^{n+1}(A^*)} && {H^{n+1}(B^*)} && {H^{n+1}(C^*)} \\
+	\ddots
+	\arrow["\delta", from=1-5, to=2-1]
+	\arrow["{f_*}"', from=2-1, to=2-3]
+	\arrow["{g_*}", from=2-3, to=2-5]
+	\arrow["\delta", from=2-5, to=3-1]
+	\arrow["{f_*}"', from=3-1, to=3-3]
+	\arrow["{g_*}", from=3-3, to=3-5]
+	\arrow["\delta", from=3-5, to=4-1]
+\end{tikzcd}\]
+\begin{myIndent}\exThreeP
+	Proof:\\
+	\ul{Step 1:} First we show:
+	
+	{\centering$\myIm(f_* : H^n(A^*) \to H^n(B^*)) = \ker(g_*: H^n(B^*) \to H^N(C^*))$\\ [4pt]\par}
+	
+	for any arbitrary $n$. One containment is easy. Suppose $[b] \in H^n(B^*) \cap \myIm(f_*)$.\\ Then there exists $[a] \in H^n(A^*)$ such that $[f_n(a)] = f_*([a]) = [b]$. And now\\ $g_*([b]) = g_*([f_n(a)]) = [g_n(f_n(a))] = [0]$. So, $[b] \in H^n(B^*) \cap \ker(g_*)$. And this\\ proves the forwards containment.\newpage
+
+	As for the other containment, suppose $[b] \in H^n(B^*) \cap \ker(g_*)$. Then we know that $g_n(b) = c$ and that there exists $\widetilde{c} \in C^{n-1}$ such that $\df \widetilde{c} = c$. Yet as $g_{n-1}$ is surjective, we then know there exists $\widetilde{b} \in B^{n-1}$ such that $g_{n-1}(\widetilde{b}) = \widetilde{c}$. In turn, we have that:
+	
+	{\centering$g_n(b - \df \widetilde{b}) = g_n(b) - g_n(\df \widetilde{b}) = c - \df \widetilde{c} = c - c = 0$.\retTwo\par}
+
+	By exactness, we then know there exists $a \in A^n$ with $f_n(a) = b - \df \widetilde{b}$. Also note that:
+	
+	{\centering$f_{n+1}(\df a) = \df(f_n(a)) = \df(b - \df \widetilde{b}) = 0 - \df^2 \widetilde{b} = 0 = f_{n+1}(0)$.\retTwo\par}
+
+	And as $f_{n+1}$ is injective, this proves that $\df a = 0$. So, $[a]$ is a well-defined element of $H^n(A^*)$. Also $f_*([a]) = [b - \df \widetilde{b}] = [b]$. And this finishes showing that:
+	
+	{\centering$H^n(A^*) \xrightarrow{f_*} H^n(B^*) \xrightarrow{g_*} H^n(C^*)$ is exact.\\ [4pt]\par}
+
+
+	% https://q.uiver.app/#q=WzAsMjMsWzAsMiwiXFx7MFxcfSJdLFsxLDIsIkFebiJdLFszLDIsIkJebiJdLFs1LDIsIkNebiJdLFs2LDIsIlxcezBcXH0iXSxbNSwxLCJDXntuLTF9Il0sWzMsMSwiQl57bi0xfSJdLFsxLDEsIkFee24tMX0iXSxbMCwxLCJcXHswXFx9Il0sWzYsMSwiXFx7MFxcfSJdLFsxLDAsIlxcdmRvdHMiXSxbNSwwLCJcXHZkb3RzIl0sWzMsMCwiXFx2ZG90cyJdLFsxLDMsIkFee24rMX0iXSxbMywzLCJCXntuKzF9Il0sWzUsMywiQ157bisxfSJdLFs2LDMsIlxcezBcXH0iXSxbMCwzLCJcXHswXFx9Il0sWzEsNCwiXFx2ZG90cyJdLFszLDQsIlxcdmRvdHMiXSxbNSw0LCJcXHZkb3RzIl0sWzIsNF0sWzIsM10sWzAsMV0sWzEsMiwiZl9uIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbMiwzLCJnX24iLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMyw0XSxbOCw3XSxbNyw2LCJmX3tuLTF9IiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbNiw1LCJnX3tuLTF9IiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzUsOV0sWzEwLDddLFsxMiw2XSxbMTEsNV0sWzcsMV0sWzYsMl0sWzUsM10sWzMsMTVdLFsyLDE0XSxbMSwxM10sWzEyLDExLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTMsMTQsImZfe24rMX0iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQsMTYsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxNCwxNSwiZ197bisxfSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFsxNywxM10sWzE1LDIwXSxbMTQsMTldLFsxMywxOF0sWzE1LDE2XSxbMTgsMjEsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxMywyMiwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzIyLDIxLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjksMjUsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyOSw0MCwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM3LDQyLCJ7XFxjb2xvcntibHVlfWN9IC0gYyA9IDAiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlszNjAsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMzYwLDEwMCw2MCwxXV0sWzI1LDQzLCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQ2LDQ1LCJcXGRmKHtcXGNvbG9ye3JlZH17XFxjb2xvcntibHVlfWJ9IC0gXFxkZiBcXHdpZGV0aWxkZXtifX0pID0gMCAtIFxcZGZeMihcXHdpZGV0aWxkZXtifSkgPSAwIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMTIwLDYwLDYwLDFdXSxbNDcsNTEsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0MSwyNCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM1LDUyLCJiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM2LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNiwxMDAsNjAsMV1dLFszMiw1MywiXFxleGlzdHMgXFx3aWRldGlsZGV7Yn0iLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlszNjAsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMzYwLDEwMCw2MCwxXV0sWzUzLDMzLCJcXHdpZGV0aWxkZXtjfSIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNiwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzYsMTAwLDYwLDFdXSxbNTQsMzcsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzgsNTUsIntcXGNvbG9ye2JsdWV9Yn0gLSBcXGRmIFxcd2lkZXRpbGRle2J9IiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMzYwLDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzM2MCwxMDAsNjAsMV1dLFs1Nyw1MCwiXFxkZiBhIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMTIwLDYwLDYwLDFdXSxbNDksNTcsIjAiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMTIwLDYwLDYwLDFdXSxbMzksNTgsIlxcZXhpc3RzIGEiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlszNjAsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMzYwLDEwMCw2MCwxXV0sWzU4LDM4LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzUyLDM2LCJjIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM2LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNiwxMDAsNjAsMV1dLFs2MCw2MSwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzM2MCwxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzYzLDU0LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMzYwLDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNjMsNTksIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjUsNDYsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzY0LDQ2LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2Myw1NiwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNjYsNjMsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlszNjAsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2Niw2NCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNTksNjgsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzYsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2MSw2OCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzIzNiwxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV1d
 	\[\begin{tikzcd}
-		& {T(M)} \\
-		M & {\bigwedge M}
-		\arrow["{\exists! f}", dashed, from=1-2, to=2-2]
-		\arrow["\phi", from=2-1, to=1-2]
-		\arrow["\eta"', from=2-1, to=2-2]
+		& \vdots && \vdots && \vdots & \\
+		{\{0\}} & {A^{n-1}} && {B^{n-1}} && {C^{n-1}} & {\{0\}} \\
+		{\{0\}} & {A^n} && {B^n} && {C^n} & {\{0\}} \\
+		{\{0\}} & {A^{n+1}} & {} & {B^{n+1}} && {C^{n+1}} & {\{0\}} \\
+		& \vdots & {} & \vdots && \vdots
+		\arrow[from=1-2, to=2-2]
+		\arrow[""{name=0, anchor=center, inner sep=0}, draw=none, from=1-4, to=1-6]
+		\arrow[""{name=1, anchor=center, inner sep=0}, from=1-4, to=2-4]
+		\arrow[""{name=2, anchor=center, inner sep=0}, from=1-6, to=2-6]
+		\arrow[from=2-1, to=2-2]
+		\arrow["{f_{n-1}}", hook, from=2-2, to=2-4]
+		\arrow[from=2-2, to=3-2]
+		\arrow[""{name=3, anchor=center, inner sep=0}, "{g_{n-1}}", two heads, from=2-4, to=2-6]
+		\arrow[""{name=4, anchor=center, inner sep=0}, from=2-4, to=3-4]
+		\arrow[from=2-6, to=2-7]
+		\arrow[""{name=5, anchor=center, inner sep=0}, from=2-6, to=3-6]
+		\arrow[from=3-1, to=3-2]
+		\arrow[""{name=6, anchor=center, inner sep=0}, "{f_n}", hook, from=3-2, to=3-4]
+		\arrow[""{name=7, anchor=center, inner sep=0}, from=3-2, to=4-2]
+		\arrow[""{name=8, anchor=center, inner sep=0}, "{g_n}", two heads, from=3-4, to=3-6]
+		\arrow[""{name=9, anchor=center, inner sep=0}, from=3-4, to=4-4]
+		\arrow[from=3-6, to=3-7]
+		\arrow[""{name=10, anchor=center, inner sep=0}, from=3-6, to=4-6]
+		\arrow[""{name=11, anchor=center, inner sep=0}, draw=none, from=3-7, to=4-7]
+		\arrow[from=4-1, to=4-2]
+		\arrow[""{name=12, anchor=center, inner sep=0}, draw=none, from=4-2, to=4-3]
+		\arrow[""{name=13, anchor=center, inner sep=0}, "{f_{n+1}}", hook, no head, from=4-2, to=4-4]
+		\arrow[""{name=14, anchor=center, inner sep=0}, from=4-2, to=5-2]
+		\arrow[""{name=15, anchor=center, inner sep=0}, draw=none, from=4-3, to=5-3]
+		\arrow[""{name=16, anchor=center, inner sep=0}, "{g_{n+1}}", two heads, from=4-4, to=4-6]
+		\arrow[""{name=17, anchor=center, inner sep=0}, from=4-4, to=5-4]
+		\arrow[from=4-6, to=4-7]
+		\arrow[""{name=18, anchor=center, inner sep=0}, from=4-6, to=5-6]
+		\arrow[""{name=19, anchor=center, inner sep=0}, draw=none, from=5-2, to=5-3]
+		\arrow[""{name=20, anchor=center, inner sep=0}, draw=none, from=3, to=0]
+		\arrow[""{name=21, anchor=center, inner sep=0}, draw=none, from=3, to=8]
+		\arrow[""{name=22, anchor=center, inner sep=0}, draw=none, from=8, to=16]
+		\arrow[""{name=23, anchor=center, inner sep=0}, "{{\color{blue}c} - c = 0}"{description}, color={rgb,255:red,255;green,51;blue,51}, draw=none, from=10, to=11]
+		\arrow[""{name=24, anchor=center, inner sep=0}, draw=none, from=13, to=6]
+		\arrow[""{name=25, anchor=center, inner sep=0}, draw=none, from=14, to=15]
+		\arrow[""{name=26, anchor=center, inner sep=0}, "{\df({\color{red}{\color{blue}b} - \df \widetilde{b}}) = 0 - \df^2(\widetilde{b}) = 0}"{description}, color={rgb,255:red,92;green,214;blue,92}, draw=none, from=17, to=18]
+		\arrow[""{name=27, anchor=center, inner sep=0}, "{\exists \widetilde{b}}"{description}, color={rgb,255:red,255;green,51;blue,51}, draw=none, from=1, to=20]
+		\arrow[""{name=28, anchor=center, inner sep=0}, "{\widetilde{c}}"{description}, color={rgb,255:red,51;green,65;blue,255}, draw=none, from=20, to=2]
+		\arrow[""{name=29, anchor=center, inner sep=0}, "b"{description}, color={rgb,255:red,51;green,65;blue,255}, draw=none, from=4, to=21]
+		\arrow[""{name=30, anchor=center, inner sep=0}, "c"{description}, color={rgb,255:red,51;green,65;blue,255}, draw=none, from=21, to=5]
+		\arrow[""{name=31, anchor=center, inner sep=0}, "{\exists a}"{description}, color={rgb,255:red,255;green,51;blue,51}, draw=none, from=7, to=24]
+		\arrow[""{name=32, anchor=center, inner sep=0}, "{{\color{blue}b} - \df \widetilde{b}}"{description}, color={rgb,255:red,255;green,51;blue,51}, draw=none, from=9, to=22]
+		\arrow[draw=none, from=23, to=10]
+		\arrow[""{name=33, anchor=center, inner sep=0}, "{\df a}"{description}, color={rgb,255:red,92;green,214;blue,92}, draw=none, from=25, to=12]
+		\arrow[draw=none, from=24, to=9]
+		\arrow[""{name=34, anchor=center, inner sep=0}, "0"{description}, color={rgb,255:red,92;green,214;blue,92}, draw=none, from=19, to=25]
+		\arrow[draw={rgb,255:red,255;green,51;blue,51}, between={0.2}{0.8}, maps to, from=27, to=28]
+		\arrow[draw={rgb,255:red,51;green,65;blue,255}, between={0.2}{0.8}, maps to, from=29, to=30]
+		\arrow[draw={rgb,255:red,51;green,65;blue,255}, between={0.2}{0.8}, maps to, from=28, to=30]
+		\arrow[draw={rgb,255:red,92;green,214;blue,92}, between={0.2}{0.8}, maps to, from=31, to=33]
+		\arrow[draw={rgb,255:red,255;green,51;blue,51}, between={0.2}{0.8}, maps to, from=31, to=32]
+		\arrow[draw=none, from=32, to=29]
+		\arrow[draw={rgb,255:red,255;green,51;blue,51}, between={0.2}{0.8}, maps to, from=32, to=23]
+		\arrow[draw={rgb,255:red,92;green,214;blue,92}, between={0.2}{0.8}, maps to, from=32, to=26]
+		\arrow[draw={rgb,255:red,92;green,214;blue,92}, between={0.2}{0.8}, maps to, from=33, to=17]
+		\arrow[draw={rgb,255:red,92;green,214;blue,92}, between={0.2}{0.8}, maps to, from=34, to=17]
 	\end{tikzcd}\]
 
-	Next, consider the gradings $\{\Lambda^k M\}_{k \geq 0}$ on $\bigwedge M$ and $\{T^k M\}_{k \geq 0}$ on $T(M)$. Since $\eta$ and $\phi$ both fix $M$ and $M$ generates $\bigwedge M$, we can conclude that $f$ is surjective and maps\\ homogeneous elements of degree $1$ to homogeneous elements of degree $1$.\retTwo
-
-	Also, note that products of $k$ many homogeneous elements of degree $1$ generate $T^k M$. Since $a \in T^1 M \implies f(a) \in \Lambda^1 M$ and $f$ preserves products, we can thus conclude that $f$ maps a generating set for $T^k M$ as an $R$-module into the $R$-submodule $\Lambda^k M$ of $\bigwedge M$ for all $k \geq 1$. The only way this is possible is if $f(T^k M) \subseteq \Lambda^k M$ for all $k \geq 1$. Meanwhile, it's trivial that $f(T^0 M) = f(R \cdot 1_{T(M)}) = R \cdot 1_{\bigwedge M} = \Lambda^0 M$. And with that, we can conclude that $f$ is a homomorphism of graded $R$-algebras.\retTwo
-
-	By a lemma on \inLinkRap{Lemma page 1071}{page 1071}, we can conclude that $f$ surjectively maps $T^k M$ onto $\Lambda^k M$ for every $k$.\retTwo
-
-	\mySepFour 
-
-	One other remark I'd make is that since $f$ preserves multiplication, we can see that $f$ maps $m_1 \otimes \cdots \otimes m_k$ to $m_1 \wedge \cdots \wedge m_k$ for all $m_1, \ldots, m_k \in M$. It follows that upon restricting the domain of $f$ to $T^k M$ and the codomain of $f$ to $\Lambda^k M$, then $f$ becomes the canonical homomorphism from $T^k M$ to $\Lambda^k M$.\retTwo
-\end{myIndent}
-
-\hTwo Now I was originally planning on also covering the symmetric algebra of a module $M$ today. However, I don't have time and symmetric tensors aren't the most relevant to me yet. Once I start talking about Riemannian metrics and other inner products, they will be more relevant. However, the theory of differential forms only involves alternating tensors. So, I'm going to put off defining the symmetric algebra until \inLinkRap{idk reference 11}{page \_\_\_\_}.\retTwo
-
-\mySepTwo\newpage
-
-The second task I'm actually going to do today is that I want to introduce derivations and antiderivations on graded algebras. So, let $R$ denote a (nontrivial) commutative ring with unity and let $A$ be an $R$-algebra equipped with the grading $\{A_n\}_{n \in \mathbb{Z}}$.\retTwo
-
-We say a map $h: A \to A$ is of \udefine{degree $k$} (where $k \in \mathbb{Z}$) if $h(a_n) \in A_{n + k}$ for all $a_n \in A_n$.\retTwo
-
-A \udefine{derivation on $A$} is an $R$-module homomorphism $D: A \to A$ of degree $-1$ satisfying\\
- that $D(\alpha \beta) = D(\alpha) \beta + \alpha D(\beta)$ for all $\alpha, \beta \in A$.\retTwo
-
-An \udefine{antiderivation on $A$} is an $R$-module homomorphism $\Delta: A \to A$ of degree $-1$\\ satisfying for all $m \in \mathbb{Z}$ that $\Delta(\alpha \beta) = \Delta(\alpha)\beta + (-1)^{m}\alpha \Delta(\beta)$ whenever $\alpha \in A_m$\\ and $\beta \in A$.\retTwo
-
-\exTwo\ul{Observation:} Suppose $c_1, c_2 \in R$, and $D_1, D_2: A \to A$ are derivations on $A$. Then $c_1 D_1 + c_2 D_2$ is also a derivation on $A$.
-\begin{myIndent}\exThreeP
-	It's obvious that $c_1 D_1 + c_2 D_2$ will still be an $R$-module homomorphism of degree $-1$. Also note for any $\alpha, \beta \in A$ that:
-
-	{\centering\begin{tabular}{l}
-		$(c_1 D_1 + c_2 D_2)(\alpha \beta) = c_1 D_1(\alpha \beta) + c_2 D_2(\alpha \beta)$\\ [4pt]
-		$\phantom{(c_1 D_1 + c_2 D_2)(\alpha \beta)} = c_1 D_1(\alpha) \beta + c_1 \alpha D_1(\beta) + c_2 D_2(\alpha) \beta + c_2 \alpha D_2(\beta)$\\ [4pt]
-		$\phantom{(c_1 D_1 + c_2 D_2)(\alpha \beta)} =(c_1 D_1 + c_2 D_2)(\alpha)\beta + \alpha(C_1 D_1 + c_2 D_2)(\beta)$.
-	\end{tabular}\retTwo\par}
-\end{myIndent}
-
-In a similar vein, if $\Delta_1, \Delta_2: A \to A$ are antiderivations on $A$ then $c_1 \Delta_1 + c_2 \Delta_2$ is an antiderivation on $A$.
-\begin{myIndent}\exThreeP
-	The proof is essentially identical as the one for derivations.\retTwo
-\end{myIndent}
-
-Thus, the set of derivations on $A$ is an $R$-module and similarly the set of antiderivations on $A$ is an $R$-module.\retTwo
-
-\hTwo Both derivations and antiderivations have neat algebraic properties which will be relevant later on. So, I want to go over them.\retTwo
-
-\exTwo\ul{Lemma 3.4:} Suppose $A$ is generated as a unital $R$-algebra by its homogeneous elements\\ of degree $1$ and let $D, D^\prime: A \to A$ be derivations. Then $D^\prime \circ D = D \circ D^\prime$. Also if\\ $D|_{A_1} = D^\prime|_{A_1}$ then $D = D^\prime$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Suppose $u = x_1 \cdots x_n$ where each $x_i \in A_1$. Then:
+	\phantom{.}\retTwo 
+	\ul{Step 2 (Defining $\delta: H^n(C^*) \to H^{n+1}(A^*)$):} I already mentioned the construction in the theorem statement but I'll go over showing why this construction works in greater detail now. To start off, since $g_n$ is surjective, if $c \in C^n \cap \ker(\df)$ then there exists $b \in B^n$ such that $g_{n-1}(b) = c$. But then $g_{n+1}(\df b) = \df (g_{n}(b)) = \df c = 0$. So by exactness, we know there exists $a \in A^{n+1}$ such that $f_{n+1}(a) = \df b$.\retTwo
 	
-	{\centering$D(u) = \sum\limits_{i=1}^n x_1 \cdots x_{i-1} D(x_i) x_{i+1} \cdots x_n$ and $D^\prime(u) = \sum\limits_{i=1}^n x_1 \cdots x_{i-1} D^\prime(x_i) x_{i+1} \cdots x_n$.\retTwo\par}
-
-	Yet note that $A$ being generated by $A_1$ implies that $A_0 = R \cdot 1_A$ is in the center of $A$. Also, $D$ and $D^\prime$ having degree $-1$ guarentees that $D(x_i)$ and $D^\prime(x_i)$ have degree $0$ for each $i$. Hence, we have that:
-
-	{\centering $\sum\limits_{i=1}^n x_1 \cdots x_{i-1} D(x_i) x_{i+1} \cdots x_n = \sum\limits_{i=1}^n D(x_i)x_1 \cdots x_{i-1} x_{i+1} \cdots x_n$.\\ [4pt]\par}
-
-	And similarly:
-
-	{\centering $\sum\limits_{i=1}^n x_1 \cdots x_{i-1} D^\prime(x_i) x_{i+1} \cdots x_n = \sum\limits_{i=1}^n D^\prime(x_i)x_1 \cdots x_{i-1} x_{i+1} \cdots x_n$.\\ [4pt]\par}
-
-	Next, $D^\prime(D(x_i)) = D(D^\prime(x_i)) = 0$ for each $i$ because $A_{-1} = \{0\}$. And using the fact that $D^\prime(x_j)$ is in the center of $A$ for each $j \neq i$, we can conclude that:
-
-	{\centering $D^\prime(D(x_i)x_1 \cdots \widehat{x_i} \cdots x_n) = \sum\limits_{\substack{j = 1 \\ j \neq i}}^n D(x_i)D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\retTwo\par}
-
-	In other words: $D^\prime(D(u)) = \sum\limits_{\substack{i, j = 1 \\ i \neq j}}^n D(x_i) D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.\retTwo
-
-	Yet identical reasoning shows that $D(D^\prime(u)) = \sum\limits_{\substack{i, j = 1 \\ i \neq j}}^n D(x_i) D^\prime(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.\retTwo
-	
-	So, $D(D^\prime(u)) = D^\prime(D(u))$ whenever $u$ is a product of homogeneous elements of degree $1$. Also we trivially have that $D(D^\prime(1_A)) = 0 = D^\prime(D(1_A))$. Since all of these elements generate $A$ as an $R$-module, and also as $D \circ D^\prime$ and $D^\prime \circ D$ are $R$-module homomorphisms, we can conclude that $D \circ D^\prime = D^\prime \circ D$.\retTwo
-
-	As for the other assertion of the lemma, note that if $D$ and $D^\prime$ agree on $A_1$ Then we know that $D$ and $D^\prime$ agree on all products of of homogeneous elements of degree $1$. And again, since those generate $A$ as an $R$-module, we can conclude that $D = D^\prime$. $\blacksquare$\retTwo
-\end{myIndent}
-
-\ul{Lemma 3.5:} Suppose $\Delta$ is an antiderivation on $A$ and $x_1 \cdots x_n$ are homogeneous of degree $1$. Then:
-
-{\centering $\Delta(x_1 \cdots x_n) = \sum\limits_{i=1}^n (-1)^{i + 1} x_1 \cdots x_{i-1}\Delta(x_i)x_{i+1} \cdots x_n$ \retTwo\par}
-
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Note that $\Delta(x_1 \cdots x_n) = \Delta(x_1 \cdots x_{n-1})x_n + (-1)^{n-1} x_1 \cdots x_{n-1}\Delta(x_n)$. But\\ now $(-1)^{n-1} = (-1)^{n+1}$. Meanwhile, we can apply an inductive hypothesis to\\ $\Delta(x_1 \cdots x_{n-1})$. $\blacksquare$\retTwo
-\end{myIndent}
-
-\ul{Lemma 3.6:} Suppose $A$ is generated as a unital $R$-algebra by its homogeneous elements\\ of degree $1$, and let $\Delta, \Delta^\prime: A \to A$ be antiderivations. Then $\Delta \circ \Delta = 0$ and\\ $\Delta \circ \Delta^\prime = -\Delta^\prime \circ \Delta$. Also, if $\Delta|_{A_1} = \Delta^\prime|_{A_1}$ then $\Delta = \Delta^\prime$ on $A$.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	Suppose $u = x_1 \cdots x_n$ where each $x_i \in A_1$. Like in the proof of lemma 3.4, we\\ know that $\Delta(x_i)$ and $\Delta^\prime(x_i)$ are in the center of $A$ for each $i$. Also, we know that\\ $\Delta^\prime(\Delta(x_i)) = \Delta(\Delta^\prime(x_i)) = \Delta(\Delta(x_i)) = 0$ for each $i$.\retTwo
-
-	Now $\Delta(u) = \sum\limits_{i=1}^n (-1)^{i + 1}\Delta(x_i) x_1 \cdots \widehat{x_i} \cdots x_n$. In turn:
-
-	{\centering\begin{tabular}{l}
-		$\Delta(\Delta(u)) = \sum\limits_{i=1}^n (-1)^{i+1}(0 + (-1)^0 \Delta(x_i)\Delta(x_1 \cdots \widehat{x_i} \cdots x_n))$\\ [12pt]
-		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
-		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$
-	\end{tabular}\newpage\par}
-
-	Yet now by changing the order of summation we get that:
-	
-	{\centering\begin{tabular}{l}
-		$\sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
-		$\phantom{aaaaaaaaaaa} = \sum\limits_{j=1}^{n-1}\sum\limits_{i = j + 1}^n \Delta(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$.
-	\end{tabular}\retTwo\par}
-
-	Hence:
-	
-	{\centering\begin{tabular}{l}
-		$\Delta(\Delta(u)) = \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \left((-1)^{j + i + 1} + (-1)^{j + i}\right) \cdot \Delta(x_i)\Delta(x_j) x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n = 0$.
-	\end{tabular}\retTwo\par}
-
-	Also we know $\Delta(\Delta(1_A)) \in A_{-2} = \{0\}$. Therefore, we can conclude that $\Delta \circ \Delta$ maps a set generating $A$ as an $R$-module to $0$. As a result, $\Delta \circ \Delta = 0$ on all of $A$.\retTwo
-
-	Next note by similar reasoning as before that:
-
-	{\centering\begin{tabular}{l}
-		$\Delta^\prime(\Delta(u)) = \sum\limits_{i=1}^n (-1)^{i+1}(0 + (-1)^0 \Delta(x_i)\Delta^\prime(x_1 \cdots \widehat{x_i} \cdots x_n))$\\ [12pt]
-		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=2}^n \sum\limits_{j=1}^{i - 1} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_j} \cdots \widehat{x_i} \cdots x_n$\\
-		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\ [12pt]
-		$\phantom{\Delta(\Delta(u))} = \sum\limits_{i=1}^{n-1} \sum\limits_{j=i+1}^{n} \Delta^\prime(x_i)\Delta(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\
-		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.
-	\end{tabular}\retTwo\par}
-
-	Meanwhile we can swap $\Delta$ and $\Delta^\prime$ in the above equation in order to get that:
-
-	{\centering\begin{tabular}{l}
-		$\Delta(\Delta^\prime(u)) = \sum\limits_{i=1}^{n-1} \sum\limits_{j=i+1}^{n} \Delta(x_i)\Delta^\prime(x_j) (-1)^{j + i} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$\\
-		$\phantom{aaaaaaaaaaaaaaaaaaaaa} + \sum\limits_{i=1}^{n-1}\sum\limits_{j=i+1}^{n} \Delta^\prime(x_i)\Delta(x_j) (-1)^{j + i + 1} x_1 \cdots \widehat{x_i} \cdots \widehat{x_j} \cdots x_n$.
-	\end{tabular}\retTwo\par}
-
-	And thus it's clear that $\Delta^\prime(\Delta(u)) = \Delta(\Delta^\prime(u))$. Also note that $\Delta^\prime(\Delta(1_A)) = \Delta(\Delta^\prime(1_A))$. Thus, we've shown that $\Delta^\prime \circ \Delta = \Delta \circ \Delta^\prime$ on a set generating $A$ as an $R$-module. As a result, $\Delta^\prime \circ \Delta = \Delta \circ \Delta^\prime$ on all of $A$.\retTwo
-
-	Finally, note that trivially $\Delta(1_A) = 0 = \Delta^\prime(1_A)$. Also if $\Delta|_{A_1} = \Delta^\prime|_{A_1}$ then we can conclude $\Delta(u) = \Delta^\prime(u)$ whenever $u$ is a product of homogeneous elements of degree $1$. Yet now we've shown that $\Delta = \Delta^\prime$ on a set generating $A$ as an $R$-module. So, $\Delta = \Delta^\prime$ on all of $A$. $\blacksquare$\retTwo 
-\end{myIndent}
-
-\hTwo Derivations will be more important in the theory of symmetric algebras. So, I will\\ undoubtedly talk about them again some time in the future. As for right now, I'm\\ going to go more into depth on antiderivations on the exterior algebra of an $R$-module.\newpage
-
-To start off, suppose $M$ is any $R$-module and let $\End_R(M)$ denote the set of $R$-module homomorphisms from $M$ to $M$. This is easily checked to be an $R$-module when we define scalar multiplication and addition of homomorphisms by:
-
-{\centering $(cf)(m) \coloneqq f(cm)$ and $(f + g)(m) \coloneqq f(m) + g(m)$.\retTwo\par}
-
-More abstractly though, we can also define multiplication in $\End_R(M)$ via homomorphism composition. And this then turns $\End_R(M)$ into an $R$-algebra which is also unital with the multiplicative identity $\myId_M$.\retTwo
-
-Clearly the set $\mathcal{A}$ of antiderivations on $\bigwedge M$ is an $R$-submodule of $\End_R(\bigwedge M)$. But also note that after identifying $\Lambda^0 M$ with $R$ and $\Lambda^1 M$ with $M$ in the standard ways, then we can say for any $\Delta \in \mathcal{A}$ that it having degree $-1$ means that $\Delta|_{\Lambda^1 M} \in M^*$
-\begin{myIndent}\myComment
-	Here $M^*$ denotes the dual space of $M$ (i.e. the set of all $R$-module homomorphisms from $M$ to $R$). This is also an $R$-module homomorphism when equipped with pointwise addition and scalar multiplication.\retTwo
-\end{myIndent}
-
-Thus, we have an $R$-module homomorphism $\mathcal{A} \to M^*$ such that $\Delta \mapsto \Delta|_{\Lambda^1 M}$.\retTwo
-
-\exTwo\ul{Theorem 5.10:} The priorly described homomorphism is a bijection.
-\begin{myIndent}\exThreeP
-	Proof:\\
-	To start off, lemma 3.6 plus the fact that $\bigwedge M$ is generated as a unital $R$-algebra by $\Lambda^1 M$ guarentees that the priorly defined homomorphism is an injection. So, we only need to prove surjectivity now. In other words, given any $R$-module homomorphism $f: M \to R$ we need to provide an antiderivation $\Delta \in \mathcal{A}$ such that $\Delta|_{\Lambda^1 M} = f$.\retTwo
-
-	For all $k \geq 1$ let us consider the map $g_k : \prod_{i=1}^k M \to \Lambda^{k-1} M$ given by:
-
-	{\centering $g_k(m_1, \ldots, m_k) = \sum\limits_{i=1}^k (-1)^{i + 1} f(m_i) m_1 \wedge \cdots \wedge \widehat{m_i} \wedge \cdots \wedge m_k$ \retTwo\par}
-
+	Also note that $f_{n+2}(\df a) = \df(f_{n+1}(a)) = \df^2 b = 0 = f_{n+2}(0)$. Yet since $f_{n+2}$ is injective, this proves that $\df a = 0$. So, $[a]$ is a well-defined element of $H^{n+1}(A^*)$.
 	\begin{myIndent}\exPPP
-		The fact that $g_k$ is multilinear is hopefully obvious from the fact that it is a sum of multilinear maps. What's less obvious though is that $g_k$ is alternating. To prove that, it suffices to show for any $1 \leq i < k$ that if $m_i = m_{i+1}$ then $g_k(m_1, \ldots, m_k) = 0$. Fortunately, this is easy.\retTwo
-
-		Since $m_i \wedge m_i = 0$ in $\bigwedge M$, we can automatically see that:
-		
-		{\centering$(-1)^{j+1} f(m_j) m_1 \wedge \cdots \wedge \widehat{m_j} \wedge \cdots \wedge m_k = 0$ if $j \neq i$ or $j \neq i + 1$.\retTwo\par}
-
-		In turn, we have that:
-		
-		{\centering\begin{tabular}{l}$g_k(m_1, \ldots, m_k) = \left((-1)^{i+1} + (-1)^{i + 2}\right) \cdot f(m_i)m_1 \wedge \cdots \wedge m_i \wedge m_{i+2} \wedge \cdots \wedge m_k$.\end{tabular}\retTwo\par}
-		
-		And since $(-1)^{i+1} + (-1)^{i + 2} = 0$, we are done.\retTwo
+		(I wrote out the diagram chase on the beginning of the next page.)\retTwo
 	\end{myIndent}
 
-	By the universal property of the $k$th exterior power of $M$, we can thus conclude that there is a unique $R$-module homomorphism $\Delta_k: \Lambda^{k} M \to \Lambda^{k-1} M \subseteq \bigwedge M$ such that:
+	How do we know though that $[a]$ is uniquely determined? Suppose $a_1, a_2 \in A^{n+1}$ and $b_1, b_2 \in B^n$ satisfy that $f_{n+1}(a_i) = \df b_i$ and $g_n(b_i) = c$ for both $i$. Then we know that $g_n(b_1 - b_2) = c - c  = 0$. Hence by exactness, there exists $\widetilde{a} \in A^{n}$ such that $f_n(\widetilde{a}) = b_1 - b_2$. And now $f_{n+1}(\df \widetilde{a}) = \df (f_n(\widetilde{a})) = \df (b_1 - b_2) = \df b_1 - \df b_2 = f_{n+1}(a_1 - a_2)$. Since $f_{n+1}$ is injective, we can conclude that $a_1 - a_2  = \df \widetilde{a}$. So, $[a_1] = [a_2]$.
+	\begin{myIndent}\exPPP
+		(This diagram chase is also on the next page.)\newpage
+	\end{myIndent}
 
-	{\centering $\Delta_k(m_1 \wedge \cdots \wedge m_k) = \sum\limits_{i=1}^k (-1)^{i + 1} f(m_i) m_1 \wedge \cdots \wedge \widehat{m_i} \wedge \cdots \wedge m_k$.\retTwo\par}
+	\mySepFour
+	% https://q.uiver.app/#q=WzAsMjIsWzAsMiwiXFx7MFxcfSJdLFsxLDIsIkFee24rMX0iXSxbMywyLCJCXntuKzF9Il0sWzUsMiwiQ157bisxfSJdLFs2LDIsIlxcezBcXH0iXSxbNSwxLCJDXntufSJdLFszLDEsIkJee259Il0sWzEsMSwiQV57bn0iXSxbMCwxLCJcXHswXFx9Il0sWzYsMSwiXFx7MFxcfSJdLFsxLDAsIlxcdmRvdHMiXSxbNSwwLCJcXHZkb3RzIl0sWzMsMCwiXFx2ZG90cyJdLFsxLDMsIkFee24rMn0iXSxbMywzLCJCXntuKzJ9Il0sWzUsMywiQ157bisyfSJdLFs2LDMsIlxcezBcXH0iXSxbMCwzLCJcXHswXFx9Il0sWzEsNCwiXFx2ZG90cyJdLFszLDQsIlxcdmRvdHMiXSxbNSw0LCJcXHZkb3RzIl0sWzIsNF0sWzAsMV0sWzEsMiwiZl97bisxfSIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzIsMywiZ197bisxfSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFszLDRdLFs4LDddLFs3LDYsImZfbiIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzYsNSwiZ19uIiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzUsOV0sWzEwLDddLFsxMiw2XSxbMTEsNV0sWzYsMl0sWzUsM10sWzMsMTVdLFsyLDE0XSxbMSwxM10sWzEyLDExLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTMsMTQsImZfe24rMn0iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQsMTYsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxNCwxNSwiZ197bisyfSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFsxNywxM10sWzE1LDIwXSxbMTQsMTldLFsxMywxOF0sWzE1LDE2XSxbNywxXSxbMTksMjAsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxOCwxOSwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzE4LDIxLCIwIiwxLHsiY29sb3VyIjpbMzU5LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzM1OSwxMDAsNjAsMV1dLFsyOCwyNCwiIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzI4LDM4LCIiLDIseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjQsNDEsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyMywzOSwiIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM5LDQ5LCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDEsNDgsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFszNCw1MSwiYyIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbNTMsMzUsIlxcZGYgYyA9IDAiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMjM3LDEwMCw2MCwxXV0sWzUxLDMzLCJcXGV4aXN0cyBiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFs1MywzNiwiXFxkZiBiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFs1NCwzNywiXFxleGlzdHMgYSIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFszNTksMTAwLDYwLDFdXSxbNDUsNTUsIlxcZGYgYSIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlszNTksMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMzU5LDEwMCw2MCwxXV0sWzU2LDQ0LCJcXGRmXjIgKGIpID0gMCIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFszNTksMTAwLDYwLDFdXSxbNTcsNTgsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs1OSw1NywiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzYwLDU4LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MzB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNTksNjAsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2MSw2MCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzYyLDYzLCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMzU5LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNjEsNjIsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlszNTksMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2MCw2MywiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzUwLDYzLCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMzU5LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XV0=
+	\[\begin{tikzcd}
+		& \vdots && \vdots && \vdots & \\
+		{\{0\}} & {A^{n}} && {B^{n}} && {C^{n}} & {\{0\}} \\
+		{\{0\}} & {A^{n+1}} && {B^{n+1}} && {C^{n+1}} & {\{0\}} \\
+		{\{0\}} & {A^{n+2}} && {B^{n+2}} && {C^{n+2}} & {\{0\}} \\
+		& \vdots & {} & \vdots && \vdots
+		\arrow[from=1-2, to=2-2]
+		\arrow[""{name=0, anchor=center, inner sep=0}, draw=none, from=1-4, to=1-6]
+		\arrow[from=1-4, to=2-4]
+		\arrow[from=1-6, to=2-6]
+		\arrow[from=2-1, to=2-2]
+		\arrow["{f_n}", hook, from=2-2, to=2-4]
+		\arrow[from=2-2, to=3-2]
+		\arrow[""{name=1, anchor=center, inner sep=0}, "{g_n}", two heads, from=2-4, to=2-6]
+		\arrow[""{name=2, anchor=center, inner sep=0}, from=2-4, to=3-4]
+		\arrow[from=2-6, to=2-7]
+		\arrow[""{name=3, anchor=center, inner sep=0}, from=2-6, to=3-6]
+		\arrow[from=3-1, to=3-2]
+		\arrow[""{name=4, anchor=center, inner sep=0}, "{f_{n+1}}", hook, from=3-2, to=3-4]
+		\arrow[""{name=5, anchor=center, inner sep=0}, from=3-2, to=4-2]
+		\arrow[""{name=6, anchor=center, inner sep=0}, "{g_{n+1}}", two heads, from=3-4, to=3-6]
+		\arrow[""{name=7, anchor=center, inner sep=0}, from=3-4, to=4-4]
+		\arrow[from=3-6, to=3-7]
+		\arrow[""{name=8, anchor=center, inner sep=0}, from=3-6, to=4-6]
+		\arrow[draw=none, from=3-7, to=4-7]
+		\arrow[from=4-1, to=4-2]
+		\arrow[""{name=9, anchor=center, inner sep=0}, "{f_{n+2}}", hook, no head, from=4-2, to=4-4]
+		\arrow[""{name=10, anchor=center, inner sep=0}, from=4-2, to=5-2]
+		\arrow[""{name=11, anchor=center, inner sep=0}, "{g_{n+2}}", two heads, from=4-4, to=4-6]
+		\arrow[""{name=12, anchor=center, inner sep=0}, from=4-4, to=5-4]
+		\arrow[from=4-6, to=4-7]
+		\arrow[from=4-6, to=5-6]
+		\arrow[""{name=13, anchor=center, inner sep=0}, "0"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=5-2, to=5-3]
+		\arrow[""{name=14, anchor=center, inner sep=0}, draw=none, from=5-2, to=5-4]
+		\arrow[""{name=15, anchor=center, inner sep=0}, draw=none, from=5-4, to=5-6]
+		\arrow[draw=none, from=1, to=0]
+		\arrow[""{name=16, anchor=center, inner sep=0}, draw=none, from=1, to=6]
+		\arrow[""{name=17, anchor=center, inner sep=0}, draw=none, from=4, to=9]
+		\arrow[""{name=18, anchor=center, inner sep=0}, draw=none, from=6, to=11]
+		\arrow[""{name=19, anchor=center, inner sep=0}, draw=none, from=9, to=14]
+		\arrow[""{name=20, anchor=center, inner sep=0}, draw=none, from=11, to=15]
+		\arrow[""{name=21, anchor=center, inner sep=0}, "{\exists b}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=16, to=2]
+		\arrow[""{name=22, anchor=center, inner sep=0}, "c"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=3, to=16]
+		\arrow[""{name=23, anchor=center, inner sep=0}, "{\exists a}"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=17, to=5]
+		\arrow[""{name=24, anchor=center, inner sep=0}, "{\df b}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=18, to=7]
+		\arrow[""{name=25, anchor=center, inner sep=0}, "{\df c = 0}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=18, to=8]
+		\arrow[""{name=26, anchor=center, inner sep=0}, "{\df a}"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=10, to=19]
+		\arrow[""{name=27, anchor=center, inner sep=0}, "{\df^2 (b) = 0}"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=20, to=12]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=21, to=22]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=21, to=24]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=22, to=25]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=23, to=24]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=23, to=26]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.7}, maps to, from=24, to=25]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=24, to=27]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=26, to=27]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=13, to=27]
+	\end{tikzcd}\]
+	\mySepFour
+	% https://q.uiver.app/#q=WzAsMTcsWzAsMiwiXFx7MFxcfSJdLFsxLDIsIkFee24rMX0iXSxbMywyLCJCXntuKzF9Il0sWzUsMiwiQ157bisxfSJdLFs2LDIsIlxcezBcXH0iXSxbNSwxLCJDXntufSJdLFszLDEsIkJee259Il0sWzEsMSwiQV57bn0iXSxbMCwxLCJcXHswXFx9Il0sWzYsMSwiXFx7MFxcfSJdLFsxLDAsIlxcdmRvdHMiXSxbNSwwLCJcXHZkb3RzIl0sWzMsMCwiXFx2ZG90cyJdLFsxLDMsIlxcdmRvdHMiXSxbMywzLCJcXHZkb3RzIl0sWzUsMywiXFx2ZG90cyJdLFsyLDNdLFswLDFdLFsxLDIsImZfe24rMX0iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFsyLDMsImdfe24rMX0iLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMyw0XSxbOCw3XSxbNyw2LCJmX24iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFs2LDUsImdfbiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs1LDldLFsxMCw3XSxbMTIsNl0sWzExLDVdLFs2LDJdLFs1LDNdLFsxMiwxMSwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsMV0sWzksNCwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMTNdLFsyLDE0XSxbMywxNV0sWzE0LDE1LCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTMsMTYsImFfMSAtIGFfMiIsMSx7ImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbMjMsMTksIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyMywzMCwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzMyLDI5LCJjIC0gYyA9IDAiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MywiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFsxOCwyMiwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzE5LDM2LCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTgsMTYsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFszOCwyOCwiYl8xIC0gYl8yIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFs0MSwzMSwiXFxleGlzdHMgXFx3aWRldGlsZGV7YX0iLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlszNTksMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMzU5LDEwMCw2MCwxXV0sWzM0LDQyLCJcXGRmIGJfMSAtIFxcZGYgYl8yIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFs0MywzMywiXFxkZiBcXHdpZGV0aWxkZXthfSIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFszNTksMTAwLDYwLDFdXSxbNDQsNDAsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjozMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs0NSw0NCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzM1OSwxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzQ1LDQ3LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMzU5LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNDcsNDYsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjozMH0sImxldmVsIjoxLCJjb2xvdXIiOlszNTksMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFszNyw0NiwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjMwfSwibGV2ZWwiOjEsImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzQ0LDQ2LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XV0=
+	\[\begin{tikzcd}
+		& \vdots && \vdots && \vdots & \\
+		{\{0\}} & {A^{n}} && {B^{n}} && {C^{n}} & {\{0\}} \\
+		{\{0\}} & {A^{n+1}} && {B^{n+1}} && {C^{n+1}} & {\{0\}} \\
+		& \vdots & {} & \vdots && \vdots
+		\arrow[from=1-2, to=2-2]
+		\arrow[""{name=0, anchor=center, inner sep=0}, draw=none, from=1-4, to=1-6]
+		\arrow[from=1-4, to=2-4]
+		\arrow[from=1-6, to=2-6]
+		\arrow[from=2-1, to=2-2]
+		\arrow[""{name=1, anchor=center, inner sep=0}, "{f_n}", hook, from=2-2, to=2-4]
+		\arrow[""{name=2, anchor=center, inner sep=0}, from=2-2, to=3-2]
+		\arrow[""{name=3, anchor=center, inner sep=0}, "{g_n}", two heads, from=2-4, to=2-6]
+		\arrow[""{name=4, anchor=center, inner sep=0}, from=2-4, to=3-4]
+		\arrow[from=2-6, to=2-7]
+		\arrow[""{name=5, anchor=center, inner sep=0}, from=2-6, to=3-6]
+		\arrow[""{name=6, anchor=center, inner sep=0}, draw=none, from=2-7, to=3-7]
+		\arrow[from=3-1, to=3-2]
+		\arrow[""{name=7, anchor=center, inner sep=0}, "{f_{n+1}}", hook, from=3-2, to=3-4]
+		\arrow[""{name=8, anchor=center, inner sep=0}, from=3-2, to=4-2]
+		\arrow[""{name=9, anchor=center, inner sep=0}, "{g_{n+1}}", two heads, from=3-4, to=3-6]
+		\arrow[""{name=10, anchor=center, inner sep=0}, from=3-4, to=4-4]
+		\arrow[from=3-6, to=3-7]
+		\arrow[from=3-6, to=4-6]
+		\arrow[""{name=11, anchor=center, inner sep=0}, "{a_1 - a_2}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=4-2, to=4-3]
+		\arrow[""{name=12, anchor=center, inner sep=0}, draw=none, from=4-4, to=4-6]
+		\arrow[draw=none, from=3, to=0]
+		\arrow[""{name=13, anchor=center, inner sep=0}, draw=none, from=3, to=9]
+		\arrow[""{name=14, anchor=center, inner sep=0}, "{c - c = 0}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=6, to=5]
+		\arrow[""{name=15, anchor=center, inner sep=0}, draw=none, from=7, to=1]
+		\arrow[""{name=16, anchor=center, inner sep=0}, draw=none, from=7, to=4-3]
+		\arrow[""{name=17, anchor=center, inner sep=0}, draw=none, from=9, to=12]
+		\arrow[""{name=18, anchor=center, inner sep=0}, "{b_1 - b_2}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=13, to=4]
+		\arrow[""{name=19, anchor=center, inner sep=0}, "{\exists \widetilde{a}}"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=15, to=2]
+		\arrow[""{name=20, anchor=center, inner sep=0}, "{\df \widetilde{a}}"{description}, color={rgb,255:red,255;green,51;blue,54}, draw=none, from=16, to=8]
+		\arrow[""{name=21, anchor=center, inner sep=0}, "{\df b_1 - \df b_2}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=10, to=17]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=18, to=14]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=18, to=21]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=19, to=18]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=19, to=20]
+		\arrow[color={rgb,255:red,255;green,51;blue,54}, between={0.2}{0.8}, maps to, from=20, to=21]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=11, to=21]
+	\end{tikzcd}\]
+	\mySepFour 
 
-	Note that $\Delta_1 = f$. Also we set $\Delta_k : \Lambda^k M \to \Lambda^{k-1} M \subseteq \bigwedge M$ to be the zero map whenever $k \leq 0$. Then by the universal property of direct sums of $R$-modules, we can\newpage conclude that there is a unique $R$-module homomorphism $\Delta: \bigwedge M \to \bigwedge M$ such that $\Delta|_{\Lambda^k M} = \Delta_k$ for all $k \in \mathbb{Z}$. And clearly $\Delta$ is of degree $-1$.\retTwo
+	With that, we have constructed a well-defined function $\widehat{\delta}: C^n \cap \ker(\df) \to H^{n+1}(A^*)$. It's straightforward to see that $\widehat{\delta}$ is $R$-linear. After all, suppose $c_1, c_2 \in C^n \cap \ker(\df)$. Then let $a_1, a_2 \in A^{n+1}$ and $b_1, b_2 \in B^n$ satisfy that $f_{n+1}(a_i) = \df b_i$ and $g_n(b_i) = c_i$ for all $i$.\retTwo
 
-	All we need to show now is that if $\alpha \in \Lambda^k M$ and $\beta \in \bigwedge M$ then:
+	If $r_1, r_2 \in R$ then we know that $g_n(r_1 b_1 + r_2 b_2) = r_1 g_n(b_1) + r_2 g_n(b_2) = r_1 c_1 + r_2 c_2$.\\ Similarly, $f_{n+1}(r_1 a_1 + r_2 a_2) = r_1 f_{n+1}(a_1) + r_2 f_{n+1}(a_2) = r_1 \df b_1 + r_2 \df b_2 = \df(r_1 b_1 + r_2 b_2)$. So, we can conclude that $\widehat{\delta}(r_1 c_1 + r_2 c_2) = [r_1 a_1 + r_2 a_2] = r_1\widehat{\delta}(c_1) + r_2\widehat{\delta}(c_2)$.\retTwo
+
+	I also claim that $\myIm(\df) \cap C^{n} \subseteq \ker(\widehat{\delta})$. To see why, suppose $c \in C^n$ satisfies that there exists $\widetilde{c} \in C^{n-1}$ with $\df \widetilde{c} = c$. Since $g_{n-1}$ is surjective, we then know that there exists $\widetilde{b} \in B^{n-1}$ with $g_{n-1}(\widetilde{b}) = \widetilde{c}$. And now $\df \widetilde{b} \in B^n$ satisfies that $g_n(\df \widetilde{b}) = c$. Yet also note that $\df(\df \widetilde{b}) = 0 = f_{n+1}(0)$. So, we've shown that $\widehat{\delta}(c) = [0]$.
+	\begin{myIndent}\exPPP
+		(For the sake of time I'll skip drawing this diagram chase.)\retTwo
+	\end{myIndent}
+
+	Thus, we have now shown that we can quotient out $\myIm(\df) \subseteq C^n$ in order to get a well-defined map $\delta: H^n(C^*) \to H^{n+1}(A^*)$.\newpage
+
+	\ul{Step 3:} We want to show that $H^n(B^*) \xrightarrow{g_*} H^n(C^*) \xrightarrow{\delta} H^{n+1}(A^*)$ is exact.\retTwo
 	
-	{\centering$\Delta(\alpha \wedge \beta) = \Delta(\alpha) \wedge \beta + (-1)^k \alpha \wedge \Delta(\beta)$.\retTwo\par}
+	Fortunately, suppose $[b] \in H^n(B^*)$ and let $c = g_n(b)$. That way $g_*([b]) = [c]$.  Yet also note that $\df b = 0 = f_{n+1}(0)$. So, $\delta([c]) = [0]$. And this proves that $\myIm(g_*) \subseteq \ker(\delta)$.
+	\begin{myIndent}\exPPP
+		(This diagram chase was incredibly uninvolved so I won't write it out.)\retTwo
+	\end{myIndent}
 
-	Fortunately, we can write $\beta = \sum_{m=0}^\infty \beta_m$ where each $\beta_m \in \Lambda^m M$. Then as $\Delta$ is linear and by invoking the distributive property of algebras, we get that:
-	\begin{itemize}
-		\item $\Delta(\alpha \wedge\beta) = \sum_{m = 0}^\infty \Delta(\alpha \wedge \beta_m)$,
-		\item $\Delta(\alpha) \wedge \beta + (-1)^k \alpha \wedge \Delta(\beta) = \sum_{m = 0}^\infty \Delta(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta(\beta_m)$.\retTwo
-	\end{itemize}
+	Meanwhile, suppose $[c] \in \ker(\delta)$. Then we know there exists $\widetilde{a} \in A^{n}$ and $b \in B^n$ with $g_n(b) = c$ and $f_{n+1}(\df \widetilde{a}) = \df b$. Also note by exactness that $g_n(f_n(\widetilde{a})) = 0$.
+	% https://q.uiver.app/#q=WzAsMTYsWzAsMiwiXFx7MFxcfSJdLFsxLDIsIkFee24rMX0iXSxbMywyLCJCXntuKzF9Il0sWzUsMiwiQ157bisxfSJdLFs2LDIsIlxcezBcXH0iXSxbNSwxLCJDXntufSJdLFszLDEsIkJee259Il0sWzEsMSwiQV57bn0iXSxbMCwxLCJcXHswXFx9Il0sWzYsMSwiXFx7MFxcfSJdLFsxLDAsIlxcdmRvdHMiXSxbNSwwLCJcXHZkb3RzIl0sWzMsMCwiXFx2ZG90cyJdLFsxLDMsIlxcdmRvdHMiXSxbMywzLCJcXHZkb3RzIl0sWzUsMywiXFx2ZG90cyJdLFswLDFdLFsxLDIsImZfe24rMX0iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFsyLDMsImdfe24rMX0iLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMyw0XSxbOCw3XSxbNyw2LCJmX24iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFs2LDUsImdfbiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs1LDldLFsxMCw3XSxbMTIsNl0sWzExLDVdLFs2LDJdLFs1LDNdLFsxMiwxMSwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsMV0sWzksNCwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMTNdLFsyLDE0XSxbMywxNV0sWzEzLDE0LCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTQsMTUsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxMCwxMiwiIiwyLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzIyLDE4LCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjIsMjksIiIsMix7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxNywyMSwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzE4LDM2LCIiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTcsMzUsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyMSwzNywiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM4LDI3LCJcXGV4aXN0cyBiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFszOCwyOCwiYyIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbMzMsNDEsIlxcZGYgYiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbMzIsNDIsIlxcZGYgXFx3aWRldGlsZGV7YX0iLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fSxbMjM3LDEwMCw2MCwxXV0sWzQzLDI0LCJcXGV4aXN0cyBcXHdpZGV0aWxkZXthfSIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbMzksMjUsImZfbihcXHdpZGV0aWxkZXthfSkiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX0sWzIzNywxMDAsNjAsMV1dLFszOSwyNiwiMCIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19LFsyMzcsMTAwLDYwLDFdXSxbNDQsNDUsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs0NCw0NiwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjEsImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzQ3LDQ2LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbNDgsNDcsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoxMCwidGFyZ2V0IjoxMH0sImxldmVsIjoxLCJjb2xvdXIiOlsyMzcsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs0OCw0OSwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjEwLCJ0YXJnZXQiOjEwfSwibGV2ZWwiOjEsImNvbG91ciI6WzIzNywxMDAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzQ5LDUwLCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MzAsInRhcmdldCI6MjB9LCJsZXZlbCI6MSwiY29sb3VyIjpbMjM3LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XV0=
+	\[\begin{tikzcd}
+		& \vdots && \vdots && \vdots & \\
+		{\{0\}} & {A^{n}} && {B^{n}} && {C^{n}} & {\{0\}} \\
+		{\{0\}} & {A^{n+1}} && {B^{n+1}} && {C^{n+1}} & {\{0\}} \\
+		& \vdots && \vdots && \vdots
+		\arrow[""{name=0, anchor=center, inner sep=0}, draw=none, from=1-2, to=1-4]
+		\arrow[""{name=1, anchor=center, inner sep=0}, from=1-2, to=2-2]
+		\arrow[""{name=2, anchor=center, inner sep=0}, draw=none, from=1-4, to=1-6]
+		\arrow[""{name=3, anchor=center, inner sep=0}, from=1-4, to=2-4]
+		\arrow[""{name=4, anchor=center, inner sep=0}, from=1-6, to=2-6]
+		\arrow[from=2-1, to=2-2]
+		\arrow[""{name=5, anchor=center, inner sep=0}, "{f_n}", hook, from=2-2, to=2-4]
+		\arrow[from=2-2, to=3-2]
+		\arrow[""{name=6, anchor=center, inner sep=0}, "{g_n}", two heads, from=2-4, to=2-6]
+		\arrow[""{name=7, anchor=center, inner sep=0}, from=2-4, to=3-4]
+		\arrow[from=2-6, to=2-7]
+		\arrow[""{name=8, anchor=center, inner sep=0}, from=2-6, to=3-6]
+		\arrow[draw=none, from=2-7, to=3-7]
+		\arrow[from=3-1, to=3-2]
+		\arrow[""{name=9, anchor=center, inner sep=0}, "{f_{n+1}}", hook, from=3-2, to=3-4]
+		\arrow[""{name=10, anchor=center, inner sep=0}, from=3-2, to=4-2]
+		\arrow[""{name=11, anchor=center, inner sep=0}, "{g_{n+1}}", two heads, from=3-4, to=3-6]
+		\arrow[""{name=12, anchor=center, inner sep=0}, from=3-4, to=4-4]
+		\arrow[from=3-6, to=3-7]
+		\arrow[from=3-6, to=4-6]
+		\arrow[""{name=13, anchor=center, inner sep=0}, draw=none, from=4-2, to=4-4]
+		\arrow[""{name=14, anchor=center, inner sep=0}, draw=none, from=4-4, to=4-6]
+		\arrow[""{name=15, anchor=center, inner sep=0}, draw=none, from=5, to=0]
+		\arrow[""{name=16, anchor=center, inner sep=0}, draw=none, from=6, to=2]
+		\arrow[""{name=17, anchor=center, inner sep=0}, draw=none, from=6, to=11]
+		\arrow[draw=none, from=9, to=5]
+		\arrow[""{name=18, anchor=center, inner sep=0}, draw=none, from=9, to=13]
+		\arrow[""{name=19, anchor=center, inner sep=0}, draw=none, from=11, to=14]
+		\arrow[""{name=20, anchor=center, inner sep=0}, "{\exists \widetilde{a}}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=15, to=1]
+		\arrow[""{name=21, anchor=center, inner sep=0}, "{f_n(\widetilde{a})}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=16, to=3]
+		\arrow[""{name=22, anchor=center, inner sep=0}, "0"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=16, to=4]
+		\arrow[""{name=23, anchor=center, inner sep=0}, "{\exists b}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=17, to=7]
+		\arrow[""{name=24, anchor=center, inner sep=0}, "c"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=17, to=8]
+		\arrow[""{name=25, anchor=center, inner sep=0}, "{\df \widetilde{a}}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=10, to=18]
+		\arrow[""{name=26, anchor=center, inner sep=0}, "{\df b}"{description}, color={rgb,255:red,51;green,61;blue,255}, draw=none, from=12, to=19]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.1}{0.9}, maps to, from=20, to=21]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.1}{0.9}, maps to, from=20, to=25]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.3}{0.8}, maps to, from=21, to=22]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=23, to=24]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=23, to=26]
+		\arrow[color={rgb,255:red,51;green,61;blue,255}, between={0.2}{0.8}, maps to, from=25, to=26]
+	\end{tikzcd}\]
 
-	So, it suffices to prove that $\Delta_{k + m}(\alpha 
-	\wedge \beta_m) = \Delta_k(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta_m(\beta_m)$ where $\alpha \in \Lambda^k M$ and $\beta \in \Lambda^m M$\retTwo
-
-	By using another two linearity and distributive property arguments, we can further assume\\ without loss of generality that $\alpha = x_1 \wedge \cdots \wedge x_k$ and $\beta_m = y_1 \wedge \cdots \wedge y_m$ where each\\ $x_i$ and $y_j$ is homogeneous of degree $1$. But then:
+	It follows that $g_n(b - f_n(\widetilde{a})) = c - 0$. Yet also note that:
 	
-	{\centering\begin{tabular}{l}
-		$\Delta_{k + m}(\alpha \wedge \beta_m) = \sum_{i=1}^k (-1)^{i + 1}f(x_i) x_1 \wedge \cdots \wedge \widehat{x_i} \wedge \cdots \wedge x_k \wedge y_1 \wedge \cdots \wedge y_m$.\\ [4pt]
-		$\phantom{\Delta_{k + m}(\alpha \wedge \beta_m) aaaaaaa} + \sum_{j=1}^m (-1)^{k + j + 1}f(y_j) x_1 \wedge \cdots \wedge x_k \wedge y_1 \wedge \cdots  \widehat{y_j} \wedge \cdots \wedge y_m$\\ [8pt]
-		$\phantom{\Delta_{k + m}(\alpha \wedge \beta_m)} = \Delta_k(\alpha) \wedge \beta_m + (-1)^k \alpha \wedge \Delta_m(\beta_m)$. $\blacksquare$
-	\end{tabular}\retTwo\par}
+	{\centering$\df(b - f_n(\widetilde{a})) = \df b - \df(f_n(\widetilde(a))) = \df b - f_{n+1}(\df \widetilde{a}) = \df b - \df b = 0$.\retTwo\par}
+
+	So, $[b - f_n(\widetilde{a})] \in H^n(B^*)$ and satisfies that $g_*([b - f_n(\widetilde{a})]) = [c]$. This proves that\\ $\ker(\delta) \subseteq \myIm(g_*)$.\retTwo
+
+	\ul{Step 4:} Finally, we want to show that $H^n(C^*) \xrightarrow{\delta} H^{n+1}(A^*) \xrightarrow{f_*} H^{n+1}(B^*)$ is exact.\retTwo
+
+	To prove this, first suppose $[c] \in H^n(C^*)$. Then there exists $b \in B^n$ and $a \in A^{n+1}$ such that $\delta([c]) = [a]$, $f_{n+1}(a) = \df b$ for some $b$ satisfying that $g_n(b) = c$. Yet we thus know that $f_*(\delta([c])) = f_*([a]) = [f_{n+1}(a)] = [\df b] = [0]$. So, $\myIm(\delta) \subseteq \ker(f_*)$.
+	\begin{myIndent}\exPPP
+		(I'm not writing out either of the diagram chases for step 4\dots)\retTwo
+	\end{myIndent}
+
+	Conversely, suppose $[a] \in \ker(f_*)$. Then we know there exists $b \in B^n$ such that\\ $f_{n+1}(a) = \df b$. And then we just set $c \coloneqq g_n(b)$. Note that by exactness:
+	
+	{\centering$\df c = \df(g_n(b)) = g_{n+1}(\df b) = g_{n+1}(f_{n+1}(a)) = 0$.\retTwo\par}
+
+	So, $[c] \in H^n(C^*)$. Also, we have that $\delta([c]) = [a]$. And this proves that $\ker(f_*) \subseteq \myIm(\delta)$. $\blacksquare$\retTwo
 \end{myIndent}
 
-\hTwo Interpreting the prior result another way, we have a well-defined $R$-module\\ homomorphism $M^* \to \End_R(\bigwedge M)$ sending each $R$-module homomorphism\\ $f: M \to R$ to the unique antiderivation $\Delta_f$ on $\bigwedge M$ extending $f$.\retTwo
+\hTwo We call the $\delta$ the \udefine{connecting homomorphisms}.\retTwo
 
-Because $\Delta_f \circ \Delta_f = 0$ in $\End_R(\bigwedge M)$ for all $f \in M^*$, there exists a unique unital  $R$-algebra homomorphism $\Gamma: \bigwedge M^* \to \End_R(\bigwedge M)$ such that $\Gamma(f) = \Delta_f$ for all $f \in M^*$. In particular, we have that $\Gamma(f_1 \wedge f_2 \wedge \cdots \wedge f_k) = \Delta_{f_1} \circ \Delta_{f_2} \circ \cdots \circ \Delta_{f_k}$.\retTwo 
+\mySepTwo 
+
+The next results I want to prove are a generalization of the short five lemma.\newpage
+
+\exTwo\ul{The $4$ Lemma:}
+\begin{enumerate}
+	\item[(a)] Suppose we have a commuting diagram of $R$-modules and $R$-module homomorphisms:
+	% https://q.uiver.app/#q=WzAsOCxbMCwwLCJBIl0sWzEsMCwiQiJdLFsyLDAsIkMiXSxbMywwLCJEIl0sWzAsMSwiQV5cXHByaW1lIl0sWzEsMSwiQl5cXHByaW1lIl0sWzIsMSwiQ15cXHByaW1lIl0sWzMsMSwiRF5cXHByaW1lIl0sWzAsNCwiXFxhbHBoYSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFsxLDUsIlxcYmV0YSIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzIsNiwiXFxnYW1tYSJdLFszLDcsIlxcZGVsdGEiLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFswLDEsImYiXSxbMSwyLCJnIl0sWzIsMywiaCJdLFs0LDUsInIiLDJdLFs1LDYsInMiLDJdLFs2LDcsInQiLDJdXQ==
+	\[\begin{tikzcd}
+		A & B & C & D \\
+		{A^\prime} & {B^\prime} & {C^\prime} & {D^\prime}
+		\arrow["f", from=1-1, to=1-2]
+		\arrow["\alpha", two heads, from=1-1, to=2-1]
+		\arrow["g", from=1-2, to=1-3]
+		\arrow["\beta", hook, from=1-2, to=2-2]
+		\arrow["h", from=1-3, to=1-4]
+		\arrow["\gamma", from=1-3, to=2-3]
+		\arrow["\delta", hook, from=1-4, to=2-4]
+		\arrow["r"', from=2-1, to=2-2]
+		\arrow["s"', from=2-2, to=2-3]
+		\arrow["t"', from=2-3, to=2-4]
+	\end{tikzcd}\]
+	such that the rows are exact, $\alpha$ is surjective, and $\beta$ and $\delta$ are injective. Then $\gamma$ is\\ injective.
+	\begin{myIndent}\exThreeP
+		Proof:\\
+		Consider any $c \in C$ such that $\gamma(c) = 0$. Then:
+		
+		{\centering$\delta(h(c)) = t(\gamma(c)) = t(0) = 0 = \delta(0)$.\\ [4pt]\par}
+		
+		And since $\delta$ is injective, this proves that $h(c) = 0$. So, $c \in \ker(h)$.\retTwo
+
+		By exactness, we thus know there exists $b \in B$ such that $g(b) = c$. Yet also note that $s(\beta(b)) = \gamma(g(b)) = \gamma(c) = 0$. So, we know that $\beta(b) \in \ker(s)$. And by exactness, we know there exists $a^\prime \in A^\prime$ such that $r(a^\prime) = \beta(b)$.\retTwo
+		
+		Since $\alpha$ is surjective though, we can find some $a \in A$ with $\alpha(a) = a^\prime$. Also note\\ that $\beta(f(a)) = r(\alpha(a)) = r(a^\prime) = \beta(b)$. Since $\beta$ is injective, we thus know that\\ $f(a) = b$. So, $b \in \myIm(f) = \ker(g)$ and $c = g(b) = 0$. This proves that $\gamma$ has a trivial kernel and so $\gamma$ is injective.
+		\begin{myIndent}\exPPP
+			Due to lack of time I'm not drawing out this diagram chase.\retTwo
+		\end{myIndent}
+	\end{myIndent}
+
+	\item[(b)] Suppose we have a commuting diagram of $R$-modules and $R$-module homomorphisms:
+	
+	% https://q.uiver.app/#q=WzAsOCxbMCwwLCJCIl0sWzEsMCwiQyJdLFsyLDAsIkQiXSxbMCwxLCJCXlxccHJpbWUiXSxbMSwxLCJDXlxccHJpbWUiXSxbMiwxLCJEXlxccHJpbWUiXSxbMywwLCJFIl0sWzMsMSwiRV5cXHByaW1lIl0sWzAsMywiXFxiZXRhIiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzEsNCwiXFxnYW1tYSJdLFsyLDUsIlxcZGVsdGEiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMCwxLCJnIl0sWzEsMiwiaCJdLFszLDQsInMiLDJdLFs0LDUsInQiLDJdLFs2LDcsIlxcZXBzaWxvbiIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzUsNywidSIsMl0sWzIsNiwiaiJdXQ==
+	\[\begin{tikzcd}
+		B & C & D & E \\
+		{B^\prime} & {C^\prime} & {D^\prime} & {E^\prime}
+		\arrow["g", from=1-1, to=1-2]
+		\arrow["\beta", two heads, from=1-1, to=2-1]
+		\arrow["h", from=1-2, to=1-3]
+		\arrow["\gamma", from=1-2, to=2-2]
+		\arrow["j", from=1-3, to=1-4]
+		\arrow["\delta", two heads, from=1-3, to=2-3]
+		\arrow["\epsilon", hook, from=1-4, to=2-4]
+		\arrow["s"', from=2-1, to=2-2]
+		\arrow["t"', from=2-2, to=2-3]
+		\arrow["u"', from=2-3, to=2-4]
+	\end{tikzcd}\]
+
+	such that the rows are exact, $\epsilon$ is injective, and $\beta$ and $\delta$ are surjective. Then $\gamma$ is\\ surjective.
+	\begin{myIndent}\exThreeP
+		Proof:\\
+		Consider any $c^\prime \in C^\prime$. Then as $\delta$ is surjective, we know there exists $d \in D$ such that $\delta(d) = t(c^\prime)$. Furthermore, note by exactness that:
+
+		{\centering $\epsilon(j(d)) = u(\delta(d)) = u(t(c^\prime)) = 0 = \epsilon(0)$.\\ [4pt]\par}
+
+		Since $\epsilon$ is injective, this implies that $j(d) = 0$. So, we've proven that $d \in \ker(j)$. By exactness there exists $c \in C$ such that $h(c) = d$.\retTwo
+
+		Now consider the element $\widetilde{c} \coloneqq c^\prime - \gamma(c) \in C^\prime$. Importantly, we know that:
+
+		{\centering $t(c^\prime - \gamma(c)) = t(c^\prime) - t(\gamma(c)) = t(c^\prime) - \delta(h(c)) = t(c^\prime) - \delta(d) = t(c^\prime) - t(c^\prime) = 0$.\newpage\par}
+
+		Therefore, by exactness, there exists $\widetilde{b} \in B^\prime$ such that $s(\widetilde{b}) = \widetilde{c}$. Yet as $\beta$ is\\ surjective, we also know there exists $b \in B$ such that $\beta(b) = \widetilde{b}$. And now note:
+
+		{\centering $\gamma(g(b)) = s(\beta(b)) = s(\widetilde{\beta}) = \widetilde{c} = c^\prime - \gamma(c)$. \retTwo\par}
+
+		In turn, $\gamma(g(b) + c) = c^\prime - \gamma(c) + \gamma(c) = c^\prime$. So, we've proven that $c^\prime \in \myIm(\gamma)$. And since $c^\prime$ was arbitrary, this proves that $\gamma$ is surjective. $\blacksquare$
+		\begin{myIndent}\exPPP
+			Again, due to lack of time I won't draw out the diagram chase.\retTwo
+		\end{myIndent}
+	\end{myIndent}
+\end{enumerate}
+
+\ul{Corollary (The $5$ Lemma):} Suppose we have a commuting diagram of $R$-modules and\\ $R$-module homomorphisms:
+
+% https://q.uiver.app/#q=WzAsMTAsWzEsMCwiQiJdLFsyLDAsIkMiXSxbMywwLCJEIl0sWzEsMSwiQl5cXHByaW1lIl0sWzIsMSwiQ15cXHByaW1lIl0sWzMsMSwiRF5cXHByaW1lIl0sWzQsMCwiRSJdLFs0LDEsIkVeXFxwcmltZSJdLFswLDAsIkEiXSxbMCwxLCJBXlxccHJpbWUiXSxbMCwzLCJcXGJldGEiXSxbMSw0LCJcXGdhbW1hIl0sWzIsNSwiXFxkZWx0YSJdLFswLDEsImciXSxbMSwyLCJoIl0sWzMsNCwicyIsMl0sWzQsNSwidCIsMl0sWzYsNywiXFxlcHNpbG9uIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbNSw3LCJ1IiwyXSxbMiw2LCJqIl0sWzgsOSwiXFxhbHBoYSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs4LDAsImYiXSxbOSwzLCJyIiwyXSxbMCwzLCJcXHNpbSIsMyx7Im9mZnNldCI6MSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzIsNSwiXFxzaW0iLDMseyJvZmZzZXQiOjEsInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dXQ==
+\[\begin{tikzcd}
+	A & B & C & D & E \\
+	{A^\prime} & {B^\prime} & {C^\prime} & {D^\prime} & {E^\prime}
+	\arrow["f", from=1-1, to=1-2]
+	\arrow["\alpha", two heads, from=1-1, to=2-1]
+	\arrow["g", from=1-2, to=1-3]
+	\arrow["\beta", from=1-2, to=2-2]
+	\arrow["\sim"{marking, allow upside down}, shift right, draw=none, from=1-2, to=2-2]
+	\arrow["h", from=1-3, to=1-4]
+	\arrow["\gamma", from=1-3, to=2-3]
+	\arrow["j", from=1-4, to=1-5]
+	\arrow["\delta", from=1-4, to=2-4]
+	\arrow["\sim"{marking, allow upside down}, shift right, draw=none, from=1-4, to=2-4]
+	\arrow["\epsilon", hook, from=1-5, to=2-5]
+	\arrow["r"', from=2-1, to=2-2]
+	\arrow["s"', from=2-2, to=2-3]
+	\arrow["t"', from=2-3, to=2-4]
+	\arrow["u"', from=2-4, to=2-5]
+\end{tikzcd}\]
+
+such that the rows are exact, $\alpha$ is surjective, $\beta$ and $\delta$ are bijective, and $\epsilon$ is injective. Then $\gamma$ is bijective.
+
+\hTwo\mySepTwo
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+I also want to talk about a few operations on complexes.
+\begin{itemize}
+	\item Suppose $A^*$ and $B^*$ are two complexes of $R$-modules. Then we can define another chain\\ $(A \oplus B)^*$ as follows:
+	\begin{myIndent}\pracTwo
+		Set $(A \oplus B)^n \coloneqq A^n \oplus B^n$ for all $n \in \mathbb{Z}$. Then for every $n$ define\\ $\df: A^n \oplus B^n \to A^{n+1} \oplus B^{n+1}$ by $\df(a, b) = (\df a, \df b)$.\retTwo
+
+		It's immediate that $(A \oplus B)^*$ equipped with the maps $\df$ define a complex.\\ After all, $\df^2(a, b) = (\df^2 a, \df^2 b) = 0$.\retTwo
+	\end{myIndent}
+
+	Also, we can easily see that $H^n((A \oplus B)^*) \cong H^n(A^*) \oplus H^n(B^*)$ via the map sending $(a, b) + \df(A \oplus B)^{n-1}$ to $(a + \df A^{n-1}, b + \df B^{n-1})$.
+	\begin{myIndent}\pracTwo
+		After all, if $Z^n((A \oplus B)^*)$, $Z^n(A^*)$, and $Z^n(B^*)$ denote the kernels of $\df$ on $A^n \oplus B^n$, $A^n$, and $B^n$ respectively, then we know that $Z^n((A \oplus B)^*) = Z^n(A^*) \oplus Z^n(B^*)$. (Literally the sets are equal).
+
+		Similarly, $\df(A \oplus B)^{n-1} = \df(A^{n-1} \oplus B^{n-1})$ and the latter is easily seen to equal $\df A^{n-1} \oplus \df B^{n-1}$.\retTwo
+
+		Now just use the fact that:
+		
+		{\centering$H^n((A \oplus B)^*) = \frac{Z^n(A^*) \oplus Z^n(B^*)}{\df A^{n-1} \oplus \df B^{n-1}} \cong \frac{Z^n(A^*)}{\df A^{n-1}} \oplus \frac{Z^n(B^*)}{\df B^{n-1}} = H^n(A^*) \oplus H^n(B^*)$.\retTwo\par}
+	\end{myIndent}
+
+	\item Next suppose we have a complex of $R$-modules: $$A^* = \{\begin{tikzcd}
+		\cdots & {A^{-1} } & {A^0} & {A^1} & {A^2} & \cdots
+		\arrow["d", from=1-1, to=1-2]
+		\arrow["d", from=1-2, to=1-3]
+		\arrow["d", from=1-3, to=1-4]
+		\arrow["d", from=1-4, to=1-5]
+		\arrow["d", from=1-5, to=1-6]
+	\end{tikzcd}\}$$\newpage
+	Sometimes we want to reverse the arrows in our complex. The way that we can do this is by taking the dual of all the $A^n$ and also taking the adjoint map of all the $\df$s. In other words, let us define a complex: $$B_* = % https://q.uiver.app/#q=WzAsNixbMCwwLCJcXGNkb3RzIl0sWzEsMCwiQl97LTF9Il0sWzIsMCwiQl8wIl0sWzMsMCwiQl97MX0iXSxbNCwwLCJCXzIiXSxbNSwwLCJcXGNkb3RzIl0sWzUsNCwiXFxkZl5cXGRhZyIsMl0sWzQsMywiXFxkZl5cXGRhZyIsMl0sWzMsMiwiXFxkZl5cXGRhZyIsMl0sWzIsMSwiXFxkZl5cXGRhZyIsMl0sWzEsMCwiXFxkZl5cXGRhZyIsMl1d
+	\{\begin{tikzcd}
+		\cdots & {B_{-1}} & {B_0} & {B_{1}} & {B_2} & \cdots
+		\arrow["{\df^\dag}"', from=1-2, to=1-1]
+		\arrow["{\df^\dag}"', from=1-3, to=1-2]
+		\arrow["{\df^\dag}"', from=1-4, to=1-3]
+		\arrow["{\df^\dag}"', from=1-5, to=1-4]
+		\arrow["{\df^\dag}"', from=1-6, to=1-5]
+	\end{tikzcd}\}$$
+	where $B_n = \Hom(A^n, R)$ and $(\df^\dag f)(a) \coloneqq f(\df a)$ for all $f \in B_n$ and $a \in A_{n-1}$. We call $B_*$ the dual chain of $A^*$.
+
+	\begin{myIndent}\pracTwo
+		Note that $((\df^{\dag})^2f)(a) = (\df^\dag f)(\df a) = f(\df^2 a) = f(0) = 0$ for all $a \in A_{n-2}$ and $f \in B_n$. Hence, we still have that $B_*$ is a chain complex.\retTwo
+	\end{myIndent}
+
+	\myComment This construction is helpful because various constructions are most naturally expressed as having the arrows going in descending order or in ascending order. So when we want to study the relation between two constructions with arrows in opposite directions, we often want to dualize one of them.\retTwo
+
+	Typically, if the arrows are going in descending order we call our complex a \udefine{chain} and we call the quotient $\frac{\ker(\df)}{\myIm(\df)}$ a "homology" module. Meanwhile, if the arrows are going in ascending order then we call our complex a \udefine{cochain} and call the quotient $\frac{\ker(\df)}{\myIm(\df)}$ a "cohomology module". That is the distinction between homology and cohomology.\retTwo 
+\end{itemize}
+
+\hTwo\mySepTwo
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Anyways my algebra break is over and now we are going to go back to calculus.\retTwo
+
+For this section, suppose $M$ is a $C^r$ manifold (where $r \geq 0)$ and $\mathcalli{D}$ is an open subset of\\ $\mathbb{R} \times M$. We'll let $M_t \coloneqq \{p \in M : (t, m) \in \mathcalli{D}\}$. Also suppose $E \to M$ is a $C^r$ vector bundle. (If $r = 0$ then still assume $E$ is a topological manifold).
+\begin{myIndent}\myComment
+	Actually, frick. I just realized any vector bundle over a locally Euclidean space is still\\ locally Euclidean. Similarly, any vector bundle over a Hausdorff space is also Hausdorff.\\ Finally, if $M$ is second countable then we can cover $E \to M$ with countably many local\\ trivializations. And then the domain of each local trivialization is clearly second countable. So, $E$ is second countable.\retTwo
+	
+	All of this is to say that any vector bundle over a topological manifold is automatically\\ a topological manifold.\retTwo
+\end{myIndent}
+
+\exTwo\ul{Lemma:} Suppose $g: \mathcalli{D} \to E$ is a function such that for all $t \in \mathbb{R}$ we have that\\ $g_t(m) \coloneqq g(t, m)$ defines a rough section of $E$ over $M_t$. Next suppose $(\sigma_1, \ldots, \sigma_n)$\\ is a $C^r$ local frame over an open set $U \subseteq M$ and $(a, b) \times U \subseteq \mathcalli{D}$. Then $g$ is a\\ $C^r$ map over $(a, b) \times U$ if and only if the unique functions $A_i:(a, b) \times U \to \mathbb{R}$\\ such that $\theta(t, p) = \sum_{i=1}^n A_i(t, p)\sigma_i(p)$ for all $t \in (a, b)$ and $p \in U$ are all $C^r$. 
+\begin{myIndent}\exThreeP
+	Proof:\\
+	We can define a local trivialization $\Phi$ associated to the frame $(\sigma_1, \ldots, \sigma_n)$. And then we have that $g$ is a $C^r$ map on $(a, b) \times U$ iff $(\Phi \circ g)(t, p) = (p, (A_1(t, p), \ldots, A_n(t, p)))$ is a $C^r$ map. The latter happens though iff all the $A_i$ are $C^r$ maps. $\blacksquare$\newpage
+\end{myIndent}
+
+\hTwo We want to define differentiation and integration with respect to $t$. Fortunately, this is straightforward to do.\retTwo
+
+Suppose that $g: \mathcalli{D} \to E$ is a $C^k$ map (where $1 \leq k \leq r$). Also suppose that $(a, b) \subseteq \mathbb{R}$ and $V \subseteq M$ is an open set such that $(a, b) \times V \subseteq \mathcalli{D}$. Then for any $t_0 \in (a, b)$ we define $\left.\frac{\df}{\df t}\right|_{t = t_0} g$ on $V$ to be the rough section such that if $(\sigma_1, \ldots, \sigma_n)$ is a $C^r$ frame for $E$ over an open set $U \subseteq V$ and if we write $g(t, p) = \sum_{i=1}^n A_i(t, p)\sigma_i(p)$, then:
+
+{\centering$\left(\left.\frac{\df}{\df t}\right|_{t = t_0} g\right)(p) \coloneqq \sum\limits_{i=1}^n \left(\left.\frac{\df}{\df t}\right|_{t = t_0} A_i(\cdot, p)\right)\sigma_i(p)$ for all $p \in U$\retTwo\par}
+
+\begin{myIndent}\pracTwo
+	We need to show this definition is coordinate independent. So suppose $(\eta_1, \ldots, \eta_n)$ is\\ another $C^r$ frame for $E$ over an open set $V$. Then we can write:
+	
+	{\centering$\theta(t, m) = \sum_{i=1}^n B_i(t, p)\sigma_i(p)$ for all $t \in (a, b)$ and $p \in V$.\retTwo\par}
+	
+	And now I need to show that for all $p \in U \cap V$ we have that:
+
+	{\centering $\sum_{i=1}^n \left(\left.\frac{\df}{\df t}\right|_{t = t_0} A_i(\cdot, p)\right)\sigma_i(p) = \sum_{i=1}^n \left(\left.\frac{\df}{\df t}\right|_{t = t_0} B_i(\cdot, p)\right)\eta_i(p)$ \retTwo\par}
+
+	Yet note that there is some transition map $\tau: U \cap V \to \GL_n(\mathbb{R})$ such that\\ $\sum_{i=1}^n c_i \sigma_i(p) = \sum_{i=1}^n d_i \eta_i(p)$ iff $\tau(p)|c_1, \ldots, c_n{\rangle} = |d_1, \ldots, d_n{\rangle}$. So in particular\\ we have that:
+	
+	{\centering$\tau(p) |A_1(t, p), \ldots, A_n(t, p){\rangle} = |B_1(t, p), \ldots, B_n(t, p){\rangle}$\retTwo\par}
+
+	But now when we differentiate both sides with respect to $t$, because $\tau$ only takes $p$ as an argument, the derivative passes through our matrix and we are left with:
+	
+	{\centering$\tau(p) |\frac{\partial A_1}{\partial t}(t, p), \ldots, \frac{\partial A_n}{\partial t}(t, p){\rangle} = |\frac{\partial B_1}{\partial t}(t, p), \ldots, \frac{\partial B_n}{\partial t}(t, p){\rangle}$\retTwo\par}
+
+	This shows what we wanted. $\blacksquare$\retTwo
+\end{myIndent}
+
+Clearly we can patch together a unique function $\frac{\df}{\df t}g: \mathcalli{D} \to E$ given by\\ $(\frac{\df}{\df t}g)(t_0, p) = \left(\left.\frac{\df}{\df t}\right|_{t = t_0} g\right)(p)$. Also note that this is clearly a $C^{k-1}$ section of $E$.\retTwo
+
+Similarly, if $[a, b] \times M \subseteq \mathcalli{D}$ and $g: \mathcalli{D} \to E$ is a $C^k$ map (where $0 \leq k \leq r$), then we define $\left(\int_a^b g\right)(p)$ to be the rough section over $M$ such that if $(\sigma_1, \ldots, \sigma_n)$ is a $C^r$ frame for $E$ over an open set $U$ and if we write $g(t, p) = \sum_{i=1}^n A_i(t, p)\sigma_i(p)$, then:
+
+{\centering $\left(\int_a^b g(t, p)\df t\right)(p) \coloneqq \sum\limits_{i=1}^n \left(\int_a^b A_i(t, p)\df t\right)\sigma_i(p)$.\retTwo\par}
+
+\begin{myIndent}\pracTwo
+	We can prove by analogous reasoning as before that this definition is independent of\\ coordinates. Also, by shrinking $U$ so that there are smooth coordinates on $U$, we can easily see that $\int_a^b A_i(t, p)\df t$ is a $C^k$ map on $U$.\retTwo
+\end{myIndent}
+
+Also based on these two definitions, its now obvious that the fundamental theorem of calculus generalizes to our new setting. In other words, if $g: \mathcalli{D} \to E$ is a $C^1$ map and $[a, b] \times M \subseteq \mathcalli{D}$ then $\left(\int_a^b \left(\frac{\df}{\df t}g\right)\df t\right)(p)  = g(b, p)- g(a, p)$.\newpage
+
+One other relevant note is that if $g_1, g_2 : \mathcalli{D} \to E$ are both $C^1$ maps and $c_1, c_2 \in \mathbb{R}$, then letting $a, b$ be as before we have that:
+\begin{itemize}
+	\item $\frac{\df}{\df t}(c_1g_1 + c_2g_2)(t, p) = c_1\frac{\df}{\df t}g(t, p) + c_2\frac{\df}{\df t}g_2(t, p)$
+	\item $\int_a^b (c_1g_1 + c_2g_2) \df t = c_1 \int_a^b g_1\df t + c_2\int_a^b g_2 \df t$.
+\end{itemize}
+
+\mySepTwo 
+
+Next, we consider the special case that $M$ is a $C^\infty$ manifold and our vector bundle is\\ specifically $\Lambda^k T^* M$ (where $k \geq 0$). Then suppose $\mathcalli{D} \subseteq \mathbb{R} \times M$ is an open set and\\ $g: \mathcalli{D} \to \Lambda^k T^*M$ is a $C^\infty$ map such that $g_t: M_t \to \Lambda^k T^*M$ given by $g_t(p) \coloneqq g(t, p)$ is\\ a $k$-form.\retTwo
+
+We define $(\df g)(t, p) \coloneqq (\df g_t)(p)$.
+\begin{myIndent}\pracTwo
+	Note that if $(U, \varphi = (x_1, \ldots, x_n))$ is a smooth chart on $M$ and $(a, b) \times U \subseteq \mathcalli{D}$ then we can write:
+
+	{\centering $g(t, x) = \sum_I \omega_I(t, x)\df x^I$  on $(a, b) \times U$.\retTwo\par}
+
+	And now $(\df g)(t, x) = \sum_{I} \df (\omega(t, \cdot)) \wedge \df x^I = \sum_I \sum_{k=1}^n \frac{\partial}{\partial x_k}\omega(t, x)\df x_k \wedge \df x^I$.
+
+	This shows that $\df g$ is a $C^\infty$ function.\retTwo
+\end{myIndent}
+
+\exTwo\ul{Lemma:} Suppose $[a, b] \times M \subseteq \mathcalli{D}$. Then $\int_a^b (\df g) \df t = \df \int_a^b g\df t$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Since everything is defined pointwise with respect to $p$, we can without loss of generality assume $M$ has smooth coordinates $x_1, \ldots, x_n$.\retTwo
+
+	Now write $g(t, x) = \sum_I \omega_I(t, x)\df x^I$. Then:
+	
+	{\centering$\int_a^b (\df g)\df t = \sum\limits_I \sum\limits_{k=1}^n \left(\int_a^b \frac{\partial \omega_I}{\partial x_k}(t, p)\df t\right) \df x_k \wedge \df x^I$.\retTwo\par}
+
+	Meanwhile:
+	
+	{\centering$\df \int_a^b g\df t = \sum_I \df\left(\int_a^b \omega_I(t, p)\df t\right) \wedge \df x^I = \sum_I \sum\limits_{k=1}^n \left(\frac{\partial}{\partial x_k}\int_a^b \omega_I(t, p)\df t\right) \df x_k \wedge \df x^I$.\retTwo\par}
+
+	Since we are integrating over a compact interval, we then have no issue applying Leibniz rule to get that:
+
+	{\centering $\df \int_a^b g\df t = \sum\limits_I \sum\limits_{k=1}^n \left(\int_a^b \frac{\partial \omega_I}{\partial x_k}(t, p)\df t\right) \df x_k \wedge \df x^I$. $\blacksquare$\retTwo\par}
+\end{myIndent}
+
+\hTwo\mySepTwo 
+
+One more claim I make is as follows.
+\begin{myIndent}\myComment
+	(Also this reasoning will work if $M$ is merely assumed to be a $C^r$ manifold).\retTwo
+\end{myIndent}
+
+Suppose $M$ has no boundary and $\theta: \mathcalli{D} \to M$ is the flow of a  vector field $X \in \mathcalli{X}(M)$. Then given a $k$-form $\omega \in \Omega^k(M)$ define $g: \mathcalli{D} \to \Lambda^k(M)$ by $g(t, m) \coloneqq (\theta_t^* \omega)_p$. I claim that $g$ is a $C^{r-1}$ map.
+\begin{myIndent}\pracTwo
+	Why?\\
+	Given any $(t_0, p) \in \mathcalli{D}$ it suffices to prove that $g$ is smooth on an open set\\ $(t_0 - \varepsilon, t_0 + \varepsilon) \times U_0$ where $U_0 \subseteq M$ is an open set containing $p$.\newpage
+
+	Fortunately, we can choose a smooth chart $(U, \psi = (y_1, \ldots, y_n))$ containing $\theta_{t_0}(p)$.\\ Then, as $\theta$ is continuous, we can pick $\varepsilon > 0$ and an open set $U_0 \subseteq M$ such that\\ $\theta((t_0-\varepsilon, t_0 + \varepsilon) \times U_0) \subseteq U$. And by shrinking $U_0$, we can also assume that there\\ are smooth coordinates $x_1, \ldots, x_n$ on $U_0$.\retTwo
+
+	Now to finish off, we just apply slightly modified reasoning as in the proof lemma 12.30 on \inLinkRap{Lemma 12.30 page 1348}{page 1348} to prove the component functions of $g$ on $(t_0 - \varepsilon, t_0 + \varepsilon) \times U_0$ with respect to the sections given by $\df x^I$ are smooth. So, $g$ is smooth on $(t_0 - \varepsilon, t_0 + \varepsilon) \times U_0$ by a lemma three pages ago. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo Also, it's easy to see that $\left.\frac{\df}{\df t}\right|_{t = 0} (\theta_t^* \omega) = \mathscr{L}_X \omega$.\retTwo
 
 \mySepTwo
 
-\dispDate{11/8/2026}
+We're now ready to prove the Poincaré lemma for de Rham cohomology.\retTwo
 
-Today I shall start going over ways of constructing alternating (covariant) tensor fields.\\ So let $M$ be a $C^r$ manifold (where $r \geq 0$) and let $E \to M$ be a $C^r$ vector bundle.\retTwo
-
-Given any integer $k \geq 1$ we let $\Sigma_k$ be the $k$th symmetric group and we consider the\\ unique group action $\Sigma_k \curvearrowright T^k E^*$ via vector bundle isomorphisms satisfying for every\\ $f_1, \ldots, f_k \in E_p^*$ and $\sigma \in \Sigma_k$ that $\sigma \cdot (f_1 \otimes \cdots \otimes f_k) = f_{\sigma^{-1}(1)} \otimes \cdots \otimes f_{\sigma^{-1}(k)}$. Then\\ we define the surjective vector bundle homomorphism $g_-: T^k E^* \to \Lambda^k E^* \subseteq T^k E^*$ by:
-
-{\centering$g_-(\alpha) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k}\sgn(\sigma) \sigma \cdot \alpha$.\retTwo\par}
-
-\begin{myIndent}\myComment
-	(All of this was covered on \inLinkRap{Page 1270 reference}{pages 1270-1274}. Also, I won't rename $g_-$ even for different values of $k$.)\newpage
-\end{myIndent}
-
-Given any open set $U$ we shall let:
-\begin{itemize}
-	\item $\mathcal{T}_E^k(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $T^k E^*$,
-	\item $\Omega^k_E(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $\Lambda^k E^*$,
-	\item $\mathcalli{X}_E(U)$ denote the $C^r(U, \mathbb{R})$-module of $C^r$ sections of $E$.\retTwo
-\end{itemize}
-
-\mySepThree
-
-\blab{Definition 1:} Suppose $A \in \mathcal{T}^{k_1}_E(U)$ and $B \in \mathcal{T}^{k_2}_E(U)$. Then we define their \udefine{tensor product} $A \otimes B: U \to T^{k_1 + k_2} E^*$ by:
-
-{\centering $(A \otimes B)(p)(v_1, \ldots, v_{k_1}, u_1, \ldots, u_{k_2}) = (A(p))(v_1, \ldots, v_{k_1}) \cdot (B(p))(u_1, \ldots, u_{k_2})$.\retTwo\par}
-
-\begin{myIndent}\pracTwo
-	Note that upon viewing $(E_p^*)^{\otimes k_1}$ and $(E_p^*)^{\otimes k_2}$ as vector subspaces of the tensor algebra $T(E_p^*)$, then we can see that the definition of $A \otimes B$ is equivalent to just pointwise taking the products of $A(p)$ and $B(p)$ in $T(E_p^*)$. (See the lemma on \inLinkRap{page 1265 reference}{page 1265}.)\retTwo
-\end{myIndent}
-
-\exTwo\ul{Lemma:} If $A \in \mathcal{T}^{k_1}_E(U)$ and $B \in \mathcal{T}^{k_2}_E(U)$ then $A \otimes B \in \mathcal{T}^{k_1 + k_2}_E(U)$.
+\exTwo\ul{Key Lemma:} Let $M$ be a smooth manifold (without a boundary) and let $X$ be a smooth vector field. Let $\theta: \mathcalli{D} \to M$ be the flow of $X$ and suppose that $\{t_0\} \times M \subseteq \mathcalli{D}$. Then $\left.\frac{\df}{\df t}\right|_{t = t_0} \theta_t^*\omega = \theta_{t_0}^*(\mathscr{L}_X \omega)$ for all $\omega \in \Omega^k(M)$.
 \begin{myIndent}\exThreeP
-	The only nontrivial part is showing that $A \otimes B$ is a $C^r$ map. Fortunately, because of\\ proposition 12.19 on \inLinkRap{Proposition 12.19 page 1266}{pages 1266-1267}, we have an easy way to show that $A \otimes B$ is\\ a $C^r$ map.\retTwo
+	Proof:\\
+	We can apply the group action properties of $\theta$ plus the fact that $(F^* \circ G^*) \omega = (G \circ F)^*\omega$ for all smooth functions $F$ and $G$ in order to get that:
 
-	Let $\sigma_1, \ldots, \sigma_{k_1}, \eta_1, \ldots, \eta_{k_2}$ be any sections in $\mathcalli{X}_E(U)$. Then we have that:
+	{\centering \begin{tabular}{l}
+		$\left.\frac{\df}{\df t}\right|_{t = t_0} \theta_t^* \omega = \left.\frac{\df}{\df t}\right|_{t = t_0} (\theta_{t_0} \circ \theta_{t - t_0})^* \omega =  \left.\frac{\df}{\df t}\right|_{t = t_0} \theta_{t - t_0}^* (\theta_{t_0}^*\omega) = \left.\frac{\df}{\df s}\right|_{s = 0} \theta_{s}^* (\theta_{t_0}^*\omega) = \mathscr{L}_X(\theta_{t_0}^*\omega)$
+	\end{tabular} \retTwo\par}
 
-	{\centering $(A \otimes B)(\sigma_1, \ldots, \sigma_{k_1}, \eta_1, \ldots, \eta_{k_2})(p) = A(\sigma_1, \ldots, \sigma_{k_1})(p) \cdot B(\eta_1, \ldots, \eta_{k_2})(p)$ \retTwo\par}
+	Now what remains to show is that $\theta_{t_0}^*(\mathscr{L}_X \omega) = \mathscr{L}_X(\theta_{t_0}^* \omega)$. Fortunately, we know from earlier that $\mathscr{L}_X \omega = (\df \circ \iota_X)\omega + (\iota_X \circ \df)\omega$. Also, we know that $\theta_{t_0}^* \circ \df = \df \circ \theta_{t_0}^*$. So, if we can show that $(\theta_{t_0}^* \circ \iota_X)\omega = (\iota_X \circ \theta_{t_0}^*)\omega$ then we will be done.\retTwo
+	\begin{myIndent}\exPPP
+		Consider any $p \in M$ and $v_2, \ldots, v_{k} \in T_p M$. Then we can evaluate that:
+		\begin{itemize}
+			\item $(\iota_X \circ \theta_{t_0}^*)\omega(v_2, \ldots, v_k) = \omega_{\theta_{t_0}(p)}(\df(\theta_{t_0})_p X_p,\phantom{.} \df(\theta_{t_0})_p v_2, \ldots, \df(\theta_{t_0})_p v_k)$,
+			\item $(\theta_{t_0}^* \circ \iota_X)\omega(v_2, \ldots, v_k) = \omega_{\theta_{t_0}(p)}(X_{\theta_{t_0}(p)}, \phantom{.} \df(\theta_{t_0})_p v_2, \ldots, \df(\theta_{t_0})_p v_k)$.\retTwo
+		\end{itemize}
 
-	Since both $A$ and $B$ are $C^r$ maps though, we know that $A(\sigma_1, \ldots, \sigma_{k_1})$ is a $C^r$ map and $B(\eta_1, \ldots, \eta_{k_2})$ is a $C^r$ map. Also, products of $C^r$ maps into $\mathbb{R}$ are still $C^r$ maps. Hence, we are done. $\blacksquare$\retTwo
+		So, to prove the equality we want, we just need to confirm that $\df(\theta_{t_0})_p X_p = X_{\theta_{t_0}(p)}$. Fortunately, given any $C^1$ function $f: M \to \mathbb{R}$, we have that:
+
+		{\centering $(\df(\theta_{t_0})_p X_p)(f) = X_p(f \circ \theta_{t_0}) = (\theta^{(p)})^\prime(0)(f \circ \theta_{t_0}) = \left.\frac{\df}{\df t}\right|_{t = 0} (f \circ \theta_{t_0} \circ \theta^{(p)})(t)$ \retTwo\par}
+
+		Next note that:
+		
+		{\centering\begin{tabular}{l}$\theta_{t_0} \circ \theta^{(p)}(t) = \theta(t_0, \theta(t, p)) = \theta(t_0 + t, p) = \theta(t, \theta(t_0, p)) = \theta^{(\theta_{t_0}(p))}(t)$\end{tabular}\retTwo\par}
+
+		So, we've shown that:
+
+		{\centering $(\df(\theta_{t_0})_p X_p)(f) = \left.\frac{\df}{\df t}\right|_{t = 0} (f \circ \theta^{(\theta_{t_0}(p))})(t) = (\theta^{(\theta_{t_0}(p))})^\prime(0) f = X_{\theta_{t_0}(p)} f$ \retTwo\par}
+
+		And thus we are done. \exThreeP $\blacksquare$\retTwo
+	\end{myIndent}
 \end{myIndent}
 
-\hTwo Also note that for any $A, B, C \in \mathcal{T}^{k_1}_E(U)$ as well as any $f, g \in C^r(U, \mathbb{R})$, we have that:
-\begin{itemize}
-	\item $(A \otimes B) \otimes C = A \otimes (B \otimes C)$,
-	\item $A \otimes (B + C) = (A \otimes B) + (A \otimes C)$,
-	\item $(A + B) \otimes C = (A \otimes C) + (B \otimes C)$,
-	\item $f(A \otimes B) = (fA) \otimes B = A \otimes (fB)$.
-	
-	\begin{myIndent}\pracTwo
-		We can prove these facts by just looking pointwise and using the fact that all of our operations are within some larger unital $\mathbb{R}$-algebra. Alternatively, we can observe that these clearly holds pointwise when viewing $A(p)$, $B(p)$, and $C(p)$ as multilinear maps.
-	\end{myIndent}
-\end{itemize}
+\ul{Corollary:} Let $M$ be a smooth manifold (without a boundary) and let $X$ be a smooth vector field. Let $\theta: \mathcalli{D} \to M$ be the flow of $X$ and suppose $(-\infty, 0] \times M \subseteq \mathcalli{D}$. Then $\mathscr{L}_X \omega \equiv 0$ if and only if for all $t \in (-\infty , 0]$ we have that $\theta_t^* \omega = \omega$.\newpage
+\begin{myIndent}\exThreeP
+	$(\Longleftarrow)$\\
+	Since $\frac{1}{t}(\theta_t^* \omega - \omega) \equiv 0$ for all $t < 0$ and the left hand limit of this will equal the two-sided limit in the definition of $\mathscr{L}_X \omega$ on \inLinkRap{Lemma 12.30 page 1348}{page 1348} at all $p$ since it exists, we can conclude that $\mathscr{L}_X \omega = \lim\limits_{t \to 0}\frac{(\theta_t^* \omega)_p - \omega_p}{t} = 0$.\retTwo
 
-\mySepThree
+	$(\Longrightarrow)$\\
+	By our key lemma, if $\mathscr{L}_X \omega = 0$ then we know that $\left.\frac{\df}{\df t}\right|_{t = t_0} \theta_t^*\omega = \theta_{t_0}^*(0) = 0$ for all $t_0 \leq 0$. But now by considering a coordinate representation of $\theta_t^* \omega$ on an open neighborhood of a point, we can easily verify that $\left.\frac{\df}{\df t}\right|_{t = t_0} \theta_t^*\omega \equiv 0$ iff $(\theta_t^*\omega)_p$ is constant as $t$ varies for all $p$. And since $\theta_0^* \omega = \omega$, this implies that $\theta_t^* \omega = \omega$ for all $t \leq 0$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\exTwo\ul{Theorem (Poincaré Lemma):} If $U = \mathbb{R}^n$ or a ball $B_R(0) \subseteq \mathbb{R}^n$ (where $R > 0$) and if $\omega \in \Omega^k(U)$ with $\df \omega = 0$ then there exists $\eta \in \Omega^{k-1}(U)$ with $\omega = \df \eta$. {\myComment(Here $k \geq 1$)}
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $X = \sum_{i=1}^n x_i \frac{\partial}{\partial x_i}$. This is called the \udefine{radial vector field} on $U$. \begin{myIndent}\exPPP
+		We can easily calculate the flow $\theta$ of this vector field. After all if $\gamma$ is an integral\\ curve on $U$ with a starting point $x_0$ then it must satisfy that $\gamma^\prime(t) = \gamma(t)$ and\\ $\gamma(0) = x_0$. Thus, the formula for the flow of $X$ is given by $\theta(t, x) = e^t x$. I\\ don't want to spend time exactly calculating the domain $\mathcalli{D}$ of $\theta$. But importantly\\ we have have that $(-\infty, 0] \times U \subseteq \mathcalli{D}$.\retTwo
+	\end{myIndent}
+
+	Now we know from our key lemma from before that $\frac{\df}{\df t} \theta_t^* \omega = \theta_t^* \mathscr{L}_X \omega$ on $(-\infty, 0]$.\\ In particular, if $T > 0$ then we can now integrate both sides to get that:
+
+	{\centering $\int_{-T}^0 \frac{\df}{\df t} \theta_t^* \omega \df t = \int_{-T}^0 \theta_t^* \mathscr{L}_X \omega \df t = \int_{-T}^0 \theta_t^*(\df \iota_X \omega + \iota_X \df \omega)\df t$ \retTwo\par}
+
+	As $\omega$ is a closed form though, $\iota_X \df \omega = \iota_X 0 = 0$. So, we are left with:
+
+	{\centering $\int_{-T}^0 \frac{\df}{\df t} \theta_t^* \omega \df t = \int_{-T}^0 \theta_t^* \df \iota_X \omega\df t = \int_{-T}^0 \df \theta_t^* \iota_X \omega\df t = \df \int_{-T}^0 \theta_t^* \iota_X \omega \df t$ \retTwo\par}
+
+	At the same time though, we know that:
+
+	{\centering $\int_{-T}^0 \frac{\df}{\df t} \theta_t^* \omega \df t = \theta_0^* \omega - \theta_{-T}^* \omega = \omega - \theta_{-T}^* \omega$. \retTwo\par}
+
+	In other words, we have proven that $\omega - \theta_{-T}^* \omega = \df \int_{-T}^0 \theta_t^* \iota_X \omega \df t$.\retTwo
+
+	Next let us write $\omega(x) = \sum_{I} \omega_I(x) \df x^I$. Then $(\theta_{-T}^* \omega)(x) = \sum_I \omega_I(e^{-T}x) e^{-Tk}\df x^I$. In particular, for any fixed $x$ and all $T > 0$ we know that $|\omega_I(e^{-T}x)| \leq \sup_{y \in \overline{B_{|x|}(0)}} |\omega_I(y)|$ where the latter is a finite constant. And since $k \geq 1$, this proves that $\theta^*_{-T} \omega \to 0$ pointwise as $T \to \infty$.\retTwo
+
+	So $\omega = \lim\limits_{T \to \infty} \df \int_{-T}^0 \theta_t^* \iota_X \omega \df t$.\retTwo
+
+	To finish off, I make two more claims. Firstly, I claim that $\lim\limits_{T \to \infty}\int^0_{-T} \theta_t^* \iota_X \omega \df t$ is a\\ [-4pt] well-defined smooth $k-1$ form.
+	\begin{myIndent}\exPPP
+		Why?\\
+		If $\omega = \sum_I \omega_I \df x^I$ then we have that:
+
+		{\centering\fontsize{11.5}{10}\selectfont$(\iota_X \omega)_x = \sum\limits_{I = (i_1, \ldots, i_k)} \omega_I(x)\sum\limits_{j=1}^k (-1)^{j+1} x_{i_j}\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$. \newpage\par}
+
+		In turn:
+		
+		{\centering\fontsize{11.5}{10}\selectfont$(\theta_t^* \iota_X \omega)_x = \hspace{-0.3em}\sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k (-1)^{j+1}e^{kt}\omega_I(e^{t}x) x_{i_j}\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$.\retTwo\par}
+
+		So:
+		
+		{\centering\fontsize{11.5}{10}\selectfont\begin{tabular}{l}$\int^0_{-T} \theta_t^* \iota_X \omega \df t = \hspace{-0.3em} \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k \left(\int_{-T}^0 (-1)^{j+1}e^{kt}\omega_I(e^{t}x) x_{i_j} \df t\right)\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$\\ [12pt]
+		$\phantom{\int^0_{-T} \theta_t^* \iota_X \omega \df t} = \hspace{-0.3em} \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k (-1)^{j+1}x_{i_j} \left(\int_{e^{-T}}^1 s^{k-1}\omega_I(sx)\df s\right)\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$.
+		
+		\end{tabular}\retTwo\par}
+
+		And now we can calculate that:
+
+		{\centering\fontsize{11.5}{10}\selectfont\begin{tabular}{l}
+			$\lim\limits_{T \to \infty} \int^0_{-T} \theta_t^* \iota_X \omega \df t = \hspace{-0.3em} \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k (-1)^{j+1}x_{i_j} \left(\int_{0}^1 s^{k-1}\omega_I(sx)\df s\right)\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$.
+		\end{tabular}\retTwo\par}
+
+		By Leibniz's rule (which we can see applies by using the constant function equal to $\max_{y \in B_{|x|}(0)}|\partial^\alpha \omega_I(y)|$ as an upper bound), we can easily pass derivatives inside our integral to get that:
+
+		{\centering $\partial^\alpha \int_{0}^1 s^{k-1}\omega_I(sx)\df s = \int_0^1 s^{k + |\alpha| - 1}\partial^\alpha \omega_I(sx)\df s$\\ [4pt]\par}
+		
+		where the latter is a continuous function of $x$. So, all the coordinate functions of $\lim\limits_{T \to \infty}\int^0_{-T} \theta_t^* \iota_X \omega \df t$ are smooth on $U$.\retTwo
+	\end{myIndent}
+
+	Next, I claim that if $ \lim\limits_{T \to \infty} \df \int_{-T}^0 \theta_t^* \iota_X \omega \df t = \df \left( \lim\limits_{T \to \infty} \int_{-T}^0 \theta_t^* \iota_X \omega \df t \right)$.
+	\begin{myIndent}\exPPP
+		Why?\\
+		Note that:
+
+		{\centering\fontsize{10.5}{10}\begin{tabular}{l}
+		$\df \left( \lim\limits_{T \to \infty} \int_{-T}^0 \theta_t^* \iota_X \omega \df t \right)$\\ [8pt]
+		$\phantom{aa} = \hspace{-0.6em} \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k \sum\limits_{\ell = 1}^n (-1)^{j+1}\frac{\partial}{\partial x_\ell}\left(x_{i_j} \int_{0}^1 s^{k-1}\omega_I(sx)\df s\right) \df x_{\ell} \wedge \df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$.
+		\end{tabular}\retTwo\par}
+
+		Similarly, we have that:
+
+		{\centering\fontsize{10.5}{10}\begin{tabular}{l}
+		$\lim\limits_{T \to \infty}\left(\df \int_{-T}^0 \theta_t^* \iota_X \omega \df t \right)$\\ [8pt]
+		$\phantom{aa} = \hspace{-0.6em} \sum\limits_{I = (i_1, \ldots, i_k)} \sum\limits_{j=1}^k \sum\limits_{\ell = 1}^n (-1)^{j+1}\lim\limits_{T \to \infty}\frac{\partial}{\partial x_\ell}\left(x_{i_j} \int_{e^{-T}}^1 s^{k-1}\omega_I(sx)\df s\right) \df x_{\ell} \wedge \df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_j}} \wedge \cdots \wedge \df x_{i_k}$.
+		\end{tabular}\retTwo\par}
+
+		So, it suffices to justify that:
+
+		{\centering $\frac{\partial}{\partial x_\ell}\left(x_{i_j}\int_{0}^1 s^{k-1}\omega_I(sx)\df s\right) = \lim\limits_{T \to \infty}\frac{\partial}{\partial x_\ell}\left(x_{i_j} \int_{e^{-T}}^1 s^{k-1}\omega_I(sx)\df s\right)$ \retTwo\par}
+
+		Yet $\frac{\partial}{\partial x_\ell}\left(x_{i_j} \int_{e^{-T}}^1 s^{k-1}\omega_I(sx)\df s\right) = x_{i_j}\int_{e^{-T}}^1 s^{k}\frac{\partial \omega_I}{\partial x_\ell}(sx)\df s + \delta_{i_j, \ell}\int_{-e^T}^1 s^{k-1}\omega_I(sx)\df s$.
+
+		And by taking $T \to \infty$ we get that the latter approaches:
+
+		{\centering $x_{i_j}\int_{0}^1 s^{k}\frac{\partial \omega_I}{\partial x_\ell}(sx)\df s + \delta_{i_j, \ell}\int_{0}^1 s^{k-1}\omega_I(sx)\df s = \frac{\partial}{\partial x_\ell}\left(x_{i_j} \int_{0}^1 s^{k-1}\omega_I(sx)\df s\right)$ \retTwo\par}
+	\end{myIndent}
+
+	So, we have proven that $\omega = \df \eta$ where $\eta = \lim\limits_{T \to \infty}\int_{-T}^0 \theta_t^* \iota_X \omega \df t$.\retTwo
+
+	And in particular, if $\omega = \sum_I \omega_I \df x^I$ then we can express:
+
+	{\centering $\eta = \iota_X \left(\sum_I \left(\int_0^1 s^{k-1}\omega_I(sx)\df s\right) \df x^I\right)$. $\blacksquare$\newpage\par}
+\end{myIndent}
+
+\exTwo\ul{Corollary:} Suppose $U = \mathbb{R}^n$ or $B_R(0) \subseteq \mathbb{R}^n$ for some $R > 0$. Then:
+
+{\centering $H^k_{dR}(U) = \begin{cases}\mathbb{R} & \text{ if } k = 0 \\ \{0\} &\text{ if } k \neq 0\end{cases}$\retTwo\par}
+
+\begin{myIndent}\exThreeP
+	If $k < 0$ then trivially $H^k_{dR}(U) = \{0\}$. Meanwhile, Poincare's lemma tells us that\\ $H^k_{dR}(U) = \{0\}$ if $k \geq 1$. Finally, note that the only exact $0$-form is the constant zero\\ function. Meanwhile, a $0$-form (i.e. smooth map) is closed iff it is locally constant.\\ Since $U$ is connected, being locally constant implies being globally constant. So,\\ $H^0_{dR}(U) \cong \mathbb{R}$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo\mySepTwo
+
+A surprising fact is that de Rham cohomology is actually invariant under homotopy\\ equivalences. Proving this fact though will require proving some results about\\ homotopies.\retTwo
 
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Next, to motivate the definition of the wedge product of two tensor fields, recall that $g_- : T^k E_p^* \to \Lambda^k E_p^*$ is the canonical homomorphism from the $k$th tensor power of $E_p$ to the $k$th exterior power of $E_p$. As a result, if $f_1, \ldots, f_k \in E^*$ then we should have that $g_-(f_1 \otimes \cdots \otimes f_k) = f_1 \wedge \cdots \wedge f_k$.
+To start off, let us briefly return to the topic of Riemannian metrics. By now we have\\ the language to say that if $M$ is a $C^r$ manifold (where $r \geq 1$), then a Riemannian\\ metric on $M$ is a $C^{r-1}$ symmetric covariant $2$-tensor field $\alpha \in S^2 T^*M$ that is also \udefine{positive\\ definite}, meaning that $\alpha_p(v, v) \geq 0$ for all $p \in M$ and $v \in T_p M$, and that $\alpha_p(v, v) = 0$\\ if and only if $v = 0$.\retTwo
+
+More generally, we can consider a $C^{r}$ varying inner product $g$ on any $C^r$ vector bundle $E \to M$ (i.e. a $C^r$ symmetric covariant $2$-tensor field $g: M \to S^2 E^*$ that is positive definite). The proof that such a tensor field always exists (albeit not uniquely) is identical to the proof for set 2 problem 3 on \inLinkRap{Set 2 Problem 3 page 1214}{pages 1213-1214}. Only, instead of using a smooth\\ chart on $M$ to define the frames used in the proof, just use arbitrary frames.\retTwo
+
+\exTwo\ul{Lemma:} Suppose $E \to M$ is a $C^r$ vector bundle and $S \subseteq M$ is an immersed submanifold. Then consider the restricted vector bundle $E|_S$. If $g: M \to S^2 E^*$ is a $C^r$ varying inner product then $g|_S$ is a $C^r$ varying inner product for the vector bundle $E|_S \to S$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	$g|_S = g \circ \iota$ 
+\end{myIndent}
 
 
 
+% For any $p \in \mathbb{R}^n$, recall that we can make the identification of $T_p \mathbb{R}^n$ with $\mathbb{R}^n$\\ (where specifically $\sum_{i=1}^n c_i \left.\frac{\partial}{\partial x_i}\right|_{p} = (c_1, \ldots, c_n)$). And then the Euclidean dot product $\langle , \rangle$ is a Riemannian metric since all the component functions of this map with respect to the basis $e_i^* \otimes e_j^*$ are just $\delta_{i,j}$.
 
 
-
-
-% Let $\Sigma_k$ denote the symmetric group on $\{1, \ldots, k\}$. Also suppose $V$ is a finite dimensional $F$-vector space. We know that there exists a unique left group action $\Sigma_k \curvearrowright (V^*)^{\otimes k}$ by linear maps such that $\sigma \cdot (f_1 \otimes \cdots \otimes f_k) = f_{\sigma^{-1}(1)} \otimes \cdots \otimes f_{\sigma^{-1}(k)}$ for all $\sigma \in \Sigma_k$ and $f_1, \ldots, f_k \in V^*$. In turn, we can define the linear map $g_-: (V^*)^{\otimes k} \to (V^*)^{\otimes k}$ by:
-
-% {\centering$g_-(\alpha) \coloneqq \frac{1}{k!}\sum_{\sigma \in \Sigma_k} \sgn(\sigma) \sigma \cdot \alpha$.\retTwo\par}
-
-% At the same time, recall that we have a unique linear isomorphism $\Phi: (V^*)^{\otimes k} \to L^k(V, F)$ sending any pure tensor $f_1 \otimes \cdots \otimes f_k$ to the multilinear map $h \in L^k(V, F)$ given by:
-
-% {\centering$h(v_1, \ldots, v_k) = f_1(v_1) \cdots f_k(v_k)$.\newpage\par}
-
-% \exTwo\ul{Lemma:} There exists a unique linear isomorphism $\Psi: \Lambda^k V^* \to (\Lambda^k V)^*$ such that:
-
-% {\centering$\left(\Psi(f_1 \wedge \cdots \wedge f_k)\right)(v_1 \wedge \cdots \wedge v_k) = \left((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k)\right)(v_1, \cdots, v_k)$.\retTwo\par}
-
-% \begin{myIndent}\exThreeP
-% 	Proof:\\
-% 	Let us define $\psi: \prod_{i=1}^k V \to F$ by:
-	
-% 	{\centering$(\psi(f_1, \ldots, f_k))(v_1, \ldots, v_k) \coloneqq ((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k))(v_1, \ldots, v_k)$.\retTwo\par}
-
-% 	By my work on \inLinkRap{placeholder}{pages 104 and 105} we know that $\psi(f_1, \ldots, f_k)$ is an alternating\\ $k$-tensor. As a result, there exists a unique linear map $\widetilde{\psi}(f_1, \ldots, f_k) : \Lambda^k V \to F$\\ [2pt] such that:
-
-% 	{\center$(\widetilde{\psi}(f_1, \ldots, f_k))(v_1 \otimes \cdots \otimes v_k) \coloneqq ((\Phi \circ g_-)(f_1 \otimes \cdots \otimes f_k))(v_1, \ldots, v_k)$\\ [4pt]\par}
-
-% 	for all pure tensors $v_1 \otimes \cdots \otimes v_k \in V^{\otimes k}$.\retTwo
-
-% 	Next, note that $\widetilde{\psi}$ is a map from $\prod_{i=1}^k V^*$ to $(\Lambda^k V)^*$. Yet fortunately, note that the map $(f_1, \ldots, f_k) \mapsto g_-(f_1 \otimes \cdots \otimes f_k)$ is $k$-linear and alternating.
+% suppose $M$ is an $n$-dimensional smooth embedded submanifold of $\mathbb{R}^N$. Then recall how we can view $TM$ as a subbundle as a subbundle of $T\mathbb{R}^N$.
+% \begin{myIndent}\pracTwo
+% 	If $\iota: M \hookrightarrow \mathbb{R}^N$ is the inclusion map then we know that $\df \iota$ is a constant rank smooth vector bundle homomorphism. So by homework 4 problem 1 we know that $\im(\df \iota)$ is a subbundle of $T\mathbb{R}^N$
 % \end{myIndent}
 
 
 
-% \exTwo\ul{Lemma:} Let $V$ be an $n$-dimensional $F$-vector space (where $F$ is a field). Also let $g_-\retTwo
-
-% Recall that $(V^*)^{\otimes k} \cong (V^{\otimes k})^*$ via an isomorphism sending $f_1 \otimes \cdots \otimes f_k$ to the unique linear map $h: V^{\otimes k} \to F$ such that $h(v_1 \otimes \cdots \otimes v_k) \coloneqq f(v_1)\cdots f(v_k)$.
-
-
-
-% So let $M$ be a $C^r$ manifold (where $r \geq 0$) and let $E \to M$ be a $C^r$ vector bundle of rank $n$. Then the vector bundles we will be considering today are $T^k E^*$ and its $C^r$ subbundles $\Lambda^k E^*$ and $S^k E^*$ for all $k \geq 1$. Also, we let both $T^0 E^*$ and $\Lambda^0 E^*$ denote the trivial bundles $M \times \mathbb{R}$.\retTwo
-
-% For every $k \geq 1$ we define the $C^r$ vector bundle homomorphism $g_- : T^k E^* \to \Lambda^k E^*$ as on \inLinkRap{definition of symmetrization and alternation}{page 1271}. Also, we let $g_-: T^0 E^* \to \Lambda^0 E^*$ just be the identity map.
 
 
 
 
 
-% We say a section (i.e. \udefine{(contravariant) tensor field}) $\alpha: U \to T^k E$ is \udefine{symmetric} if\\ $\sigma \cdot \alpha(p) = \alpha(p)$ for all $p \in U$. Similarly a section $\beta: U \to T^k E$ is \udefine{alternating} if\\ $\sigma \cdot \beta(p) = \sgn(\sigma)\beta(p)$ for all $p \in U$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \hTwo\mySepTwo
+
+% Suppose $n, \ell, m$ are positive integers with $\ell + m = n$. Given any $x, \xi \in \mathbb{R}^n$ we shall write $x = (y, z)$ and $\xi = (\eta, \zeta)$ where $y, \eta \in \mathbb{R}^\ell$ and $z, \zeta \in \mathbb{R}^m$.\retTwo
+
+% We want to make sense of taking the Fourier transform of a tempered distribution but only with respect to either $y$ or $z$. So, we start with a lemma.\retTwo
+
+% \exTwo\ul{Lemma:} Suppose $f \in \mathcalli{S}(\mathbb{R}^n)$. Then for every fixed $y \in \mathbb{R}^\ell$ we have that $f(y, \cdot) \in \mathcalli{S}(\mathbb{R}^m)$. Also, for every fixed $z \in \mathbb{R}^m$ we have that $f(\cdot, z) \in \mathcalli{S}(\mathbb{R}^\ell)$.
+% \begin{myIndent}\exThreeP
+% 	Why?\\
+% 	Just note that $|z| \leq |(y, z)|$ and $|y| \leq |(y, z)|$ for all $y \in \mathbb{R}^\ell$ and $z \in \mathbb{R}^m$.\retTwo
+% \end{myIndent}
+
+% \hTwo Now for any $f \in \mathcalli{S}(\mathbb{R}^n)$ we define:
+% \begin{itemize}
+% 	\item $\mathcal{F}_1(f)(\eta, z) = \int f(y, z)e^{-2\pi i \eta \cdot y}\df y$
+% 	\item $\mathcal{F}_2(f)(y, \zeta) = \int f(y, z)e^{-2\pi i \zeta \cdot z}\df z$.
+% \end{itemize}
+
+% \begin{myIndent}\myComment
+% 	Note that $\mathcal{F}_1$ and $\mathcal{F}_2$ are well-defined because of the prior lemma.\newpage
+% \end{myIndent}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \newpage
+
+% \hTwo There's more to be said about convolutions and the Fourier transform. Note that if $F \in \mathcalli{E}^\prime$ then the fact that $E_{\xi} = e^{2\pi i \xi \cdot x} \in C^\infty(\mathbb{R}^n)$ means that $(F, E_{-xi})$ is a well-defined value for all $\xi \in \mathbb{R}^n$. So, let us define the function $g: \mathbb{R}^n \to \mathbb{C}$ given by $g(\xi) = (F, E_{-\xi})$.\retTwo
+
+% \exTwo\ul{Proposition 9.11:} $g$ is a smooth slowly increasing function and $(\widehat{F}, \phi) = \int g \phi \df \xi$ for\\ all $\phi \in \mathcalli{S}$.
+
+% Similarly, given any $f, g \in L^1$ we know that:
+
+% {\centering $\int f^\vee(x) g(x)\df x  = \iint f(y)e^{+2\pi i x \cdot y}g(x)\df y \df x = \int f(y)g^\vee(y)\df y$ \retTwo\par}
+
+
+
+
+
+
+
+
+
+% \exTwo\ul{Lemma:} $F^* \alpha \in \mathcal{T}^k(M)$.
+% \begin{myIndent}\exThreeP
+% 	Proof:\\
+% 	Again it's clear that $F^*\alpha$ is a rough section of $T^k T^* M$. So, the only hard part is showing that $F^*\alpha$ is a $C^{r-1}$ map. To accomplish that, I shall prove that it is locally a $C^{r-1}$ map.\retTwo
+
+% 	Suppose $p \in M$ and let $(U, \varphi)$ and $(V, \psi)$ be smooth charts on $M$ and $N$ respectively such that $p \in U$ and $F(U) \subseteq V$.
+
+% 	A little bit of language will be helpful. Suppose $(U, \varphi)$ is a smooth chart on $M$. Then we know that a $C^{r-1}$ frame for $T^k T^* M$ over $U$ is given by the $\df x_{i_1} \otimes \cdots \otimes \df x_{i_k}$ (where $I = (i_1, \ldots, i_k) \in \{1, \ldots, n\}^k$).
+
+
+
+% 	Let $X_1, \ldots, X_k$ be $C^{r-1}$ vector fields in $\mathcalli{X}(M)$.
+% \end{myIndent}
+
+
+
+
+
+
+
+
+
+
 
 
 

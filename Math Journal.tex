@@ -442,11 +442,11 @@
 
          Since $A \neq \emptyset$, there exists $\alpha_0 \in A$. And as $\alpha_0 \neq \emptyset$ and $\alpha_0 \subseteq \gamma$ by definition, we know that $\gamma \neq \emptyset$. At the same time, we know that $\gamma \subset \beta$ since $\forall \alpha \in A$,\myHS $\alpha \subset \beta$. Hence, $\gamma \neq \mathbb{Q}$, meaning that $\gamma$ satisfies property 1$.$ of cuts.\retTwo
 
-         Next, let $p \in \gamma$ and $q \in \mathbb{Q}$ such that $q < p$. We know that for some $\alpha_1 \in A$, we have that $p \in \alpha_1$. Hence by property 2$.$ of cuts, we know that $q \in \alpha_1 \subset \gamma$, thus showing that $\gamma$ satisfies property 2$.$ of cuts.\newpage
+         Next, let $p \in \gamma$ and $q \in \mathbb{Q}$ such that $q < p$. We know that for some $\alpha_1 \in A$, we have that $p \in \alpha_1$. Hence by property 2$.$ of cuts, we know that $q \in \alpha_1 \subseteq \gamma$, thus showing that $\gamma$ satisfies property 2$.$ of cuts.\newpage
          
-         Thirdly, by property 3$.$ we can pick $r \in \alpha_1$ such that $p < r$ and $r \in \alpha_1 \subset \gamma$. So, $\gamma$ satisfies property 3$.$ of cuts.\retTwo
+         Thirdly, by property 3$.$ we can pick $r \in \alpha_1$ such that $p < r$ and $r \in \alpha_1 \subseteq \gamma$. So, $\gamma$ satisfies property 3$.$ of cuts.\retTwo
 
-         With that, we've now shown that $\gamma \in R$. Clearly, $\gamma$ is an upper bound of $A$ since $\alpha \subset \gamma$ for all $\alpha \in A$. Meanwhile, consider any $\delta < \gamma$. Then $\exists s \in \gamma$ such that $s \notin \delta$. And since $s \in \gamma$, we know that $s \in \alpha$ for some $\alpha \in A$. Hence, $\delta < \alpha$, meaning that $\delta$ is not an upper bound of $A$. This shows that $\gamma = \sup A$.\\ [6pt]
+         With that, we've now shown that $\gamma \in R$. Clearly, $\gamma$ is an upper bound of $A$ since $\alpha \subseteq \gamma$ for all $\alpha \in A$. Meanwhile, consider any $\delta < \gamma$. Then $\exists s \in \gamma$ such that $s \notin \delta$. And since $s \in \gamma$, we know that $s \in \alpha$ for some $\alpha \in A$. Hence, $\delta < \alpha$, meaning that $\delta$ is not an upper bound of $A$. This shows that $\gamma = \sup A$.\\ [6pt]
       \end{myIndent}
 
       Secondly, we want to assign $+$ and $\hspace{0.1em}\cdot\hspace{0.1em}$ operations to $R$ so that $R$ is an ordered field.\retTwo
@@ -7782,7 +7782,7 @@ And since $|\nu_1 \times \nu_2| = |\nu_1| \times |\nu_2|$ is finite, it's clear 
 		\begin{itemize}
 			\item[\bullet] $((\lambda * \mu) * \nu)(E) = \iint \chi_{E}(x^\prime + z)\df (\lambda * \mu)(x^\prime) \df \nu(z)$\\ [6pt]
 			$\phantom{((\lambda * \mu) * \nu)(E)} = \int (\lambda * \mu)(E + (-z)) \df \nu(z)$\\ [6pt]
-			$\phantom{((\lambda * \mu) * \nu)(E)} = \int (\iint \chi_{E + (-z)}(x + y) \df \lambda(x) \df \mu(y)\df )\nu(z)$\\ [6pt]
+			$\phantom{((\lambda * \mu) * \nu)(E)} = \int (\iint \chi_{E + (-z)}(x + y) \df \lambda(x) \df \mu(y))\df\nu(z)$\\ [6pt]
 			$\phantom{((\lambda * \mu) * \nu)(E)} = \iiint \chi_E(x + y + z)\df \lambda(x)\df \mu(y) \df \nu(z)$\retTwo
 
 			\item[\bullet] Similarly, you can show that:
@@ -7833,9 +7833,9 @@ And since $|\nu_1 \times \nu_2| = |\nu_1| \times |\nu_2|$ is finite, it's clear 
 		Let $E \in \mathcalli{B}_{\mathbb{R}^n}$. Now $f(x)g(y) \in L^1(m \times m)$ by exercise 2.51 (in my math 240a latex notes) plus the fact that $|\mu|$ and $|\nu|$ are finite. So by Fubini's theorem plus the translation invariance of the Lebesgue measure, we have that:
 
 		{\centering\begin{tabular}{l}
-			$\mu * \nu(E) = \iint \chi_E(x + y)\df x \df y$\\ [6pt]
-			$\phantom{\mu * \nu(E)} = \iint \chi_E(x + y)f(x)g(y) \df x \df y$\\ [6pt]
-			$\phantom{\mu * \nu(E)} = \iint \chi_E(x)f(x - y)g(y) \df x \df y$\\ [6pt]
+			$\mu * \nu(E) = \iint \chi_E(x + y)\df \mu(x) \df \nu(y)$\\ [6pt]
+			$\phantom{\mu * \nu(E)} = \iint \chi_E(x + y)f(x) \df x g(y)\df y$\\ [6pt]
+			$\phantom{\mu * \nu(E)} = \iint \chi_E(x)f(x - y) \df x g(y)\df y$\\ [6pt]
 			$\phantom{\mu * \nu(E)} = \int_E \left(\int f(x - y)g(y)\df y \right)\df x = \int_E f * g \df x$ $\blacksquare$
 		\end{tabular}\retTwo\par}
 	\end{myIndent}
@@ -10458,7 +10458,7 @@ Anyways time to do a bunch of busy work now for this class.\retTwo
 To start off, let $(X, \mathcal{M}, \mu)$ be a measure space and suppose $\{E_n\}_{n \in \mathbb{N}}$ is a countable\\ collection of sets whose union is all of $X$. Then given any $q \in [1, \infty]$ we can define\\ a Fréchet space as follows:
 
 \begin{myIndent}
-	Let $\mathcalli{X}$ be the collection of measurable functions $f:X\to\mathbb{C}$ (where functions\\ equal a.e. are identified with each other) such that $f\chi_{E_n} \in L^q(X, \mu)$ for each $n$. Then for each $n$ define a seminorm $p_n(f) \coloneqq \|f\chi_{E_n}\|_q$. Note that $f \in \mathcalli{X}$ if and only if $\|f\|_n < \infty$ for all $n \in \mathbb{N}$.\retTwo
+	Let $\mathcalli{X}$ be the collection of measurable functions $f:X\to\mathbb{C}$ (where functions\\ equal a.e. are identified with each other) such that $f\chi_{E_n} \in L^q(X, \mu)$ for each $n$. Then for each $n$ define a seminorm $p_n(f) \coloneqq \|f\chi_{E_n}\|_q$. Note that $f \in \mathcalli{X}$ if and only if $p_n(f) < \infty$ for all $n \in \mathbb{N}$.\retTwo
 
 	It's obvious that $\mathcalli{X}$ is a complex vector space and that each of our seminorms are in fact seminorms. We also claim that $\{p_n\}_{n \in \mathbb{N}}$ is a sufficient family. After all first suppose $q \neq \infty$ and that $f \neq 0$ a.e.. Then we know there exists $\varepsilon > 0$ and a set $A \subseteq X$ with $\mu(A) > 0$ and $|f| \geq \varepsilon$ on $A$. And since $0 < \mu(A) \leq \sum_{n\in\mathbb{N}} \mu(E_n \cap A)$, we know there exists $k \in \mathbb{N}$ such that:
 	
@@ -21740,9 +21740,9 @@ Furthermore, $T$ is normal iff $T_1T_2 = T_2T_1$.
 
 \hTwo One more note is that if $T$ is compact, then $T_1$ and $T_2$ are compact also.
 \begin{myIndent}\color{red}
-	\hypertarget{page 511 reference}{Note} from 2/12/2026: Go to \inLinkRap{Proof that T compact implies adjoint is compact}{page \_\_\_} for a proper justification for this.
+	\hypertarget{page 511 reference}{Note} from 2/12/2026: Go to \inLinkRap{Proof that T compact implies adjoint is compact}{page \_\_\_\_} for a proper justification for this.
 \end{myIndent}
-Therefore, we can generalize the Spectral Theorem for Compact Operators as well as corollary 3.2.5 to applying to compact normal operators (as opposed to just compact self-adjoint operators).\retTwo
+Therefore, we can generalize the Spectral Theorem for Compact Operators as well as\\ corollary 3.2.5 to applying to compact normal operators (as opposed to just compact\\ self-adjoint operators).\retTwo
 
 As a side note though, unitary operators won't be compact unless $\mathcalli{H}$ is finite-dimensional.
 \begin{myIndent}\pracTwo
@@ -25105,14 +25105,14 @@ Note that if $A$ is a unital commutative ring and $\mathfrak{a} \lhd A$, then $\
 \exTwo\ul{Lemma:} $A$ is a P.I.D. if and only if for all $\mathfrak{a} \lhd A$ with $\mathfrak{a} \neq \{0\}$, $\mathfrak{a} \cong A$ as an $A$-module.
 \begin{myIndent}\exThreeP
 	$(\Longrightarrow)$\\
-	Let $\mathfrak{a} \lhd A$ with $\mathfrak{a} \neq \{0\}$. Since $A$ is a P.I.D., $\mathfrak{a} = Ax$ for some $x \in A - \{0\}$. Now, define $\theta: A \to \mathfrak{a}$ by $\theta(c) = cx$. Clearly $\theta$ is a surjective $A$-module homomorphism. Also, $c \in \ker(\theta) \Longleftrightarrow cx = 0 \Longleftarrow c = 0$ since $A$ is a domain and $x \neq 0$.\retTwo
+	Let $\mathfrak{a} \lhd A$ with $\mathfrak{a} \neq \{0\}$. Since $A$ is a P.I.D., $\mathfrak{a} = Ax$ for some $x \in A - \{0\}$. Now, define $\theta: A \to \mathfrak{a}$ by $\theta(c) = cx$. Clearly $\theta$ is a surjective $A$-module homomorphism. Also, $c \in \ker(\theta) \Longleftrightarrow cx = 0 \Longleftrightarrow c = 0$ since $A$ is a domain and $x \neq 0$.\retTwo
 
 	$(\Longleftarrow)$\\
 	Suppose $0 \neq \mathfrak{a} \lhd A$. Then there exists an $A$-module isomorphism $\theta: A \to \mathfrak{a}$. In turn, for all $x \in \mathfrak{a}$ there exists $c \in A$ such that $\theta(c) = x$. In particular, $x = \theta(c) = c\theta(1)$. Thus $x \in A\theta(1)$ for all $x \in \mathfrak{a}$. Or in other words $\mathfrak{a} \subseteq A\theta(1)$. Since $\theta(1) \in \mathfrak{a}$, we also know $A\theta(1) \subseteq \mathfrak{a}$. Hence, we have proven that $\mathfrak{a}$ is principal and equals $\langle \theta(1)\rangle$.\retTwo
 
 	With that we've shown that every ideal of $A$ is principal. To finish off, we need to show that $A$ is a domain. So, suppose for the sake of contradiction that $ab = 0$ but $a \neq 0$ and $b \neq 0$. Then let $\mathfrak{a} = Aa \lhd A$. By assumption, there exists an $A$-module isomorphism $\theta: \mathfrak{a} \to A$. In particular, $\myIm(\theta) = \{\theta(ca) : c \in A\} = \{c\theta(a) : c \in A\} = A\theta(a)$.\retTwo
 
-	Since $\myIm(\theta) = A$, this means that $\theta(a) = A^\times$. In particular, this means that $\theta(a)$ is not a zero divisor of $A$. Yet now we have a contradiction as:
+	Since $\myIm(\theta) = A$, this means that $\theta(a) \in A^\times$. In particular, this means that $\theta(a)$ is not a zero divisor of $A$. Yet now we have a contradiction as:
 
 	{\centering $0 = \theta(0) = \theta(ba) = b\theta(a) \Longrightarrow b = 0$. $\blacksquare$\retTwo\par}
 \end{myIndent}
