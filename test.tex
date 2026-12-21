@@ -1521,7 +1521,7 @@ We're now ready to prove the Poincaré lemma for de Rham cohomology.\retTwo
 
 \hTwo\mySepTwo
 
-A surprising fact is that de Rham cohomology is actually invariant under homotopy\\ equivalences. Proving this fact though will require proving some results about\\ homotopies.\retTwo
+A surprising fact is that de Rham cohomology is actually invariant under homotopy\\ equivalences. Proving this fact though will require proving a result about\\ homotopies.\retTwo
 
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1529,27 +1529,519 @@ To start off, let us briefly return to the topic of Riemannian metrics. By now w
 
 More generally, we can consider a $C^{r}$ varying inner product $g$ on any $C^r$ vector bundle $E \to M$ (i.e. a $C^r$ symmetric covariant $2$-tensor field $g: M \to S^2 E^*$ that is positive definite). The proof that such a tensor field always exists (albeit not uniquely) is identical to the proof for set 2 problem 3 on \inLinkRap{Set 2 Problem 3 page 1214}{pages 1213-1214}. Only, instead of using a smooth\\ chart on $M$ to define the frames used in the proof, just use arbitrary frames.\retTwo
 
-\exTwo\ul{Lemma:} Suppose $E \to M$ is a $C^r$ vector bundle and $S \subseteq M$ is an immersed submanifold. Then consider the restricted vector bundle $E|_S$. If $g: M \to S^2 E^*$ is a $C^r$ varying inner product then $g|_S$ is a $C^r$ varying inner product for the vector bundle $E|_S \to S$.
+\exTwo\ul{Lemma:} Suppose $E \to M$ is a $C^r$ vector bundle and $S \subseteq M$ is an immersed submanifold. Then consider the restricted vector bundle $E|_S$. If $g: M \to T^k E^*$ is a $C^r$ tensor field then $g|_S$ is a $C^r$ tensor field for the vector bundle $E|_S \to S$.
 \begin{myIndent}\exThreeP
-	Proof:\\
-	$g|_S = g \circ \iota$ 
+	Why?\\
+	We know from \inLinkRap{Page 1258 ambient bundle}{page 1258} that the inclusion map $\iota: E|_S \hookrightarrow E$ is a $C^r$ map. Also, $g|_S = g \circ \iota$. So, $g|_S$ is a $C^r$ map as well.\retTwo
 \end{myIndent}
 
+Clearly if $g$ in the prior lemma is symmetric (or alternating) then $g|_S$ will be as well.\\ Similarly, if $g$ is an inner product on each fiber $E_p$ then so will $g|_S$.\retTwo
 
+\hTwo Next note that if $E_M \to M$ and $E_N \to N$ are $C^r$ vector bundles and $F: E_M \to E_N$ is a $C^r$ vector bundle homomorphism covering a $C^r$ function $f$, then the pullback along $F$ will preserve symmetric covariant tensors for the same reason it preserves alternating covariant tensors. Furthermore, supposing that $F$ is an injective linear map from each fiber of $E_M$, then we can further guarentee te pullback will preserve the positive definite property of an inner productive.\newpage
+\begin{myIndent}\hThree
+	One application of this is that we can pullback Riemannian metrics along $C^r$ immersions\\ to get well-defined Riemannian metrics.\retTwo
+	
+	For another application, suppose $E \to M$ is a $C^r$ vector bundle and $F \subseteq E$ is a $C^r$\\ subbundle. Then the inclusion map $\iota: F \hookrightarrow E$ is a $C^r$ embedding and a $C^r$ vector bundle homomorphism covering the map $\myId_M$. So, we can pull back along the map $\iota$ to define a restriction $h$ of a $C^r$ varying inner product $g$ on $E$ to the subbundle $F$.
+	\begin{myIndent}\pracTwo
+		In particular, $h_p(v_1, v_2) = g_{\myId_M(p)}(\iota(v_1), \iota(v_2)) = g_p(v_1, v_2)$ for all $p \in M$\\ and $v_1, v_2 \in F$.\retTwo
+	\end{myIndent}
+\end{myIndent}
 
-% For any $p \in \mathbb{R}^n$, recall that we can make the identification of $T_p \mathbb{R}^n$ with $\mathbb{R}^n$\\ (where specifically $\sum_{i=1}^n c_i \left.\frac{\partial}{\partial x_i}\right|_{p} = (c_1, \ldots, c_n)$). And then the Euclidean dot product $\langle , \rangle$ is a Riemannian metric since all the component functions of this map with respect to the basis $e_i^* \otimes e_j^*$ are just $\delta_{i,j}$.
+By combining the prior observations, we can thus conclude that any immersed submanifold of a Riemannian manifold inherits a Riemannian metric.\retTwo
 
+\mySepThree
 
-% suppose $M$ is an $n$-dimensional smooth embedded submanifold of $\mathbb{R}^N$. Then recall how we can view $TM$ as a subbundle as a subbundle of $T\mathbb{R}^N$.
-% \begin{myIndent}\pracTwo
-% 	If $\iota: M \hookrightarrow \mathbb{R}^N$ is the inclusion map then we know that $\df \iota$ is a constant rank smooth vector bundle homomorphism. So by homework 4 problem 1 we know that $\im(\df \iota)$ is a subbundle of $T\mathbb{R}^N$
-% \end{myIndent}
+I shall now define the \udefine{normal subbundle} to an immersed submanifold.\retTwo
 
+Suppose $E \to M$ is a $C^r$ rank $n$ vector bundle, $g: M \to S^2 E^*$ is a $C^r$ varying inner product on $E$, and $F \subseteq E$ is a $C^r$ rank $k$ subbundle. Then define:
 
+{\centering$F^\perp \coloneqq \{v \in E_p: p \in M \text{ and } g(v, w) = 0 \text{ for all } w \in F_p\}$.\retTwo\par}
 
+\exTwo\ul{Lemma:}
+\begin{itemize}
+	\item $F^\perp$ is a $C^r$ rank $(n - k)$ subbundle of $E$.
+	\begin{myIndent}\exThreeP
+		Proof:\\
+		To show that $F^\perp$ is a $C^r$ subbundle of rank $(n - k)$, it suffices to prove for every $p \in M$ that there is a $C^r$ frame $(\sigma_1, \ldots, \sigma_n)$ for $E$ over an open set $U \subseteq M$ containing $p$ such that $\sigma_{k + 1}(q), \ldots, \sigma_n(q)$ form a basis for $(F^\perp)_q$ for all $q \in U$. (See lemma 10.32 on \inLinkRap{Lemma 10.32 reference page 1246}{page 1246}).\retTwo
+		
+		Fortunately, as $F$ is a vector subbundle of $E$, given any point $p \in M$ we can find an open set $U \subseteq M$ containing a point $p$ on which there exists a $C^r$ local frame $(\sigma_1, \ldots, \sigma_n)$ for $E$ over $U$ with $(\sigma_1, \ldots, \sigma_k)$ forming a $C^r$ local frame for $F$ over $U$.\retTwo
 
+		Next let us do the Gram Schmidt process.
+		\begin{myIndent}\exPPP
+			Namely, for all $q \in U$ define $\lambda_1(q) \coloneqq \frac{1}{g_q(\sigma_1(q), \sigma_1(q))}\sigma_1(q)$. Then for every\\ $1 < \ell \leq n$ define:
 
+			{\centering $\widetilde{\lambda_{\ell}}(q) \coloneqq \sigma_\ell(q) - \sum\limits_{i=1}^{\ell - 1}g_q(\sigma_\ell(q), \lambda_i(q))\lambda_i(q)$.\retTwo\par}
 
+			Afterwards define $\lambda_\ell(q) = \frac{1}{\hphantom{|^{|^|}}g_q(\widetilde{\lambda}_\ell(q), \widetilde{\lambda}_\ell(q))} \widetilde{\lambda}_\ell(q)$.\retTwo
+		\end{myIndent}
+
+		By induction we can easily see that each $\lambda_i$ is a $C^r$ section of $E$ over $U$. Also, by standard linear algebra arguments we know that $(\lambda_1, \ldots, \lambda_n)$ is a $C^r$ frame for $E$ over $U$. Also $\lambda_1(q), \ldots, \lambda_k(q)$ form a basis for $F_q$ and $\lambda_{k+1}(q), \ldots, \lambda_n(q)$ form a basis for $(F^\perp)_q$ for all $q \in U$.\newpage
+	\end{myIndent}
+
+	\item $E \cong F \oplus F^\perp$.
+	\begin{myIndent}\exThreeP
+		Why?\\
+		We know that $E_p = F_p \oplus (F^\perp)_p$ for all $p \in U$. Also, we know from the prior reasoning that for any point $p \in M$ that we can find two $C^r$ local frames for $F$ and $F^\perp$ over an open set $U$ containing $p$, and the union of those frames is a frame for $E$. $\blacksquare$\retTwo
+	\end{myIndent}
+\end{itemize}
+
+\hTwo The most important Riemannian metric is the Euclidean metric on $\mathbb{R}^n$. Namely, given any directional derivatives $D_v|_p, D_w|_p \in T_p \mathbb{R}^n$ (here $D_v|_p(f) \coloneqq \lim\limits_{t \to 0}\frac{f(p + tv) - f(p)}{h}$), we define\\ [-4pt] $g(D_v, D_w) = v \cdot w$.
+\begin{myIndent}\myComment
+	(As a reminder, we have a smooth global trivialization $T\mathbb{R}^n \to \mathbb{R}^n \times \mathbb{R}^n$ given by\\ $\Df_v|_p \mapsto (p, v)$. We assume by default that $\mathbb{R}^n$ is equipped with the Euclidean metric.)\retTwo
+\end{myIndent}
+
+As mentioned before, if $S \subseteq \mathbb{R}^n$ is an immersed $C^r$ submanifold, then the Euclidean metric restricts to a well-defined $C^r$ varying inner product on $T\mathbb{R}^n|_S$. And now we can write $T\mathbb{R}^n|_S = TS \oplus NS$ where $TS$ is the tangent bundle of $S$ and $NS$ is the \udefine{normal bundle\\ of $S$} (equal to $(TS)^\perp$).\retTwo
+
+\pracOne\mySepTwo
+I realize the by definition if $M$ is a $C^r$ manifold (where $r \geq 1$), $\pi: E \to M$ is a $C^r$ vector bundle, and $F \subseteq E$ is a subbundle, then $F$ is also an embedded submanifold of $E$. However, I have not proven yet that if $S \subseteq M$ is an embedded or immersed submanifold of $M$ then $E|_S$ is an embedded or immersed submanifold of $E$. I'd like to quickly rectify that.\retTwo
+
+\ul{Lemma:} If $S \subseteq M$ is an immersed $C^r$ submanifold (where $r \geq 1$) and $\pi: E \to M$ is a $C^r$ vector bundle, then $E|_S$ is a $C^r$ immersed submanifold of $M$.
+\begin{myIndent}\pracTwo
+	Proof:\\
+	Let $\iota: S \to M$ and $\widetilde{\iota}: E|_S \to S$ be the inclusion maps. I already proved on \inLinkRap{Page 1258 ambient bundle}{page 1258}\\ that $\widetilde{\iota}$ is a $C^r$ map. Also on that same page, I found that after composing with some\\ diffeomorphisms (which won't change the rank of the differential), $\widetilde{\iota}$ will locally look\\ like the function $(\iota, \myId_{\mathbb{R}^k})$. Thus $\widetilde{\iota}$ is an immersion. $\blacksquare$\retTwo
+\end{myIndent}
+
+Furthermore, if $M$ has no boundary and $S \subseteq M$ is an embedded $C^r$ submanifold then $E|_S$ is an embedded $C^r$ submanifold of $E$.
+\begin{myIndent}\pracTwo
+	Proof:\\
+	Let $n$ be the rank of the vector bundle $E$. Then given any $p \in M$ let $\Phi: \pi^{-1}(U) \to U \times \mathbb{R}^n$ be a $C^r$ local trivialization with $p \in U$. By shrinking $U$ we can also assume there is a slice chart $(U, \varphi)$ on $M$ for $S$. In other words, there are integers $k = \dim(S)$ and $1 \leq \ell \leq k$ such that:
+	
+	{\centering\begin{tabular}{l}$S \cap U = \{(x_1, \ldots, x_\ell, \ldots, x_k, 0, \ldots, 0) \in \varphi(U) : x_1, \ldots, x_\ell \in \mathbb{R} \text{ and } x_{\ell + 1}, \ldots, x_k \in [0, \infty)\}$.\end{tabular}\retTwo\par}
+
+	And now $\left(\pi^{-1}(U), (\varphi, \myId_{\mathbb{R}^n}) \circ \Phi\right)$ is a slice chart on $E$ for $E|_S$. $\blacksquare$
+	\begin{myIndent}\myComment
+		As a side note, in this proof I'm using a generalization of theorem 5.51 and the side note on \inLinkRap{Theorem 5.51 page 1124 reference}{page 1124} to allow for corner slice charts in addition to half slice charts and slice charts. The proof works identically except we use the local immersion theorem (for manifolds with corner points).\newpage
+	\end{myIndent}
+\end{myIndent}
+
+\mySepTwo
+
+\hTwo Based on the prior reasoning, we can now see that if $M \subseteq \mathbb{R}^n$ is an embedded (or\\ immersed) $C^r$ submanifold then $NM$ is an embedded (or immersed) $C^{r-1}$ submanifold\\ of $T\mathbb{R}^n \cong \mathbb{R}^n \times \mathbb{R}^n$.
+\begin{myIndent}\pracTwo
+	In particular, $T\mathbb{R}^n|_M$ is a $C^r$ embedded submanifold of $T\mathbb{R}^n$, and then $TM$ and $NM$ are $C^{r-1}$ are subbundles of $T\mathbb{R}^n|_M$.\retTwo
+\end{myIndent}
+
+Now given a $C^r$ embedded submanifold $M \subseteq \mathbb{R}^n$, define $E: NM \subseteq \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}^n$\\ by $E(x, v) \coloneqq x + v$. $E$ is a $C^{r-1}$ map because it's the restriction of the smooth addition\\ map to a $C^{r-1}$ submanifold.\retTwo
+
+A \udefine{tubular neighborhood of $M$} is an open set $U \subseteq \mathbb{R}^n$ containing $M$ that is $C^{r-1}$-\\diffeomorphic via $E$ to an open set $V \subseteq NM$ of the form $\{(x, v) \in NM : |v| < \delta(x)\}$\\ where $\delta: M \to (0, \infty)$ is a continuous function.\retTwo
+
+\exTwo\ul{Theorem 6.24 (Tubular Neighborhood Theorem):} Every $C^r$ embedded submanifold of\\ $\mathbb{R}^n$ without a boundary (where $r \geq 2$) has a tubular neighborhood.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	To start off, let $M_0 \coloneqq \{(x, 0) \in NM : x \in M\}$. Note that because $NM$ is a $C^{r-1}$\\ manifold without a boundary with $\dim(NM) = \dim(\mathbb{R}^n)$, in order to prove $E$ is a $C^{r-1}$\\ diffeomorphism on a neighborhood of any $(x_0, 0) \in M_0$, it suffices by the inverse function theorem to prove that $\df E_{(x_0, 0)}$ is surjective for all $x_0 \in M$.
+	\begin{myIndent}\exPPP
+		To start off, note that $E|_{M_0}$ is a $C^{r-1}$ diffeomorphism from $M_0$ to $M$ (given by\\ $(x, 0) \mapsto x$).
+		\begin{myIndent}\myComment
+			After all, $M_0$ is an embedded submanifold of $NM$ due to trivially satisfying the local slice chart condition. Also, by considering coordinates given by such a slice chart, we can immediately see that $E|_{M_0}$ is a local diffeomorphism. And since $E$ is bijective, it is a diffeomorphism.\retTwo
+		\end{myIndent}
+		
+		As a result, we know that $T_{x_0}M = \df E_{(x_0, 0)}(T_{(x_0, 0)}M_0) \subseteq \myIm(\df E_{(x_0, 0)})$.\retTwo
+
+		Furthermore, we know that $E$ restricted to the fiber $N_{x_0}M$ is just the affine map $v \mapsto x_0 + v$. Therefore, we have that $N_{x_0}M = \df E_{(x_0, 0)}(T_{0}N_{x_0}M) \subseteq \myIm(\df E_{(x_0, 0)})$.\retTwo
+
+		Since $T_{x_0}M \oplus N_{x_0}M = T_{x_0}\mathbb{R}^n$, we have thus proven that $\df E_{(x_0, 0)}$ is surjective.\retTwo
+	\end{myIndent}
+
+	Thus $E$ is a $C^{r-1}$ diffeomorphism on a neighborhood which we take to be of the form:
+	
+	{\centering$V_{\delta}(x_0) \coloneqq \{(y, v) \in NM : |y - x_0| < \delta \text{ and } |v| < \delta\}$ where $0 < \delta$.\retTwo\par}
+
+	\begin{myIndent}\myComment
+		Note that $V_\delta(x_0)$ is an open set because $NM$ is equipped with the subspace\\ topology relative to $\mathbb{R}^n \times \mathbb{R}^n$.\retTwo 
+	\end{myIndent}
+
+	Next let $\rho(x_0) = \sup\{0 < \delta \leq 1 : E \text{ is a }C^{r-1} \text{ diffeomorphism from } V_\delta(x_0)\}$. From before we know that $\rho(x)$ exists and is positive. We also have that $E$ is an injection on $V_{\rho(x_0)}(x_0)$.
+	\begin{myIndent}\exPPP
+		After all, any $(x_1, v_1), (x_2, v_2) \in V_{\rho(x_0)}(x_0)$ is contained in some common\\ $V_\delta(x_0)$. And since $E$ is injective on $V_\delta(x_0)$, we can conclude that $E(x_1, v_1) = E(x_2, v_2)$\\ iff $(x_1, v_1) = (x_2, v_2)$. So, $E$ is injective on $V_{\rho(x_0)}(x_0)$.\newpage
+	\end{myIndent}
+	
+	We also claim that $\rho: M \to (0, \infty)$ is a continuous function.
+	\begin{myIndent}\exPPP
+		Why?\\
+		Let $x, x^\prime \in M$ and suppose $|x - x^\prime| < \rho(x)$. By the triangle inequality,\\ $V_\delta(x^\prime) \subseteq V_{\rho(x)}(x)$ for all $\delta < \rho(x) - |x - x^\prime|$. So, $\rho(x^\prime) \geq \rho(x) - |x - x^\prime|$.\\ Or in other words, $\rho(x) - \rho(x^\prime) \leq | x - x^\prime|$. Meanwhile, if $|x - x^\prime| \geq \rho(x)$ then\\ we trivially have that $\rho(x) - \rho(x^\prime) \leq | x - x^\prime|$ since $\rho(x^\prime) > 0$.\retTwo
+		
+		By symmetric reasoning, we can conclude that $\rho(x) - \rho(x^\prime) \leq |x^\prime - x|$. So,\\ $|\rho(x) - \rho(x^\prime)| \leq |x - x^\prime|$. This proves that $\rho$ is continuous (and in fact Lipschitz).\retTwo
+	\end{myIndent}
+
+	To finish off, set $V = \{(x, v) \in NM : |v| < \frac{1}{2}\rho(x)\}$. We trivially know that $E$ is a local\\ $C^{r-1}$ diffeomorphism on $V$ and in turn $U \coloneqq E(V)$ is an open subset of $\mathbb{R}^n$. We also claim that $E$ is injective on $V$.
+	\begin{myIndent}\exPPP
+		Suppose $(x_1, v_1)$ and $(x_2, v_2)$ in $V$ both satisfy that:
+		
+		{\centering$x_1 + v_1 = E(x_1, v_1) = E(x_2, v_2) = x_2 + v_2$.\retTwo\par}
+		
+		Also assume without loss of generality that $\rho(x_2) \geq \rho(x_1)$. Then we know that\\ $|x_1 - x_2| = |v_2 - v_1| \leq |v_1| + |v_2| \leq \frac{1}{2}\rho(x_1) + \frac{1}{2}\rho(x_2) \leq \rho(x_1)$. Also, since trivially\\ $|v_2| \leq \frac{1}{2}\rho(x_2) \leq \frac{1}{2}\rho(x_1) \leq \rho(x_1)$, we  can thus conclude that $(x_2, v_2) \in V_{\rho(x_1)}(x_1)$.\retTwo
+
+		But now as $E$ is an injection on $V_{\rho(x_1)}(x_1)$ and trivially $(x_1, v_1) \in V_{\rho(x_1)}(x_1)$, we\\ can conclude that $E(x_1, v_1) = E(x_2, v_2)$ iff $x_1 = x_2$ and $v_1 = v_2$.\retTwo 
+	\end{myIndent}
+
+	It follows $E$ is a $C^{r-1}$ diffeomorphism from $V$ to $U$. So, $U$ is a tubular neighborhood of $M$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\exTwo\ul{Proposition 6.25:} Let $M \subseteq \mathbb{R}^n$ be an embedded $C^k$ submanifold without a boundary (where $k \geq 2$). If $U$ is any tubular neighborhood of $M$, there exists a $C^{k-1}$ map\\ $r: U \to M$ that is both a retraction and a submersion.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $r \coloneqq \pi \circ E^{-1}$ where $\pi: NM \to M$ is the vector bundle projection and $E^{-1}$ is the\\ inverse diffeomorphism from $U$ to an open set $V \subseteq NM$. Then as both $\pi$ and $E^{-1}$ are $C^{k-1}$ maps that are also both submersions, we know $r$ is a $C^{k-1}$ submersion. Also, note that $E(x, 0) = x$ for all $x \in M$. It follows that $E^{-1}(x) = (x, 0)$ and thus $r(x) = \pi(x, 0) = x$ for all $x \in M$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo This now leads us to the Whitney approximation theorem for manifolds without\\ boundaries.\retTwo
+
+\exTwo\ul{Whitney Approximation Theorem:} Suppose $X$ is a $C^k$ manifold (where $k \geq 1$), $Y$ is a smooth manifold without a boundary, and $f: X \to Y$ is a continuous function. Then there exists a $C^k$ function $g: X \to Y$ such that $f \sim g$ (i.e. $f$ and $g$ are homotopic).
+\begin{myIndent}\exThreeP
+	Proof:\\
+	First embed $Y$ into $\mathbb{R}^n$ for some large enough $n$. Recall from \inLinkRap{Whitney Embedding Results page 1244}{page 1244} that we can do this.\retTwo
+
+	Next, we know there exists an open set $Y \subseteq U \subseteq \mathbb{R}^n$ as well as a smooth retraction and submersion $r: U \to Y$. Also by set 3 problem 5 on \inLinkRap{Set 3 Problem 5 page 1232}{page 1232}, given any continuous function $\widetilde{\delta}: X \to (0, \infty)$ we can find a $C^k$ function $\widetilde{f}: X \to \mathbb{R}^n$ such that:
+	
+	{\centering$|f(x) - \widetilde{f}(x)| < \widetilde{\delta}(x)$ for all $x \in X$.\newpage\par}
+
+	We would like to choose $\widetilde{\delta}$ such that the line segment between $f(x)$ and $\widetilde{f}(x)$ is contained in $U$ for all $x \in X$. Fortunately, for all $y \in Y$ we can set $\delta(y) = \sup \{0 < \delta < 1 : B_\delta(y) \subseteq U\}$. Note that $\delta$ is then a continuous positive function on $Y$ because $\delta$ is the minimum of the constant function $1$ and the distance between any $y \in Y$ and the closed set $U^\comp$ which is disjoint from $Y$. Next define $\widetilde{\delta} \coloneqq \delta \circ f$. Now we know that $B_{\widetilde{\delta}(x)}(f(x)) \subseteq U$ for all $x \in X$. And since $B_{\widetilde{\delta}(x)}(f(x))$ is convex, we are good.\retTwo
+
+	Finally define $H: X \times [0, 1] \to Y$ by $H(x, t) = r(tf(x) + (1- t)\widetilde{f}(x))$. This is a homotopy from $g \coloneqq r \circ \widetilde{f}$ (which is a $C^k$ function) to $r \circ f = f$.\retTwo
+\end{myIndent}
+
+\hTwo I'd like to briefly note that the prior theorem can be generalized to allow for $Y$ to have a boundary. However, I'm not going to do this because I have other things I want to study this Christmas.\retTwo
+
+To properly set up the next results, I need to go over some terminology.\retTwo
+
+According to Lee, if $X$ and $Y$ are $C^r$ manifolds (where $r \geq 1$) and $A \subseteq X$ is a closed set, then Lee says that a function $f: A \to Y$ is a $C^r$ map if for every $x \in A$ there exists an open set $U \subseteq X$ such that $x \in U$ and there exists a $C^r$ function $\widetilde{f}: U \to Y$ with $\widetilde{f}|_{A \cap U} = f|_{A \cap U}$.
+\begin{myIndent}\myComment
+	Note that by lemma 5.34(b) on \inLinkRap{Lemma 5.34 page 1128 reference}{pages 1128-1129}, if $S \subseteq X$ is a properly embedded\\ $C^r$ submanifold without a boundary and $f: S \to \mathbb{R}^n$ is a $C^r$ map (according to the\\ differentiable structure on $S$), then $f$ is $C^r$ on the closed set $S \subseteq M$ according to\\ Lee's definition written above.\retTwo
+
+	Also, we already know from lemma 23.1 on \inLinkRap{placeholder}{page 83} that if $X = \mathbb{R}^m$ and $Y = \mathbb{R}^n$ then Lee's definition of being $C^r$ on $A$ is equivalent to Munkres's definition. In fact more generally, we have the following lemma\dots\retTwo
+
+	\exThree\ul{Lemma 2.26 (Extension Lemma):} Suppose $X$ is a $C^r$ manifold and $A \subseteq X$ is a closed set. If $f: A \to \mathbb{R}^n$ is a $C^r$ map (according to Lee's definition) then for any open set $U \subseteq X$ there is a $C^r$ function $\widetilde{f}: X \to \mathbb{R}^n$ such that $\supp(f) \subseteq U$ and $\widetilde{f}|_A = A$.
+	\begin{myIndent}\exFourP
+		Why?\\
+		Use the obvious partition of unity argument.\retTwo
+	\end{myIndent}
+\end{myIndent}
+
+\exTwo\ul{Theorem 6.26(b):} Suppose $X$ is a $C^k$ manifold (where $k \geq 1$), $Y$ is a smooth manifold without a boundary, and $f: X \to Y$ is a continuous function. Also suppose $A \subseteq X$ is a closed set and $f|_A : A \to Y$ is smooth (according to Lee's definition). Then there exists a smooth function $g: X \to Y$ such that $f \sim g \text{ }\textrm{rel}\text{ } A$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Like in the proof of Whitney's approximation theorem, embed $Y$ into $\mathbb{R}^n$ for some large enough $n$, and then pick an open set $Y \subseteq U \subseteq \mathbb{R}^n$ such that there exists a smooth\\ retraction and submersion $r: U \to Y$. Next,  define $\widetilde{\delta}: X \to (0, \infty)$ and $\widetilde{f}: X \to \mathbb{R}^n$ exactly like in the proof of Whitney's approximation theorem.\newpage
+
+	We want to modify $\widetilde{f}$ so that $\widetilde{f} = f$ on $A$ but we still have that $|\widetilde{f} - f| < \widetilde{\delta}$.
+	\begin{myIndent}\exPPP
+		Fortunately, we know by lemma 2.26 that there is a $C^k$ function $F: X \to \mathbb{R}^n$\\ with $F|_A = f|_A$. And now we let $U_0 = \{x \in X : |F(x) - f(x)| < \widetilde{\delta}(x)\}$. Note that $U_0$ is an open set since $F, f, \widetilde{\delta}$ are all continuous. Also, $A \subseteq U_0$.\retTwo
+
+		Next let $\phi: X \to [0, 1]$ be a $C^k$ bump function with $\phi \equiv 1$ on $A$ and $\phi \equiv 0$ on $U^\comp$. Then set $\widetilde{f}^{\mathrm{new}} = \phi F + (1 - \phi)\widetilde{f}$. We still have that $\widetilde{f}^{\mathrm{new}}$ is a $C^k$ function. But also note that $\widetilde{f}^{\mathrm{new}}|_A = f|_A$ since $\phi \equiv 1$ on $A$. Additionally, if $\phi(x) \neq 0$ then we know that both $F(x)$ and $\widetilde{f}(x)$ are in the convex set $B_{\widetilde{\delta}(x)}(f(x)) \subseteq U$. Hence $\phi(x) F(x) + (1 - \phi(x))\widetilde{f}(x) \in B_{\widetilde{\delta}(x)}(f(x))$ when $\phi(x) \neq 0$. And since this is also trivially true when $\phi(x) = 0$, we can conclude that $|\widetilde{f}^{\mathrm{new}} - f| < \widetilde{\delta}$. \retTwo 
+	\end{myIndent}
+
+	Now to finish off, define $H: X \times [0, 1] \to Y$ by $H(x, t) = r(tf(x) + (1 - t)\widetilde{f}^{\mathrm{new}}(x))$. Then $H$ is a homotopy from the $C^k$ function $r \circ \widetilde{f}^{\mathrm{new}}$ to the function $r \circ f = f$. Also importantly, as $tf(x) + (1 - t)\widetilde{f}^{\mathrm{new}}(x) = f(x)$ for all $x \in A$ and $t \in [0, 1]$, we can conclude that $H(\cdot, x) \equiv f(x)$ for all $x \in A$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo We can apply theorem 6.26(b) in order to show that if two $C^k$ functions $f, g: X \to Y$ are homotopic (where $X$ is a $C^k$ manifold and $Y$ is a smooth manifold with no boundary), then $f$ and $g$ are "$C^k$-ly homotopic". In other words:\retTwo
+
+\exTwo\ul{Theorem 6.29:} Suppose $X$ is a $C^k$ manifold (where $k \geq 1$), $Y$ is a smooth manifold without a boundary, and $f, g: X \to Y$ are $C^k$ functions. If $H: X \times [0, 1] \to Y$ is a continuous function that is a homotopy from $f$ to $g$ then there exists a $C^k$ function $\widetilde{H}: X \times [0, 1]$ that is also a homotopy from $f$ to $g$. Also if $A \subseteq X$ is a closed set and $H$ is a homotopy rel $A$, then we can also choose $\widetilde{H}$ to be a homotopy rel $A$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	To start off, note that $H$ is smooth on the closed set:
+	
+	{\centering$K = (X \times \{0\}) \cup (X \times \{1\}) \cup (A \times [0, 1])$ (where $A$ may be empty).\\ [4pt]\par}
+	
+	To see why, note that we can cover $K$ by two open sets $U_1 = X \times [0, 1)$ and\\ $U_2 = X \times (0, 1]$. Also let $\pi_1: X \times [0, 1] \to X$ be the projection map. Then the\\ $C^k$ map $F = f \circ \pi_1$ agrees with $H$ on $U_1 \cap K$. Meanwhile, the $C^k$ map $G = g \circ \pi_1$\\ agrees with $H$ on $U_2 \cap K$.\retTwo
+
+	By the prior theorem, $H$ is homotopic to a $C^k$ function $\widetilde{H}: X \times [0, 1] \to Y$ rel $K$. In particular, this means $\widetilde{H}$ is also a homotopy from $f$ to $g$ rel $A$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\hTwo I'll note once again that upon disregarding the requirement to have the homotopy be rel $A$, we can generalize theorem 6.29 to apply to the case when $Y$ has a boundary. However, I'm not going to prove this.
+
+\hTwo\mySepTwo
+
+Returning to the topic of de Rham cohomology, let $M$ and $N$ denote smooth manifolds without boundaries. Then recall that if $f: M \to N$ is a smooth map, then $f^* \circ \df = \df \circ f^*$ as maps from $\Omega(N)$ to $\Omega(M)$. This makes $f^*$ a complex homomorphism. So, it induces an $\mathbb{R}$-linear map $f^*: H_{dR}^k(N) \to H_{dR}^k(M)$ given by $[\omega] \mapsto [f^*\omega]$ for all integers $k$.\newpage
+
+\exTwo\ul{Theorem:} Let $M$ and $N$ be smooth manifolds (where $N$ has no boundary), and suppose $f, g: M \to N$ are smooth maps. Then $f^* = g^*$ as maps on $H_{dR}^k(N)$ (where $k$ is an arbitrary integer) provided that $f$ and $g$ are homotopic.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $H: M \times [0, 1] \to N$ be a homotopy with $H(\cdot, 0) = f(\cdot)$ and $H(\cdot, 1) = g(\cdot)$. By theorem 6.29 on the prior page, we may assume $H$ is smooth.\retTwo
+
+	Given any $s \in [0, 1]$ let $j_s: M \to M \times [0, 1]$ be the map $m \mapsto (m, s)$. I claim there exists a linear map $h: \Omega(M \times [0, 1]) \to \Omega(M)$ of degree $-1$ such that $\df h(\omega) + h(\df \omega) = j_1^* \omega - j_0^* \omega$.
+	\begin{myIndent}\exPPP
+		Specifically, recalling the identification of $T_{(q, s)}(M \times [0, 1])$ with $T_q M \oplus T_s [0, 1]$,\\ let $S$ be the vector field on $M \times [0, 1]$ given by $S_{(q, s)} = \left(0, \left.\frac{\partial}{\partial t}\right|_{t = s}\right) \in T_q M \oplus T_s [0, 1]$.\\ Then define:
+
+		{\centering $h(\omega) = \int_0^1 j_t^*(S \intprod \omega)\df t$ \retTwo\par}
+
+		To see that this is well-defined, it suffices to show that for any $\omega \in \Omega(M \times [0, 1])$ that the integrand $(q, t) \mapsto (j_t^*(S \intprod \omega))_q$ is smooth from $M \times [0, 1]$ to $\bigwedge T^*M$.\retTwo
+
+		Fortunately, consider a smooth chart $(U, \varphi = (x_1, \ldots, x_n))$ on $M$. Then on $U \times [0, 1]$ we can write $\omega$ as a linear sum of tensors of the form $\omega_I \df x^I$ and $\omega_I \df t \wedge \df x^I$.
+		\begin{myIndent}\pracTwo
+			Note that:
+
+			{\centering\begin{tabular}{l}
+				$j_t^*(S \intprod (\omega_I \df x_{i_1} \wedge \cdots \wedge \df x_{i_k}))$\\ [4pt]
+				$\phantom{aaaaaaaa} = j_t^*\left(\omega_I(x, t)\sum\limits_{\ell = 1}^k (-1)^{\ell + 1} S(x_{i_\ell})\df x_{i_1} \wedge \cdots \wedge \widehat{\df x_{i_\ell}} \wedge \cdots \wedge \df x_{i_k}\right)$\\ [12pt]
+				$\phantom{aaaaaaaa}  = j_t^*(\omega_I(x, t)\sum\limits_{\ell = 1}^k 0) = 0$
+			\end{tabular}\retTwo\par}
+
+			Meanwhile:
+
+			{\centering\begin{tabular}{l}
+				$j_t^*(S \intprod (\omega_I \df t \wedge \df x_{i_1} \wedge \cdots \wedge \df x_{i_{k-1}}))$\\ [4pt]
+				$\phantom{aaaaaaaa} = j_t^*\left(\omega_I(x, t) \df x_{i_1} \wedge \cdots \wedge \df x_{i_{k-1}}\right)$\\ [4pt]
+				$\phantom{aaaaaaaa} = j_t^*\left(\omega_I(x, t) \df x_{i_1} \wedge \cdots \wedge \df x_{i_{k-1}}\right) = \omega_I(x, t) \df x_{i_1} \wedge \cdots \wedge \df x_{i_{k-1}}$\\ [4pt]
+			\end{tabular}\retTwo\par}
+
+			Summing up all these tensors, we can thus say that if:
+			
+			{\centering$\omega = \phi + \sum\limits_{|I| = k} \omega_I \df x^I + \sum\limits_{|I| = k - 1}  \omega_I \df t \wedge \df x^I$\\ [4pt]\par}
+			
+			then $j_t^*(S \intprod \omega) = \sum\limits_{|I| = k -1}\omega_I(\cdot, t)\df x^I$. So, the map $(q, t) \mapsto (j_t^*(S \intprod \omega))_q$ is\\ [-6pt] smooth.\retTwo
+		\end{myIndent}
+
+		Now that we know $h$ is well-defined, I just need to show $\df h(\omega) + h(\df \omega) = j_1^*\omega - j_0^*\omega$. To do this, I first note that both sides are defined pointwise with respect to $x \in M$ and also that both sides are linear with respect to $\omega$. Hence, given a smooth chart $(U, \varphi = (x_1, \ldots, x_n))$ on $M$, it suffices to prove that our desired equality holds on the set $U \times [0, 1]$ for tensors of the form $\omega_I \df x^I$ and $\omega_I \df t \wedge \df x^I$.
+		\begin{myIndent}\pracTwo
+			To start off, $\df h(\omega_I \df x^I) = \df 0 = 0$. Meanwhile $\df (\omega_I \df x^I) = \frac{\partial \omega_I}{\partial t} \df t \wedge \df x^I + \cdots$. Therefore:
+			
+			{\centering$h(\df (\omega_I \df x^I)) = \left(\int_0^1 \frac{\partial \omega_I}{\partial t} \df t\right) \df x^I = \left[\omega_I(x, 1) - \omega_I(x, 0)\right]\df x^I = j_1^* \omega - j_0^* \omega$\newpage\par}
+
+			So, $\df (h(\omega_I \df x^I)) + h(\df(\omega_I \df x^I)) = j_1^* \omega - j_0^* \omega$.\retTwo
+
+			Meanwhile:
+			
+			{\centering$\df(h(\omega_I \df t \wedge \df x^I)) = \df\left(\left(\int_0^1 \omega_I \df t\right)\df x^I\right) = \sum\limits_{\ell = 1}^n \frac{\partial}{\partial x_\ell}\left(\int_0^1 \omega_I \df t\right) \df x_\ell \wedge \df x^I$\retTwo\par}
+
+			At the same time:
+
+			{\centering\begin{tabular}{l}
+				$h(\df (\omega_I \df t \wedge \df x^I)) = h(0 + \sum\limits_{\ell = 1}^n \frac{\partial \omega_I}{\partial x_\ell} \df x_\ell \wedge \df t \wedge \df x^I) = h(-\sum\limits_{\ell = 1}^n \frac{\partial \omega_I}{\partial x_\ell} \df t \wedge \df x_\ell \wedge \df x^I)$\\ [6pt]
+				$\phantom{h(\df (\omega_I \df t \wedge \df x^I)) = h(0 + \sum\limits_{\ell = 1}^n \frac{\partial \omega_I}{\partial x_\ell} \df x_\ell \wedge \df t \wedge \df x^I)} = \sum\limits_{\ell = 1}^n -\left(\int_0^1 \frac{\partial \omega_I}{\partial x_\ell} \df t\right) \df x_\ell \wedge \df x^I$
+			\end{tabular}\retTwo\par}
+
+			By Leibniz rule, we can thus see that $\df(h(\omega_I \df t \wedge \df x^I)) + h(\df(\omega_I \df t \wedge \df x^I)) = 0$. At the same time, note that $t \circ j_s \equiv s$ on $M$ for all $s \in [0, 1]$. As a result, $\df(t \circ j_s) \equiv 0$ on $M$. And this lets us conclude that $j_s^*(\omega_I \df t \wedge \df x^I) = 0$ for both $s = 0$ and $s = 1$.\retTwo
+		\end{myIndent}
+	\end{myIndent}
+
+	Now that we have our operator $h$, note that if $\omega \in \Omega^k(M \times [0, 1])$ with $\df \omega$ then we have that $\df(h(\omega)) + 0 = j_1* \omega - j_0^* \omega$. In other words, $j_1^* \omega = j_0^* \omega$ in $H_{dR}^k(M)$. And this suggests that $j_1^*$ and $j_0^*$ induce equivalent maps from $H_{dR}^k(M \times [0, 1])$ to $H_{dR}^k(M)$.\retTwo
+
+	Yet also note that $f = H \circ j_0$ and $g = H \circ j_1$. Therefore $f^* = j_0^* \circ H^* = j_1^* \circ H^* = g^*$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\exTwo\ul{Corollary:} Suppose $M$ and $N$ are smooth manifolds without boundaries such that $M$ and $N$ are homotopy equivalent. Then $H_{dR}^k(M) \cong H_{dR}^k(N)$ for all $k$.
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $f: M \to N$ and $g: N \to M$ be continuous maps with $f \circ g \sim \myId_N$ and $g \circ f \sim \myId_M$. By the Whitney approximation theorem, $f$ and $g$ are homotopic to smooth functions $F$ and $G$ respectively. Then we also have that $F \circ G \sim f \circ g \sim \myId_N$ and $G \circ F \sim g \circ f \sim \myId_M$. So, $G^* \circ F^* = (F \circ G)^* = (\myId_{N})^* = \myId_{H^k_{dR}(N)}$. And similarly $F^* \circ G^* = \myId_{H^k_{dR}(M)}$. So, $G^*$ is an isomorphism from $H^k_{dR}(M)$ to $H^k_{dR}(N)$. $\blacksquare$\retTwo
+\end{myIndent}
+
+\exTwo\ul{Corollary 2:} If $M$ is a smooth manifold without a boundary that is also contractible, then:
+
+{\centering $H^k_{dR}(M) = \begin{cases}\mathbb{R} & \text{ if } k = 0 \\ \{0\} &\text{ if } k \neq 0\end{cases}$\retTwo\par}
+
+\begin{myIndent}\exThreeP
+	Why?\\
+	Being contractible means that $M$ is homotopy equivalent to $\mathbb{R}^n$. And so now we just use the fact that I already calculated explicitely what $H^k_{dR}(M)$ is on \inLinkRap{Corollary page 1363}{page 1363}.\retTwo
+
+	\begin{myIndent}\myComment
+		Something I'd like to quickly note is that all the reasoning from the prior six pages works if we allow any of our manifolds to be $0$-dimensional. This can be helpful.\retTwo
+	\end{myIndent}
+\end{myIndent}
+
+\hTwo\mySepTwo\newpage
+
+\dispDate{12/20/2026}
+
+I have one more theorem I want to prove before I move on to talking about orientations and stokes theorem. This tool combined with the prior corollaries will let us calculate the de Rham cohomologies of a wide variety of manifolds.\retTwo
+
+\exTwo\ul{Theorem (Meyer-Vietoris):} Let $M$ be a smooth manifold and suppose $M = U \cup V$ where $U, V$ are open sets in $M$. Then we have a long exact sequence:
+% https://q.uiver.app/#q=WzAsOCxbMCwxLCJIX3tkUn1eayhNKSJdLFsyLDAsIlxcY2RvdHMiXSxbMSwxLCJIXmtfe2RSfShVKSBcXG9wbHVzIEhea197ZHJ9KFYpIl0sWzIsMSwiSF5rX3tkUn0oVSBcXGNhcCBWKSJdLFswLDIsIkhee2srMX1fe2RSfShNKSJdLFsxLDIsIkhee2srMX1fe2RSfShVKSBcXG9wbHVzIEhee2srMX1fe2RyfShWKSJdLFsyLDIsIkhee2srMX1fe2RSfShVIFxcY2FwIFYpIl0sWzAsMywiXFxjZG90cyJdLFswLDJdLFsyLDNdLFszLDRdLFs0LDVdLFs1LDZdLFsxLDBdLFs2LDddXQ==
+\[\begin{tikzcd}
+	&& \cdots \\
+	{H_{dR}^k(M)} & {H^k_{dR}(U) \oplus H^k_{dr}(V)} & {H^k_{dR}(U \cap V)} \\
+	{H^{k+1}_{dR}(M)} & {H^{k+1}_{dR}(U) \oplus H^{k+1}_{dr}(V)} & {H^{k+1}_{dR}(U \cap V)} \\
+	\cdots
+	\arrow[from=1-3, to=2-1]
+	\arrow[from=2-1, to=2-2]
+	\arrow[from=2-2, to=2-3]
+	\arrow[from=2-3, to=3-1]
+	\arrow[from=3-1, to=3-2]
+	\arrow[from=3-2, to=3-3]
+	\arrow[from=3-3, to=4-1]
+\end{tikzcd}\]
+
+\begin{myIndent}\exThreeP
+	Proof:\\
+	Let $A^k = \Omega^k(M)$, $B^k = \Omega^k(U) \oplus \Omega^k(V)$, and $C^k = \Omega^k(U \cap V)$. Then turn $A^*$, $B^*$, and $C^*$ into cochains using the exterior differentiation operator in the obvious way. By the Zigzag lemma (see \inLinkRap{The Zigzag lemma page 1351}{pages 1351-1354}), it suffices to find cochain homomorphisms $f: A^* \to B^*$ and $g: B^* \to C^*$ such that we have a short exact sequence for all $k$:
+	% https://q.uiver.app/#q=WzAsNSxbMCwwLCJcXHswXFx9Il0sWzEsMCwiXFxPbWVnYV5rKE0pIl0sWzIsMCwiXFxPbWVnYV5rKFUpIFxcb3BsdXMgXFxPbWVnYV5rKFYpIl0sWzMsMCwiXFxPbWVnYV5rKFUgXFxjYXAgVikiXSxbNCwwLCJcXHswXFx9Il0sWzAsMV0sWzEsMiwiZiIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzIsMywiZyIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFszLDRdXQ==
+	\[\begin{tikzcd}
+		{\{0\}} & {\Omega^k(M)} & {\Omega^k(U) \oplus \Omega^k(V)} & {\Omega^k(U \cap V)} & {\{0\}}
+		\arrow[from=1-1, to=1-2]
+		\arrow["f", hook, from=1-2, to=1-3]
+		\arrow["g", two heads, from=1-3, to=1-4]
+		\arrow[from=1-4, to=1-5]
+	\end{tikzcd}\]
+
+	To accomplish this, we simply define $f(\alpha) = (\alpha|_U, \alpha|_V)$ and $g(\alpha, \beta) = \alpha|_{U \cap V} - \beta|_{U \cap V}$.
+	\begin{myIndent}\exPPP
+		Note that if $(\alpha|_U, \alpha|_V) = 0$ then the fact that $U \cup V = M$ means that $\alpha \equiv 0$ on $M$. So, $f$ has trivial kernel and is thus injective.\retTwo
+
+		Also note that clearly $\myIm(f) \subseteq \ker(g)$. On the other hand, the gluing lemma lets us say that $\ker(g) \subseteq \myIm(f)$.\retTwo
+
+		Finally, suppose $\gamma \in \Omega^k(U \cap V)$. In order to find $\alpha \in \Omega^k(U)$ and $\beta \in \Omega^k(V)$ such that $\alpha|_{U \cap V} - \beta|_{U \cap V} = \gamma$, let $\phi_1$ and $\phi_2$  be a smooth partition of unity of $M$ such that $\supp(\phi_1) \subseteq U$ and $\supp(\phi_2) \subseteq V$. Then define:
+
+		{\centering $\alpha = \begin{cases} \phi_2 \gamma & \text{ on } U \cap V \\ 0 & \text{ on } U - \supp(\phi_2)\end{cases}$ and $\beta = \begin{cases} -\phi_1 \gamma & \text{ on } U \cap V \\ 0 & \text{ on } V - \supp(\phi_1)\end{cases}$ \retTwo\par}
+
+		We have that $\alpha|_{U \cap V} - \beta|_{U \cap V} = \phi_2 \gamma - (-\phi_1 \gamma) = 1\gamma$. Also $\alpha \in \Omega^k(U)$ and $\beta \in \Omega^k(V)$. So, we've proven that $g$ is surjective. \exThreeP$\blacksquare$\newpage
+	\end{myIndent}
+\end{myIndent}
+
+\pracOne\mySepTwo
+Example computation of the de Rham cohomology of a sphere $S^n = \partial B_1(0) \subseteq \mathbb{R}^{n + 1}$:
+\begin{myIndent}\pracTwo
+	To start off, $S^0 \subseteq \mathbb{R}$ is just a discrete set with two points. So, we can trivially see that:
+	
+	{\centering$H^k_{dR}(S^0) \cong \begin{cases} \mathbb{R}^2 & \text{ if } k = 0 \\ \{0\} & \text{ if } k \neq 0\end{cases}$.\retTwo\par}
+
+	Next, suppose $n > 0$. Then let $U = S^n - \{\text{ south pole}\}$ and $V = S^n - \{\text{ north pole}\}$. Importantly, $U \cap V$ is homotopy equivalent to $S^{n-1}$.
+	\begin{myIndent}\exPPP
+		Specifically, let $e_1, \ldots, e_n, e_{n+1}$ be the standard basis for $\mathbb{R}^{n+1}$. Then we can say that $U = S^n - \{-e_{n+1}\}$ and $V = S^n - \{+e_{n+1}\}$. Or in other words:
+		
+		{\centering$U \cap V = \{x = (x_1, \ldots, x_n, x_{n+1}) \in S^n : (x_1, \ldots, x_n) \neq 0\}$.\retTwo\par}
+
+		Now let $\iota: S^{n-1} \hookrightarrow U \cap V$ be the map $(x_1, \ldots, x_n) \mapsto (x_1, \ldots, x_n, 0)$. Meanwhile, if $\pi: \mathbb{R}^{n+1} \rightarrowdbl \mathbb{R}^n$ is the projection onto the first $n$-coordinates then define\\ $f: U \cap V \to S^{n-1}$ by $f(x) = \frac{\pi(x)}{|\pi(x)|}$.\retTwo
+
+		We know that $f \circ \iota = \myId_{S^{n-1}}$. Meanwhile $(\iota \circ f)(x) = \frac{x - (x \cdot e_{n+1})e_{n+1}}{\|x - (x \cdot e_{n+1})e_{n+1}\|_2}$. We want to find a homotopy from $\myId_{U \cap V}$ to $\iota \circ f$. This is easy enough though. Just define $H: (U \cap V) \times [0, 1] \to (U \cap V)$ by:
+
+		{\centering $H(x, t) = \frac{x - t(x \cdot e_{n+1})e_{n+1}}{\|x - t(x \cdot e_{n+1})e_{n+1}\|_2}$ \retTwo\par}
+
+		\begin{myIndent}\myComment
+			As a side note, if we identify $S^{n-1}$ with $S^n \cap \{(x_1, \ldots, x_{n+1}) \in \mathbb{R}^n : x_{n+1} = 0\}$, then the prior reasoning shows that $f$ is a deformation retract from $U \cap V$ to $S^{n-1}$. This is because $H$ is a homotopy rel $S^{n-1}$.\retTwo
+		\end{myIndent}
+	\end{myIndent}
+
+	Also note that via steregoraphic coordinates, we can see that both $U$ and $V$ are\\ diffeomorphic to $\mathbb{R}^n$. Hence $U$ and $V$ individually are contractible.\retTwo
+	
+	Finally, note that because $S^n$ has only one connected component, we can see that the only closed $0$-forms on $S^n$ are the constant functions. At the same time, trivially the only exact $0$-form is the zero function. Hence, we can see that $H_{dR}^0(S^n) = \mathbb{R}$ for all $n$.
+	
+	And now we have all the information needed to apply the Meyer-Vietoris theorem.\retTwo
+
+	When $n = 1$, we have the exact sequence (with connecting homomorphisms conveniently labeled):
+	% https://q.uiver.app/#q=WzAsMTAsWzAsMCwiXFx7MFxcfSJdLFsxLDAsIkheMF97ZFJ9KFNeMSkiXSxbMiwwLCJIXjBfe2RSfShVKSBcXG9wbHVzIEheMF97ZFJ9KFYpIl0sWzIsMSwiXFxtYXRoYmJ7Un1eMiJdLFszLDAsIkheMF97ZFJ9KFNeezB9KSJdLFs0LDAsIkheMV97ZFJ9KFNeMSkiXSxbMywxLCJcXG1hdGhiYntSfV4yIl0sWzUsMCwiSF4xX3tkUn0oVSkgXFxvcGx1cyBIXjFfe2RSfShWKSJdLFs1LDEsIlxcezBcXH0iXSxbMSwxLCJcXG1hdGhiYntSfSJdLFswLDFdLFsxLDIsImEiXSxbMiwzLCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDQsImIiXSxbNCw2LCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsImMiXSxbNSw3LCJkIl0sWzcsOCwiIiwwLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMSw5LCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dXQ==
+	\[\begin{tikzcd}[sep=small]
+		{\{0\}} & {H^0_{dR}(S^1)} & {H^0_{dR}(U) \oplus H^0_{dR}(V)} & {H^0_{dR}(S^{0})} & {H^1_{dR}(S^1)} & {H^1_{dR}(U) \oplus H^1_{dR}(V)} \\
+		& {\mathbb{R}} & {\mathbb{R}^2} & {\mathbb{R}^2} && {\{0\}}
+		\arrow[from=1-1, to=1-2]
+		\arrow["a", from=1-2, to=1-3]
+		\arrow[equals, nfold, from=1-2, to=2-2]
+		\arrow["b", from=1-3, to=1-4]
+		\arrow[equals, nfold, from=1-3, to=2-3]
+		\arrow["c", from=1-4, to=1-5]
+		\arrow[equals, nfold, from=1-4, to=2-4]
+		\arrow["d", from=1-5, to=1-6]
+		\arrow[equals, nfold, from=1-6, to=2-6]
+	\end{tikzcd}\]
+
+	We want to calculate $H^1_{dR}(S^1)$. Fortunately, note that because $a$ is injective, we know\\ that $\ker(b) = \myIm(a)$ is $1$-dimensional. So by the rank-nullity theorem we know that\\ $\myIm(b) = \ker(c)$ is $1$-dimensional. And then by the rank-nullity theorem again, we\\ know that $\myIm(c) = \ker(d)$ is $1$-dimensional. Yet we also know that $d$ is the zero map\\ and thus $\ker(d) = H^1_{dR}(S^1)$. So, we can conclude that $H^1_{dR}(S^1) \cong \mathbb{R}$.\newpage
+
+	This finishes showing that $H^k_{dR}(S^1) = \begin{cases} \mathbb{R} & \text{ if } k = 0 \text{ or } 1 \\ \{0\} & \text{ otherwise}\end{cases}$.\retTwo
+
+	Finally for the case where $n > 1$, I shall assume by induction that:
+	
+	{\centering$H^k_{dR}(S^{n-1}) = \begin{cases} \mathbb{R} & \text{ if } k = 0 \text{ or } n - 1 \\ \{0\} & \text{ otherwise}\end{cases}$.\retTwo\par}
+
+	Then to compute, $H_{dR}^1(S^n)$, we consider the exact sequence:
+	% https://q.uiver.app/#q=WzAsMTAsWzAsMCwiXFx7MFxcfSJdLFsxLDAsIkheMF97ZFJ9KFNebikiXSxbMiwwLCJIXjBfe2RSfShVKSBcXG9wbHVzIEheMF97ZFJ9KFYpIl0sWzIsMSwiXFxtYXRoYmJ7Un1eMiJdLFszLDAsIkheMF97ZFJ9KFNee24tMX0pIl0sWzQsMCwiSF4xX3tkUn0oU15uKSJdLFszLDEsIlxcbWF0aGJie1J9Il0sWzUsMCwiSF4xX3tkUn0oVSkgXFxvcGx1cyBIXjFfe2RSfShWKSJdLFs1LDEsIlxcezBcXH0iXSxbMSwxLCJcXG1hdGhiYntSfSJdLFswLDFdLFsxLDIsImEiXSxbMiwzLCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDQsImIiXSxbNCw2LCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsImMiXSxbNSw3LCJkIl0sWzcsOCwiIiwwLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMSw5LCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dXQ==
+	\[\begin{tikzcd}[sep=small]
+		{\{0\}} & {H^0_{dR}(S^n)} & {H^0_{dR}(U) \oplus H^0_{dR}(V)} & {H^0_{dR}(S^{n-1})} & {H^1_{dR}(S^n)} & {H^1_{dR}(U) \oplus H^1_{dR}(V)} \\
+		& {\mathbb{R}} & {\mathbb{R}^2} & {\mathbb{R}} && {\{0\}}
+		\arrow[from=1-1, to=1-2]
+		\arrow["a", from=1-2, to=1-3]
+		\arrow[equals, nfold, from=1-2, to=2-2]
+		\arrow["b", from=1-3, to=1-4]
+		\arrow[equals, nfold, from=1-3, to=2-3]
+		\arrow["c", from=1-4, to=1-5]
+		\arrow[equals, nfold, from=1-4, to=2-4]
+		\arrow["d", from=1-5, to=1-6]
+		\arrow[equals, nfold, from=1-6, to=2-6]
+	\end{tikzcd}\]
+
+	By identical reasoning as in the $n = 1$ case, we know that $\myIm(b) = \ker(c)$ is $1$-dimensional. Yet now as $H_{dR}^0(S^{n-1})$ is only a $1$-dimensional space, this means that $c$ is the zero map. So $\ker(d) = \{0\}$ and we've proven that $d$ is an injective map from $H^1_{dR}(S^n)$ to $\{0\}$. The only way this is possible is if $H^1_{dR}(S^n) = \{0\}$.\retTwo
+
+	Next, if $1 < k < n$ then we have the following exact sequence:
+	% https://q.uiver.app/#q=WzAsNSxbMCwwLCJIXntrLTF9X3tkUn0oU157bi0xfSkiXSxbMSwwLCJIXmtfe2RSfShTXm4pIl0sWzIsMCwiSF5rX3tkUn0oVSkgXFxvcGx1cyBIXmtfe2RSfShWKSJdLFsyLDEsIlxcezBcXH0iXSxbMCwxLCJcXHswXFx9Il0sWzEsMl0sWzIsMywiIiwwLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMCwxXSxbMCw0LCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dXQ==
+	\[\begin{tikzcd}[sep=small]
+		{H^{k-1}_{dR}(S^{n-1})} & {H^k_{dR}(S^n)} & {H^k_{dR}(U) \oplus H^k_{dR}(V)} \\
+		{\{0\}} && {\{0\}}
+		\arrow[from=1-1, to=1-2]
+		\arrow[equals, nfold, from=1-1, to=2-1]
+		\arrow[from=1-2, to=1-3]
+		\arrow[equals, nfold, from=1-3, to=2-3]
+	\end{tikzcd}\]
+
+	This immediately implies that $H^k(S^n) = \{0\}$.\retTwo
+
+	Finally, if $k = n$, then we have the exact sequence:
+	% https://q.uiver.app/#q=WzAsNyxbMSwwLCJIXntuLTF9X3tkUn0oU157bi0xfSkiXSxbMiwwLCJIXm5fe2RSfShTXm4pIl0sWzMsMCwiSF5uX3tkUn0oVSkgXFxvcGx1cyBIXm5fe2RSfShWKSJdLFszLDEsIlxcezBcXH0iXSxbMSwxLCJcXG1hdGhiYntSfSJdLFswLDAsIkhee24tMX0oVSkgXFxvcGx1cyBIXntuIC0gMX0oVSkiXSxbMCwxLCJcXHswXFx9Il0sWzEsMiwiYiJdLFsyLDMsIiIsMCx7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzAsMSwiYSJdLFswLDQsIiIsMCx7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzUsMF0sWzUsNiwiIiwxLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XV0=
+	\[\begin{tikzcd}[sep=small]
+		{H^{n-1}(U) \oplus H^{n - 1}(U)} & {H^{n-1}_{dR}(S^{n-1})} & {H^n_{dR}(S^n)} & {H^n_{dR}(U) \oplus H^n_{dR}(V)} \\
+		{\{0\}} & {\mathbb{R}} && {\{0\}}
+		\arrow[from=1-1, to=1-2]
+		\arrow[equals, nfold, from=1-1, to=2-1]
+		\arrow["a", from=1-2, to=1-3]
+		\arrow[equals, nfold, from=1-2, to=2-2]
+		\arrow["b", from=1-3, to=1-4]
+		\arrow[equals, nfold, from=1-4, to=2-4]
+	\end{tikzcd}\]
+
+	But now we must have that $a$ is injective and thus $\myIm(a) = \ker(b)$ is $1$-dimensional. At the same, time, we know $b$ is the zero map and thus $H^n_{dR}(S^n) = \ker(b)$. So, $H^n_{dR}(S^n) \cong \mathbb{R}$.\retTwo
+
+	So in conclusion, $H^k_{dR}(S^0) \cong \begin{cases} \mathbb{R}^2 & \text{ if } k = 0 \\ \{0\} & \text{ if } k \neq 0\end{cases}$.\retTwo
+	
+	Also if $n > 0$ then $H^k_{dR}(S^{n}) = \begin{cases} \mathbb{R} & \text{ if } k = 0 \text{ or } n \\ \{0\} & \text{ otherwise}\end{cases}$.\retTwo
+
+	\myComment Notably this thus demonstrates that different dimensioned spheres are not homotopy\\ equivalent to each other, nor is a sphere homotopy equivalent to a solid ball.
+\end{myIndent}
+\mySepTwo\newpage
+
+\hTwo Now I'm going to move on to talking about orientations.\retTwo
+
+To start off, let $V$ be an $n$-dimensional real vector space and let $\mathcalli{B}$ be the set of all ordered bases of $V$. We define an equivalence relation by $(v_1, \ldots, v_n) \sim (w_1, \ldots, w_n)$ if the matrix $C$ sending $v_i$ to $w_i$ for all $i$ satisfies that $\det(C) > 0$.\\ [-6pt]
+\begin{myIndent}\pracTwo
+	Note that this is an equivalence class because:
+	\begin{itemize}
+		\item $\det(I_n) = 1 > 0 \implies (v_1, \ldots, v_n) \sim (v_1, \ldots, v_n)$,
+		\item Since $\det(A) > 0$ and $\det(B) > 0$ implies that $\det(BA) = \det(B)\det(A) > 0$, we can see that if $(v_1, \ldots, v_n) \sim (u_1, \ldots, u_n)$ and $(u_1, \ldots, u_n) \sim (w_1,\ldots, w_n)$ then $(v_1, \ldots, v_n) \sim (w_1, \ldots, w_n)$,
+		\item Since $\det(A) > 0 \implies \det(A^{-1}) = \frac{1}{\det(A)} > 0$, we have that $(v_1, \ldots, v_n) \sim (w_1, \ldots, w_n)$ implies that $(w_1, \ldots, w_n) \sim (v_1, \ldots, v_n)$.\retTwo
+	\end{itemize}
+
+	We can also easily see that there are only two equivalence classes for this relation.\retTwo
+\end{myIndent}
+
+An \udefine{orientation of $V$} is a choice of equivalence class. Then given an ordered basis\\ $(v_1, \ldots, v_n)$ of $V$, we say $(v_1, \ldots, v_n) > 0$ if it is in our orientation. Otherwise, we say\\ $(v_1, \ldots, v_n) < 0$.\retTwo
+
+\exTwo\ul{Claim:} Any $\omega \in \bigwedge^n V^*$ determines an orientation.
+\begin{myIndent}\exThreeP
+	Why?\\
+	Let us say $(v_1, \ldots, v_n) > 0$ if and only if $\omega(v_1, \ldots, v_n) > 0$. I claim this is an orientation. After all, since $\omega$ is a nonzero alternating tensor, we can say that $\omega(v_1, \ldots, v_n) = 0$ iff $v_1, \ldots, v_n$ are linearly dependent.
+	\begin{myIndent}\exPPP
+		Why?\\
+		Note that because $\bigwedge^n V^*$ is $1$dimensional, we know that $\omega = a \det(v_1, \ldots, v_n)$ for some constant $a \in \mathbb{R}$. Also as $\omega \neq 0$, we know $a \neq 0$. And now $\omega(v_1, \ldots, v_n) = a\det(v_1, \ldots, v_n)$. Furthermore, we know that $\det(v_1, \ldots, v_n) = 0$ iff $v_1, \ldots, v_n$ are linearly dependent.\retTwo
+	\end{myIndent}
+
+	In particular, this means that if $(v_1, \ldots, v_n) \in \mathcalli{B}$ then we either have that $\omega(v_1, \ldots, v_n) > 0$ or $\omega(v_1, \ldots, v_n) < 0$.\retTwo
+
+	Another useful observation is that if $(v_1, \ldots, v_n)$ and $(w_1, \ldots, w_n)$ are both ordered bases and $C$ is the matrix sending $v_i$ to $w_i$, then we can easily check that:
+	
+	{\centering$\omega(w_1, \ldots, w_n) = \omega(Cv_1, \ldots, Cv_n) = \det(C)\omega(v_1, \ldots, v_n)$.\retTwo\par}
+
+	\begin{myIndent}\exPPP
+		Why?\\
+		Again use the fact that $\omega = a\det$ where $a \in \mathbb{R} - \{0\}$. Then also note that if\\ $W = \langle w_1, \ldots, w_n|$ and $V = \langle v_1, \ldots, v_n|$ then $W = CV$. So:
+		
+		{\centering\begin{tabular}{l}
+			$\omega(w_1, \ldots, w_n) = a\det(W) = a\det(C)\det(V)$\\
+			$\phantom{\omega(w_1, \ldots, w_n) = a\det(W)} = \det(C) \cdot a\det(V) = \det(C)\omega(v_1, \ldots, v_n)$.
+		\end{tabular}\newpage\par}
+	\end{myIndent}
+
+	So if $\omega(v_1, \ldots, v_n) > 0$ then $\omega(w_1, \ldots, w_n) > 0$ if and only if $(v_1, \ldots, v_n) \sim (w_1, \ldots, w_n)$.\retTwo
+\end{myIndent}
+
+Conversely, given an orientation on $V$, pick a basis $(v_1, \ldots, v_n)$ in it. Then let $v_1^*,\ldots, v_n^*$ be the dual basis and set $\omega = v_1^* \wedge \cdots \wedge v_n^*$. We immediately have that $\omega \neq 0$, and also that the orientation generated by $\omega$ (as described in the prior reasoning) is precisely our original orientation.
+\begin{myIndent}\exThreeP
+	After all, $\omega(v_1, \ldots, v_n) = 1 > 0$.\retTwo
+\end{myIndent}
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 
@@ -2091,3 +2583,22 @@ More generally, we can consider a $C^{r}$ varying inner product $g$ on any $C^r$
 		\end{myIndent}
 
 		But now by lemma 9.4 on \inLinkRap{Lemma 9.4 page 969}{page 969} we know that $\phi * \widetilde{\eta_t} \to \phi$ in $C_c^\infty(\mathbb{R}^n)$ as $t \to 0$. Hence by the continuity of $F$, we know that $(F, \phi * \widetilde{\eta_t}) \to (F, \phi)$ as $t \to 0$. And since $\phi$ was arbitrary, we've proven that $F * \eta_t \to F$ in $\mathcal{D}^\prime$ as $t \to
+
+
+
+
+
+
+
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Next, suppose $S \subseteq M$ is an embedded $C^r$ submanifold and $F: N \to M$ is a $C^r$ map. We say $F$ is \udefine{transverse to $S$} if for all $x \in F^{-1}(S)$ we have that $T_{F(x)} S$ and $\df F_x (T_x N)$ together span $F_{F(x)} M$.
+\begin{myIndent}\myComment
+	Note in particular that if $F$ is a submersion then we trivially have that $F$ is transverse to $S$.\retTwo
+\end{myIndent}
+
+\ul{Proposition 6.30(a):} Suppose $N$ and $M$ are $C^r$ manifolds and $S \subseteq M$ is an embedded $C^r$ submanifold. If $F: N \to M$ is a $C^r$ map that is transverse to $S$ then $F^{-1}(S)$ is an embedded submanifold of $N$ whose codimension is equal to the codimension of $S$ in $M$.
+\begin{myIndent}\pracTwo
+	Proof:\\
+	Let $m = \dim(M)$ and let $k = m - \dim(S)$.
+\end{myIndent}
